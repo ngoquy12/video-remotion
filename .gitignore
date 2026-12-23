@@ -13,6 +13,11 @@ out/
 output/
 public/**/*.wav
 
+# Sản phẩm dựng ra trong thư mục Video của từng bài học
+hoc_lieu/**/video.mp4
+hoc_lieu/**/voice/*.wav
+hoc_lieu/**/review/
+
 # Thư mục tạm, thử nghiệm, cấu hình máy
 _to_delete/
 thu_nghiem/
