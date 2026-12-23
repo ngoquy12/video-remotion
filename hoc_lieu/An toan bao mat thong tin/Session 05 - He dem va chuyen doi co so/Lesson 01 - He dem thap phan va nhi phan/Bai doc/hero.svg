@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Số 6789 ở hệ 10 và dãy 8 đèn của SW-01 ở hệ 2 đọc theo giá trị vị trí" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="712" height="160" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="44" y="218" width="712" height="188" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="64" y="74" font-size="16" font-weight="700" fill="#be111c">Hệ 10: số 6789</text>
+  <text x="64" y="104" font-size="12" font-weight="600" fill="#57534e">Lũy thừa</text>
+  <text x="64" y="142" font-size="12" font-weight="600" fill="#57534e">Chữ số</text>
+  <text x="64" y="182" font-size="12" font-weight="600" fill="#57534e">Giá trị</text>
+  <text x="170" y="104" text-anchor="middle" font-size="14" fill="#171719">10³</text>
+  <rect x="144" y="116" width="52" height="40" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="170" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#171719">6</text>
+  <text x="170" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#be111c">6000</text>
+  <text x="250" y="104" text-anchor="middle" font-size="14" fill="#171719">10²</text>
+  <rect x="224" y="116" width="52" height="40" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="250" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#171719">7</text>
+  <text x="250" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#be111c">700</text>
+  <text x="330" y="104" text-anchor="middle" font-size="14" fill="#171719">10¹</text>
+  <rect x="304" y="116" width="52" height="40" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="330" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#171719">8</text>
+  <text x="330" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#be111c">80</text>
+  <text x="410" y="104" text-anchor="middle" font-size="14" fill="#171719">10⁰</text>
+  <rect x="384" y="116" width="52" height="40" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="410" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#171719">9</text>
+  <text x="410" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#be111c">9</text>
+  <text x="620" y="132" text-anchor="middle" font-size="18" font-weight="600" fill="#171719">6000 + 700 + 80 + 9</text>
+  <text x="620" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#be111c">= 6789</text>
+  <text x="64" y="248" font-size="16" font-weight="700" fill="#15803d">Hệ 2: đèn cổng 8 đến 1 của SW-01</text>
+  <text x="64" y="278" font-size="12" font-weight="600" fill="#57534e">Cổng</text>
+  <text x="64" y="314" font-size="12" font-weight="600" fill="#57534e">Đèn</text>
+  <text x="64" y="350" font-size="12" font-weight="600" fill="#57534e">Bit</text>
+  <text x="64" y="384" font-size="12" font-weight="600" fill="#57534e">Trọng số</text>
+  <text x="160" y="278" text-anchor="middle" font-size="13" fill="#57534e">8</text>
+  <circle cx="160" cy="309" r="14" fill="#e7e0dd" stroke="#171719" stroke-width="2"/>
+  <text x="160" y="351" text-anchor="middle" font-size="17" font-weight="700" fill="#171719">0</text>
+  <text x="160" y="384" text-anchor="middle" font-size="13" font-weight="400" fill="#57534e">128</text>
+  <text x="214" y="278" text-anchor="middle" font-size="13" fill="#57534e">7</text>
+  <circle cx="214" cy="309" r="14" fill="#e7e0dd" stroke="#171719" stroke-width="2"/>
+  <text x="214" y="351" text-anchor="middle" font-size="17" font-weight="700" fill="#171719">0</text>
+  <text x="214" y="384" text-anchor="middle" font-size="13" font-weight="400" fill="#57534e">64</text>
+  <text x="268" y="278" text-anchor="middle" font-size="13" fill="#57534e">6</text>
+  <circle cx="268" cy="309" r="14" fill="#e7e0dd" stroke="#171719" stroke-width="2"/>
+  <text x="268" y="351" text-anchor="middle" font-size="17" font-weight="700" fill="#171719">0</text>
+  <text x="268" y="384" text-anchor="middle" font-size="13" font-weight="400" fill="#57534e">32</text>
+  <text x="322" y="278" text-anchor="middle" font-size="13" fill="#57534e">5</text>
+  <circle cx="322" cy="309" r="14" fill="#15803d" stroke="#171719" stroke-width="2"/>
+  <text x="322" y="351" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">1</text>
+  <text x="322" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">16</text>
+  <text x="376" y="278" text-anchor="middle" font-size="13" fill="#57534e">4</text>
+  <circle cx="376" cy="309" r="14" fill="#e7e0dd" stroke="#171719" stroke-width="2"/>
+  <text x="376" y="351" text-anchor="middle" font-size="17" font-weight="700" fill="#171719">0</text>
+  <text x="376" y="384" text-anchor="middle" font-size="13" font-weight="400" fill="#57534e">8</text>
+  <text x="430" y="278" text-anchor="middle" font-size="13" fill="#57534e">3</text>
+  <circle cx="430" cy="309" r="14" fill="#15803d" stroke="#171719" stroke-width="2"/>
+  <text x="430" y="351" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">1</text>
+  <text x="430" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">4</text>
+  <text x="484" y="278" text-anchor="middle" font-size="13" fill="#57534e">2</text>
+  <circle cx="484" cy="309" r="14" fill="#e7e0dd" stroke="#171719" stroke-width="2"/>
+  <text x="484" y="351" text-anchor="middle" font-size="17" font-weight="700" fill="#171719">0</text>
+  <text x="484" y="384" text-anchor="middle" font-size="13" font-weight="400" fill="#57534e">2</text>
+  <text x="538" y="278" text-anchor="middle" font-size="13" fill="#57534e">1</text>
+  <circle cx="538" cy="309" r="14" fill="#15803d" stroke="#171719" stroke-width="2"/>
+  <text x="538" y="351" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">1</text>
+  <text x="538" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">1</text>
+  <text x="660" y="318" text-anchor="middle" font-size="18" font-weight="600" fill="#171719">16 + 4 + 1</text>
+  <text x="660" y="350" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">= 21</text>
+  <text x="660" y="384" text-anchor="middle" font-size="12" fill="#57534e">sáng là 1, tối là 0</text>
+</svg>

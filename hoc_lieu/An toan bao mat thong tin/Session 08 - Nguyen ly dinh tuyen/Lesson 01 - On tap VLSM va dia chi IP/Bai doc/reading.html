@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ôn tập VLSM và địa chỉ IP - Rikkei Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { colors: { rikkei: { red: "#be111c", darkred: "#90000a" }, slate: { 50: "#fbf8f7", 100: "#f7f4f3", 200: "#e7dfde", 300: "#d6cccb", 400: "#a49b9c", 500: "#706b70", 600: "#4d484c", 700: "#3a363a", 800: "#262428", 900: "#171719" }, sky: { 50: "#fdf3f2", 100: "#fbe9e8", 200: "#f3c9c6", 300: "#e9a29d", 400: "#d9625b", 500: "#be111c", 600: "#a50f18", 700: "#8a0e16", 800: "#700b12", 900: "#5a0a0f" } }, fontFamily: { sans: ["Inter", "system-ui", "sans-serif"], montserrat: ["Space Grotesk", "Inter", "sans-serif"], display: ["Space Grotesk", "Inter", "sans-serif"], mono: ["JetBrains Mono", "monospace"] } } } };</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+.rikkei-diagram { max-width: 100%; height: auto; display: block; }
+.rikkei-diagram text { font-family: "Inter", system-ui, sans-serif; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; vertical-align: top; }
+th { background-color: #f1f5f9; font-weight: 600; color: #0f172a; }
+h1, h2, h3, h4 { color: #0f172a; }
+p, li, td { color: #334155; }
+.toc-link, .mobile-toc-link { color: #475569; }
+.toc-link:hover, .mobile-toc-link:hover { color: #0f172a; }
+.toc-link.active { color: #be111c; border-left-color: #be111c; }
+pre code.hljs { padding: 1rem 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; }
+pre { white-space: pre; overflow-x: auto; }
+code[contenteditable] { font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; color: #0f172a; }
+.tracker-line { color: #334155; font-weight: 500; padding: 2px 6px; border-radius: 4px; border-left: 3px solid transparent; white-space: pre; }
+.tracker-line.active-step { background: rgba(190, 17, 28, .10); border-left-color: #be111c; color: #0f172a; font-weight: 700; }
+.sim-cell { padding: 6px 4px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; background: #fff; color: #334155; }
+.sim-cell.current { border-color: #be111c; background: #fff1f2; color: #0f172a; font-weight: 700; }
+.sim-cell.visited { background: #f1f5f9; color: #64748b; }
+.sim-cell.found { border-color: #10b981; background: #d1fae5; color: #065f46; font-weight: 700; }
+.selftest-question { justify-content: flex-start !important; gap: 8px !important; text-align: left !important; }
+.selftest-answer, .selftest-answer * { text-align: left !important; }
+.ks-card { transition: border-color .15s, box-shadow .15s; }
+.ks-card:focus-visible { outline: 2px solid #be111c; outline-offset: 2px; }
+dialog.ks-modal { width: min(880px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: none; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, .35); overflow: hidden; background: #fff; color: #1e293b; }
+dialog.ks-modal[open] { display: flex; flex-direction: column; }
+dialog.ks-modal::backdrop { background: rgba(15, 23, 42, .55); }
+.ks-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+.ks-modal-body { padding: 1.25rem 1.5rem 1.5rem; overflow-y: auto; flex: 1; }
+.ks-modal-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem 1.5rem; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+body.modal-open { overflow: hidden; }
+@media (max-width: 640px) { .ks-modal-head, .ks-modal-body, .ks-modal-foot { padding-left: 1rem; padding-right: 1rem; } }
+</style>
+<style id="ks26-design">
+/* ===== KS26 DESIGN · lớp giao diện chung cho bài đọc (cùng hệ thiết kế với slide bài giảng) =====
+   Phông: Space Grotesk (tiêu đề) · Inter (chữ) · JetBrains Mono (mã, nhãn)
+   Màu: nền #fffdfc · panel #f7f4f3 · đường kẻ #e7dfde · chữ phụ #706b70 · mực #171719 · đỏ #be111c */
+:root {
+  --ks-bg: #fffdfc; --ks-panel: #f7f4f3; --ks-panel-2: #fbe9e8; --ks-line: #e7dfde;
+  --ks-sub: #706b70; --ks-text: #202024; --ks-ink: #171719; --ks-red: #be111c; --ks-green: #19704a;
+  --ks-shadow: 0 18px 50px rgba(35, 21, 20, .08);
+}
+body { background: var(--ks-bg) !important; color: var(--ks-text); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+p, li, td { color: #4d484c; }
+h1, h2, h3, h4 { color: var(--ks-ink); font-family: 'Space Grotesk', Inter, sans-serif !important; }
+h1 { letter-spacing: -0.035em; line-height: 1.08 !important; }
+h2 { letter-spacing: -0.025em; display: flex; align-items: center; gap: 14px; }
+h2::before { content: ''; flex: 0 0 28px; height: 2px; background: var(--ks-red); }
+h3 { letter-spacing: -0.015em; }
+::selection { background: var(--ks-panel-2); }
+
+/* Thanh đầu trang */
+header.fixed { background: rgba(255, 253, 252, .9) !important; backdrop-filter: blur(10px); border-color: var(--ks-line) !important; }
+header.fixed::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 140px; height: 2px; background: var(--ks-red); }
+
+/* Khung bài đọc và mục lục */
+main .bg-white, article.bg-white, .rounded-2xl.bg-white { background: #fff; }
+.toc-link { font-size: 13px; }
+.toc-link.active { color: var(--ks-red) !important; border-left-color: var(--ks-red) !important; font-weight: 600; }
+
+/* Bảng: kiểu bảng gọn của slide */
+table { border-collapse: collapse; }
+th, td { border: 0 !important; border-bottom: 1px solid var(--ks-line) !important; }
+th { background: transparent !important; color: var(--ks-sub) !important; font: 600 11px/1.3 'JetBrains Mono', monospace !important; letter-spacing: .08em; text-transform: uppercase; }
+thead tr { border-bottom: 1px solid var(--ks-line); }
+tbody tr:hover td { background: #fdf8f7; }
+
+/* Mã trong dòng */
+code:not(.hljs):not([contenteditable]) { background: var(--ks-panel-2) !important; color: var(--ks-red) !important; border-radius: 6px; }
+
+/* Khung mã tĩnh: cửa sổ tối như slide */
+div:has(> pre > code.hljs) { background: var(--ks-ink) !important; border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+div:has(> pre > code.hljs) > div:first-child { background: #232227 !important; border-color: #2f2d33 !important; color: #b9b3b6 !important; font-family: 'JetBrains Mono', monospace; }
+div:has(> pre > code.hljs) > div:first-child span { color: #d8d3d5 !important; }
+div:has(> pre > code.hljs) > div:first-child button { background: #2f2d33 !important; border-color: #3b3940 !important; color: #d8d3d5 !important; }
+pre code.hljs { display: block !important; overflow-x: auto; background: var(--ks-ink) !important; color: #f1edee !important; font-family: 'JetBrains Mono', monospace; }
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta { color: #ff8c8c !important; }
+.hljs-string, .hljs-number { color: #a9d6b9 !important; }
+.hljs-comment { color: #8d8d95 !important; font-style: normal !important; }
+.hljs-title, .hljs-title.function_, .hljs-params { color: #f6e3c8 !important; }
+
+/* Khung chạy mã (sandbox): vùng soạn mã tối, kết quả sáng */
+div.relative:has(code[contenteditable]) { background: var(--ks-ink) !important; color: #f1edee !important; border-color: #2f2d33 !important; }
+div:has(> div.relative > pre > code[contenteditable]) { border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+code[contenteditable] { background: var(--ks-ink) !important; color: #f1edee !important; caret-color: #ff8c8c; }
+div.relative:has(code[contenteditable]) > div.absolute { background: #2f2d33 !important; border-color: #3b3940 !important; box-shadow: none !important; }
+div.relative:has(code[contenteditable]) > div.absolute button { color: #d8d3d5 !important; }
+div.relative:has(code[contenteditable]) > div.absolute button:hover { background: #3b3940 !important; color: #ff8c8c !important; }
+[id^="container-sb-"] { background: var(--ks-panel) !important; border-color: var(--ks-line) !important; }
+[id^="output-sb-"], [id^="expected-sb-"] { border-color: var(--ks-line) !important; }
+
+/* Thẻ, hộp thoại, nút */
+.ks-card { border-color: var(--ks-line) !important; border-radius: 16px !important; background: #fff; }
+.ks-card:hover { border-color: rgba(190, 17, 28, .45) !important; box-shadow: 0 22px 54px rgba(73, 19, 18, .12), 0 0 0 3px rgba(190, 17, 28, .08) !important; transform: translateY(-2px); }
+.ks-card { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s, border-color .25s !important; }
+dialog.ks-modal { border-radius: 18px !important; background: var(--ks-bg) !important; color: var(--ks-text) !important; box-shadow: 0 30px 80px rgba(35, 21, 20, .28) !important; }
+dialog.ks-modal::backdrop { background: rgba(23, 23, 25, .55) !important; backdrop-filter: blur(2px); }
+.ks-modal-head { border-color: var(--ks-line) !important; border-top: 3px solid var(--ks-red); }
+.ks-modal-foot { border-color: var(--ks-line) !important; background: var(--ks-panel) !important; }
+button.bg-rikkei-red, a.bg-rikkei-red { border-radius: 999px !important; }
+
+/* Hình minh họa SVG */
+.rikkei-diagram text { font-family: Inter, system-ui, sans-serif; }
+figure, .rikkei-figure { border-radius: 18px; }
+
+/* Thẻ tự kiểm tra và hộp thông tin */
+.selftest-question { border-radius: 12px !important; }
+[class*="border-sky-"] { border-color: #f3c9c6 !important; }
+
+/* Nhãn đầu bài (eyebrow) như slide */
+.ks-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--ks-red); font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.ks-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--ks-red); }
+</style>
+</head>
+<body class="bg-slate-50 text-base text-slate-800 font-sans leading-relaxed min-h-screen">
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 z-40">
+<div class="max-w-[1680px] mx-auto h-full px-6 flex items-center gap-4"><img src="https://rikkei.edu.vn/wp-content/uploads/2025/09/Logo.png" alt="Rikkei Education" class="h-9 object-contain" /><span class="text-sm font-semibold text-slate-500 border-l border-slate-300 pl-4 truncate">Ôn tập VLSM và địa chỉ IP</span></div>
+<div class="w-full h-1 bg-slate-100"><div id="scroll-progress" class="h-full w-0 bg-rikkei-red"></div></div>
+</header>
+<main class="max-w-[1680px] mx-auto px-4 sm:px-6 pt-24 pb-16 flex gap-8">
+<aside class="w-80 shrink-0 hidden lg:block sticky top-24 h-[calc(100vh-120px)] overflow-y-auto pr-2">
+<p class="font-montserrat font-bold text-sm text-slate-700 flex items-center gap-2 mb-4"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p>
+<nav class="flex flex-col border-l border-slate-200 space-y-1 text-sm"><a href="#section-1" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">1. Bài toán: bài VLSM Minh nộp còn hai lỗi</a><a href="#section-2" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">2. Khái niệm và cơ chế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-2-1" class="block py-1 text-slate-500 hover:text-rikkei-red">2.1. Bước 1: kích thước và thứ tự cấp</a><a href="#sec-2-2" class="block py-1 text-slate-500 hover:text-rikkei-red">2.2. Bước 2: chia dần khối, cấp nửa đầu</a><a href="#sec-2-3" class="block py-1 text-slate-500 hover:text-rikkei-red">2.3. Mask, cổng router và phần dự phòng</a><a href="#sec-2-4" class="block py-1 text-slate-500 hover:text-rikkei-red">2.4. Mô phỏng chia khối 192.168.48.0/21</a></div><a href="#section-3" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">3. Ví dụ thực tế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-3-1" class="block py-1 text-slate-500 hover:text-rikkei-red">3.1. Kích thước khi DN-WIFI cần 100 host</a><a href="#sec-3-2" class="block py-1 text-slate-500 hover:text-rikkei-red">3.2. Phân bổ lại khối 10.20.0.0/22</a><a href="#sec-3-3" class="block py-1 text-slate-500 hover:text-rikkei-red">3.3. Cổng router và dự phòng sau khi đổi</a></div><a href="#section-4" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">5. Tự kiểm tra</a></nav>
+</aside>
+<button type="button" id="mobile-toc-toggle" onclick="toggleMobileToc()" class="lg:hidden fixed bottom-6 right-6 z-50 bg-rikkei-red text-white p-3.5 rounded-full shadow-xl flex items-center justify-center" title="Mở mục lục bài đọc"><i class="ph-bold ph-list text-xl"></i></button>
+<div id="mobile-toc-drawer" class="lg:hidden fixed inset-0 z-50 bg-slate-900/40 hidden"><div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white p-6 shadow-2xl overflow-y-auto">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200"><p class="font-montserrat font-bold text-base text-slate-900 flex items-center gap-2"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p><button type="button" onclick="toggleMobileToc()" class="p-1 rounded text-slate-500" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div>
+<nav class="flex flex-col space-y-2 text-sm"><a href="#section-1" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">1. Bài toán: bài VLSM Minh nộp còn hai lỗi</a><a href="#section-2" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">2. Khái niệm và cơ chế</a><a href="#section-3" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">3. Ví dụ thực tế</a><a href="#section-4" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">5. Tự kiểm tra</a></nav></div></div>
+<article class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-sm">
+<div class="border-b border-slate-200 pb-6 mb-8"><div class="ks-eyebrow">Session 08 · Lesson 01 · Bài đọc</div><h1 class="font-montserrat font-bold text-3xl text-slate-900 leading-tight">Ôn tập VLSM và địa chỉ IP</h1></div>
+<section id="section-1" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">1. Bài toán: bài VLSM Minh nộp còn hai lỗi</h2><div class="space-y-4"><figure class="my-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Khối 192.168.48.0/21 chia cho năm mạng L1 đến L5, phần còn lại là dự phòng" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- ===== Thanh trên: cả khối /21 ===== -->
+  <text x="60" y="70" font-size="15" font-weight="700" fill="#171719">Khối 192.168.48.0/21 (2048 địa chỉ)</text>
+  <g stroke="#171719" stroke-width="2">
+    <rect x="60" y="86" width="170" height="64" fill="#fde8e8"/>
+    <rect x="230" y="86" width="170" height="64" fill="#fde8e8"/>
+    <rect x="400" y="86" width="85" height="64" fill="#fde8e8"/>
+    <rect x="485" y="86" width="85" height="64" fill="#ffffff" stroke="#be111c" stroke-width="3"/>
+    <rect x="570" y="86" width="170" height="64" fill="#e7e0dd"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#171719" text-anchor="middle">
+    <text x="145" y="114">L1 /23</text>
+    <text x="315" y="114">L2 /23</text>
+    <text x="442" y="114">L3 /24</text>
+    <text x="527" y="114">L4, L5</text>
+    <text x="655" y="114">Dự phòng</text>
+  </g>
+  <g font-size="12" fill="#57534e" text-anchor="middle">
+    <text x="145" y="136">.48.0, 500 host</text>
+    <text x="315" y="136">.50.0, 500 host</text>
+    <text x="442" y="136">.52.0</text>
+    <text x="527" y="136">.53.0/24</text>
+    <text x="655" y="136">.54.0/23</text>
+  </g>
+
+  <!-- ===== Đường phóng to ===== -->
+  <g stroke="#be111c" stroke-width="2" stroke-dasharray="7 6" fill="none">
+    <path d="M485 150 L60 236"/>
+    <path d="M570 150 L740 236"/>
+  </g>
+  <text x="400" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#be111c">Phóng to 192.168.53.0/24 (256 địa chỉ)</text>
+
+  <!-- ===== Thanh dưới: 192.168.53.0/24 ===== -->
+  <g stroke="#171719" stroke-width="2">
+    <rect x="60" y="236" width="170" height="64" fill="#fde8e8"/>
+    <rect x="230" y="236" width="11" height="64" fill="#dcfce7" stroke="#15803d"/>
+    <rect x="241" y="236" width="159" height="64" fill="#e7e0dd"/>
+    <rect x="400" y="236" width="170" height="64" fill="#e7e0dd"/>
+    <rect x="570" y="236" width="170" height="64" fill="#e7e0dd"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#171719" text-anchor="middle">
+    <text x="145" y="264">L4 /26</text>
+    <text x="320" y="264">Dự phòng</text>
+    <text x="485" y="264">Dự phòng</text>
+    <text x="655" y="264">Dự phòng</text>
+  </g>
+  <g font-size="12" fill="#57534e" text-anchor="middle">
+    <text x="145" y="286">.53.0, 50 host</text>
+    <text x="320" y="286">/30, /29, /28, /27</text>
+    <text x="485" y="286">.53.128/26</text>
+    <text x="655" y="286">.53.192/26</text>
+  </g>
+  <path d="M235 300 L235 330" stroke="#15803d" stroke-width="2"/>
+  <text x="235" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">L5 .53.64/30, nối R1 và R2</text>
+
+  <!-- ===== Chú thích ===== -->
+  <g font-size="13" fill="#171719">
+    <rect x="60" y="378" width="18" height="18" fill="#fde8e8" stroke="#171719" stroke-width="2"/>
+    <text x="86" y="392">Đã cấp, 1348 địa chỉ</text>
+    <rect x="290" y="378" width="18" height="18" fill="#e7e0dd" stroke="#171719" stroke-width="2"/>
+    <text x="316" y="392">Dự phòng, 700 địa chỉ</text>
+    <text x="740" y="392" text-anchor="end" fill="#57534e">Độ dài thanh tỉ lệ số địa chỉ</text>
+  </g>
+</svg>
+<figcaption class="text-center text-sm text-slate-500 italic mt-3">Hình 1.1: Khối 192.168.48.0/21 sau khi chia cho năm mạng L1 đến L5, phần xám là dự phòng</figcaption></figure>
+<p class="text-slate-600 leading-relaxed">Trước khi cấu hình router, chị Hạnh giao Minh bài ôn: chia khối <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.48.0/21</code> cho L1 500 host, L2 500, L3 200, L4 50 và L5 2 (đường nối hai router R1, R2).</p>
+<p class="text-slate-600 leading-relaxed">Bài Minh nộp có hai lỗi. Minh cấp L5 trước rồi ghi L4 là <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.4/26</code>, khiến L4 chồng lên bốn địa chỉ của L5. Phần dự phòng Minh chỉ ghi hai mạng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/26</code>, bỏ quên 572 địa chỉ; lần cấp sau dễ cấp trùng hoặc để phí.</p>
+<p class="text-slate-600 leading-relaxed">Bài này chữa lại từng bước: kích thước, phân bổ, mask, cổng router và phần dự phòng.</p></div></section>
+<section id="section-2" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">2. Khái niệm và cơ chế</h2><div class="space-y-4"><h3 id="sec-2-1" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.1. Bước 1: kích thước và thứ tự cấp</h3>
+<p class="text-slate-600 leading-relaxed">Mỗi yêu cầu chọn số nhỏ nhất trong dãy 2^k - 2 không nhỏ hơn số host cần; k là số bit host, prefix là 32 - k.</p>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Kích thước năm mạng của bài ôn</span></span>
+<button type="button" onclick="copySandboxCode('static-code-1', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-1" class="hljs language-plaintext">Mạng  Host cần  Host tối đa  Bit host  Prefix  Số địa chỉ
+L1    500       510          9         /23     512
+L2    500       510          9         /23     512
+L3    200       254          8         /24     256
+L4    50        62           6         /26     64
+L5    2         2            2         /30     4</code></pre></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Sắp từ lớn đến nhỏ</strong>: danh sách trên đã đúng thứ tự; L1 và L2 cùng cỡ thì giữ thứ tự đề.</li><li><strong class="font-semibold text-slate-900">Kiểm tra tổng</strong>: 512 + 512 + 256 + 64 + 4 = 1348 địa chỉ, không vượt 2048 địa chỉ của khối <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/21</code>.</li><li><strong class="font-semibold text-slate-900">Vì sao cấp lớn trước</strong>: mạng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/n</code> có 2^(32 - n) địa chỉ, phải bắt đầu ở bội của số đó. Cấp lớn trước thì địa chỉ trống kế tiếp luôn là bội của cỡ nhỏ hơn; cấp nhỏ trước thì mạng lớn đến sau phải nhảy qua lỗ trống hoặc chồng lên mạng đã cấp.</li></ul>
+<h3 id="sec-2-2" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.2. Bước 2: chia dần khối, cấp nửa đầu</h3>
+<p class="text-slate-600 leading-relaxed">Khối <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/21</code> cố định 5 bit đầu của octet ba (48 = <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">00110000</code>); mượn thêm 2 bit được bốn mạng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/23</code>.</p>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Octet ba khi chia 192.168.48.0/21 thành bốn mạng /23</span></span>
+<button type="button" onclick="copySandboxCode('static-code-2', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-2" class="hljs language-plaintext">Octet 3   5 bit khối   2 bit mượn   Bit còn lại   Mạng con
+48        00110        00           0             192.168.48.0/23  cấp L1
+50        00110        01           0             192.168.50.0/23  cấp L2
+52        00110        10           0             192.168.52.0/23  chia tiếp
+54        00110        11           0             192.168.54.0/23  dự phòng</code></pre></div>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Chia dần khối 192.168.48.0/21, cấp nửa đầu</span></span>
+<button type="button" onclick="copySandboxCode('static-code-3', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-3" class="hljs language-plaintext">Bước  Chia                              Cấp                    Còn trống sau bước
+1     /21 thành bốn /23                 L1 192.168.48.0/23     192.168.52.0/23
+                                        L2 192.168.50.0/23     192.168.54.0/23
+2     192.168.52.0/23 thành hai /24     L3 192.168.52.0/24     192.168.53.0/24, 192.168.54.0/23
+3     192.168.53.0/24 thành bốn /26     L4 192.168.53.0/26     192.168.53.64/26, .128/26, .192/26
+                                                               192.168.54.0/23
+4     192.168.53.64/26 chia đôi         L5 192.168.53.64/30    phần dự phòng, xem mục 2.3
+      bốn lần tới /30</code></pre></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Cấp nửa đầu</strong>: sau mỗi lần chia, mạng đang chờ nhận nửa đầu; nửa sau chia tiếp hoặc để dự phòng.</li></ul>
+<h3 id="sec-2-3" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.3. Mask, cổng router và phần dự phòng</h3>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Bảng mạng con của bài 192.168.48.0/21</span></span>
+<button type="button" onclick="copySandboxCode('static-code-4', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-4" class="hljs language-plaintext">Mạng  Mạng con           Mask              Khả dụng đầu – cuối   Broadcast  Cổng router
+L1    192.168.48.0/23    255.255.254.0     .48.1 – .49.254       .49.255    R1 g0/1 .48.1
+L2    192.168.50.0/23    255.255.254.0     .50.1 – .51.254       .51.255    R1 g0/2 .50.1
+L3    192.168.52.0/24    255.255.255.0     .52.1 – .52.254       .52.255    R2 g0/1 .52.1
+L4    192.168.53.0/26    255.255.255.192   .53.1 – .53.62        .53.63     R2 g0/2 .53.1
+L5    192.168.53.64/30   255.255.255.252   .53.65 – .53.66       .53.67     R1 g0/0 .53.65
+                                                                            R2 g0/0 .53.66</code></pre></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Cổng router</strong> nhận địa chỉ khả dụng đầu tiên, là default gateway (cổng mặc định) của máy trong mạng; ví dụ máy L1 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.48.10</code>, mask 255.255.254.0, gateway <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.48.1</code>.</li><li><strong class="font-semibold text-slate-900">Mạng nối hai router</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/30</code> chỉ có hai địa chỉ khả dụng: R1 nhận .65, R2 nhận .66; .67 là broadcast.</li><li><strong class="font-semibold text-slate-900">Phần dự phòng</strong> gồm mọi nửa sau chưa cấp: 1348 + 700 = 2048, đúng khối <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/21</code>. Hai mạng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/26</code> cuối gộp được thành một <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/25</code>.</li></ul>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Phần dự phòng của khối 192.168.48.0/21</span></span>
+<button type="button" onclick="copySandboxCode('static-code-5', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-5" class="hljs language-plaintext">Mạng                 Số địa chỉ
+192.168.53.68/30     4
+192.168.53.72/29     8
+192.168.53.80/28     16
+192.168.53.96/27     32
+192.168.53.128/26    64
+192.168.53.192/26    64
+192.168.54.0/23      512
+Tổng                 700</code></pre></div>
+<h3 id="sec-2-4" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.4. Mô phỏng chia khối 192.168.48.0/21</h3>
+<p class="text-slate-600 leading-relaxed">Chọn tình huống rồi bấm Tiếp theo để xem mạng vừa cấp và phần còn trống sau từng bước, lỗi L4 chồng lên L5, và cách cộng đủ phần dự phòng.</p>
+<style>
+.sim-cell.fail { border-color: #e11d48; background: #ffe4e6; color: #9f1239; font-weight: 700; }
+.sim-node-label { display: block; font-size: 11px; font-weight: 500; color: #64748b; margin-top: 2px; }
+</style>
+<div class="w-full my-8 rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm" id="viz-flow">
+  <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 bg-slate-50 text-sm">
+    <label for="sim-op" class="font-semibold text-slate-700">Tình huống</label>
+    <select id="sim-op" onchange="simReset()" class="px-2 py-1 rounded-md border border-slate-300 bg-white"></select>
+    <button type="button" id="sim-btn-auto" onclick="simToggleAuto()" class="px-3 py-1.5 rounded-md bg-rikkei-red text-white font-semibold flex items-center gap-1"><i class="ph-bold ph-play"></i> Tự động chạy</button>
+    <button type="button" onclick="simStep(-1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-back"></i> Lùi lại</button>
+    <button type="button" onclick="simStep(1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-forward"></i> Tiếp theo</button>
+    <button type="button" onclick="simReset()" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-arrow-counter-clockwise"></i> Thử lại</button>
+    <label for="sim-speed" class="text-slate-700">Tốc độ</label>
+    <select id="sim-speed" onchange="simSetSpeed()" class="px-2 py-1 rounded-md border border-slate-300 bg-white">
+      <option value="2500">2.5s</option><option value="1500" selected>1.5s</option><option value="800">0.8s</option>
+    </select>
+    <span id="sim-badge" class="ml-auto text-xs font-semibold text-slate-600">Bước 0</span>
+  </div>
+  <div class="p-4 space-y-4">
+    <div><p id="sim-nodes-title" class="text-xs font-bold text-slate-600 mb-2"></p><div id="sim-nodes" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm"></div></div>
+    <div><p id="sim-table-title" class="text-xs font-bold text-slate-600 mb-2"></p>
+      <div class="overflow-x-auto"><table class="w-full text-sm"><tbody id="sim-rows"></tbody></table></div></div>
+  </div>
+  <div class="p-3 border-t border-slate-200 bg-slate-50 text-sm text-slate-800" id="sim-console">Chọn tình huống rồi bấm Tiếp theo.</div>
+</div>
+</div></section>
+<section id="section-3" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">3. Ví dụ thực tế</h2><div class="space-y-4"><p class="text-slate-600 leading-relaxed">Ba ví dụ trên khối của Sao Biển, giả sử Wi-Fi khách Đà Nẵng (DN-WIFI) cần 100 host thay vì 60: 3.1 áp dụng mục 2.1 (kích thước), 3.2 áp dụng mục 2.2 (chia khối), 3.3 áp dụng mục 2.3 (cổng router, dự phòng).</p><p class="text-sm text-slate-500 flex items-center gap-1.5"><i class="ph-bold ph-cursor-click"></i> Bấm vào từng ví dụ để xem chi tiết.</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4"><button type="button" id="sec-3-1" onclick="openModal('modal-sec-3-1')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 1</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Kích thước khi DN-WIFI cần 100 host</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.1: 100 host cần /25, danh sách sắp lại và vẫn vừa khối /22.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-2" onclick="openModal('modal-sec-3-2')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 2</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Phân bổ lại khối 10.20.0.0/22</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.2: chia đôi dần, DN-WIFI nhận trọn nửa sau của 10.20.2.0/24.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-3" onclick="openModal('modal-sec-3-3')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 3</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Cổng router và dự phòng sau khi đổi</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.3: đổi một yêu cầu thì cổng router của HN-SRV và WAN cũng đổi.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button></div><dialog id="modal-sec-3-1" class="ks-modal" aria-labelledby="modal-sec-3-1-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 1</p><h3 id="modal-sec-3-1-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Kích thước khi DN-WIFI cần 100 host</h3></div><button type="button" onclick="closeModal('modal-sec-3-1')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Khối <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">10.20.0.0/22</code> (1024 địa chỉ) cho HN-NV 400 host, DN-NV 120, DN-WIFI 100 (giả sử), HN-SRV 20, WAN 2. Tìm prefix, thứ tự cấp và kiểm tra tổng.</p></div>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Kích thước và thứ tự cấp khi DN-WIFI cần 100 host</span></span>
+<button type="button" onclick="copySandboxCode('static-code-6', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-6" class="hljs language-plaintext">Thứ tự  Mạng     Host cần  Host tối đa  Prefix  Số địa chỉ
+1       HN-NV    400       510          /23     512
+2       DN-NV    120       126          /25     128
+3       DN-WIFI  100       126          /25     128
+4       HN-SRV   20        30           /27     32
+5       WAN      2         2            /30     4</code></pre></div>
+<p class="text-slate-600 leading-relaxed">Tổng 804 địa chỉ, không vượt 1024 nên vừa khối.</p></div><div class="ks-modal-foot"><span></span><button type="button" onclick="switchModal('modal-sec-3-1', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Phân bổ lại khối 10.20.0.0/22 <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-2" class="ks-modal" aria-labelledby="modal-sec-3-2-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 2</p><h3 id="modal-sec-3-2-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Phân bổ lại khối 10.20.0.0/22</h3></div><button type="button" onclick="closeModal('modal-sec-3-2')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Chia khối <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">10.20.0.0/22</code> cho năm prefix vừa sắp (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/23</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/25</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/25</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/27</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/30</code>), ghi phần còn trống sau mỗi lần cấp.</p></div>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Phân bổ khối 10.20.0.0/22 khi DN-WIFI cần 100 host</span></span>
+<button type="button" onclick="copySandboxCode('static-code-7', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-7" class="hljs language-plaintext">Cấp                       Còn trống sau khi cấp
+HN-NV   10.20.0.0/23      10.20.2.0/23
+DN-NV   10.20.2.0/25      10.20.2.128/25, 10.20.3.0/24
+DN-WIFI 10.20.2.128/25    10.20.3.0/24
+HN-SRV  10.20.3.0/27      10.20.3.32/27, 10.20.3.64/26, 10.20.3.128/25
+WAN     10.20.3.32/30     10.20.3.36/30, 10.20.3.40/29, 10.20.3.48/28,
+                          10.20.3.64/26, 10.20.3.128/25</code></pre></div></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-1')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Kích thước khi DN-WIFI cần 100 host</button><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Cổng router và dự phòng sau khi đổi <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-3" class="ks-modal" aria-labelledby="modal-sec-3-3-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 3</p><h3 id="modal-sec-3-3-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Cổng router và dự phòng sau khi đổi</h3></div><button type="button" onclick="closeModal('modal-sec-3-3')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">So cổng router và dự phòng giữa kế hoạch thật (DN-WIFI 60 host) và bản giả sử 100 host.</p></div>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Cổng router và dự phòng: kế hoạch thật và bản giả sử</span></span>
+<button type="button" onclick="copySandboxCode('static-code-8', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-8" class="hljs language-plaintext">Mục                        Kế hoạch thật                Giả sử DN-WIFI 100 host
+DN-WIFI, R-02 g0/2         10.20.2.129 255.255.255.192  10.20.2.129 255.255.255.128
+HN-SRV,  R-01 g0/2         10.20.2.193 255.255.255.224  10.20.3.1   255.255.255.224
+WAN, R-01 g0/0 và R-02 g0/0 10.20.2.225 và 10.20.2.226   10.20.3.33 và 10.20.3.34
+Dự phòng                   1024 - 740 = 284 địa chỉ     1024 - 804 = 220 địa chỉ</code></pre></div>
+<p class="text-slate-600 leading-relaxed">Lesson 02 cấu hình theo kế hoạch thật. Chốt bảng phân bổ trước khi gõ lệnh, vì đổi một yêu cầu kéo theo đổi địa chỉ cổng router.</p></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-3', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Phân bổ lại khối 10.20.0.0/22</button><button type="button" onclick="closeModal('modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold">Đóng và đọc tiếp</button></div></dialog></div></section>
+<section id="section-4" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">4. Lỗi thường gặp và bảng quyết định</h2><div class="space-y-4"><h3 id="sub-0" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Lỗi thường gặp 1: cấp L5 trước L4</h3>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Tình huống:</strong> Minh thấy L5 chỉ cần 4 địa chỉ nên cấp L5 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.0/30</code> trước, rồi ghi L4 là <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.4/26</code>.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Chạy thử:</strong> xét dải địa chỉ thật của từng dòng.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Minh ghi</th><th class="px-4 py-3 text-left">Dải địa chỉ thật</th><th class="px-4 py-3 text-left">Kết quả</th></tr></thead><tbody><tr><td class="px-4 py-3">L5 .53.0/30</td><td class="px-4 py-3">.53.0 – .53.3</td><td class="px-4 py-3">Đúng</td></tr><tr><td class="px-4 py-3">L4 .53.4/26</td><td class="px-4 py-3">.53.0 – .53.63 (mạng .53.0/26)</td><td class="px-4 py-3">Chồng L5</td></tr><tr><td class="px-4 py-3">L4 dời tới .53.64/26</td><td class="px-4 py-3">.53.64 – .53.127</td><td class="px-4 py-3">Hết chồng, bỏ phí .53.4 – .53.63</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Vì sao:</strong> theo mục 2.1, mạng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/26</code> có 64 địa chỉ nên phải bắt đầu ở bội của 64 (octet bốn là 0, 64, 128 hoặc 192); .4 không phải bội của 64.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Cách sửa:</strong> cấp L4 trước tại <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.0/26</code>, rồi L5 tại <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.64/30</code> như bảng mục 2.2.</p>
+<h3 id="sub-6" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Lỗi thường gặp 2: phần dự phòng chỉ ghi hai mạng /26</h3>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Tình huống:</strong> Minh ghi phần dự phòng là <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.128/26</code> và <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.192/26</code>.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Chạy thử:</strong> cộng dồn số địa chỉ, khối <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/21</code> phải đủ 2048.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Phần</th><th class="px-4 py-3 text-left">Số địa chỉ</th><th class="px-4 py-3 text-left">Cộng dồn</th></tr></thead><tbody><tr><td class="px-4 py-3">Năm mạng đã cấp</td><td class="px-4 py-3">1348</td><td class="px-4 py-3">1348</td></tr><tr><td class="px-4 py-3">Hai mạng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/26</code> Minh ghi</td><td class="px-4 py-3">128</td><td class="px-4 py-3">1476</td></tr><tr><td class="px-4 py-3">Bỏ sót <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/30</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/29</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/28</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/27</code></td><td class="px-4 py-3">60</td><td class="px-4 py-3">1536</td></tr><tr><td class="px-4 py-3">Bỏ sót <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/23</code> cuối</td><td class="px-4 py-3">512</td><td class="px-4 py-3">2048</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Vì sao:</strong> theo mục 2.2, mỗi lần chia để lại một nửa sau; bước 1 để lại <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.54.0/23</code>, bước 4 để lại bốn mạng nhỏ.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Cách sửa:</strong> ghi đủ bảy mạng như mục 2.3; mỗi khi xong một bài phân bổ, cộng đã cấp với dự phòng để thấy ngay chỗ thiếu.</p>
+<h3 id="sub-12" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Bảng quyết định</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Câu hỏi</th><th class="px-4 py-3 text-left">Cách làm</th></tr></thead><tbody><tr><td class="px-4 py-3">Mạng cần h host dùng prefix nào?</td><td class="px-4 py-3">Số nhỏ nhất của dãy 2^k - 2 không nhỏ hơn h, prefix 32 - k</td></tr><tr><td class="px-4 py-3">Cấp mạng nào trước?</td><td class="px-4 py-3">Mạng nhiều host nhất</td></tr><tr><td class="px-4 py-3">Mạng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/n</code> bắt đầu ở đâu?</td><td class="px-4 py-3">Bội của 2^(32 - n)</td></tr><tr><td class="px-4 py-3">Cổng router lấy địa chỉ nào?</td><td class="px-4 py-3">Địa chỉ khả dụng đầu tiên</td></tr><tr><td class="px-4 py-3">Dự phòng đã đủ chưa?</td><td class="px-4 py-3">Đã cấp cộng dự phòng bằng số địa chỉ của khối</td></tr></tbody></table></div></div></section>
+<section id="section-5" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">5. Tự kiểm tra</h2><div class="space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-2 flex items-center gap-2"><i class="ph-bold ph-sparkle"></i> Học cùng AI (mức AI-1)</p><ul class="list-disc pl-6 space-y-2 text-slate-600"><li>Câu lệnh mẫu: "Cho tôi một khối /21 và năm yêu cầu host để tôi tự phân bổ VLSM; chỉ chấm sau khi tôi trả lời, không đưa đáp án trước."</li><li>Kiểm chứng: nếu AI chấm phần dự phòng của bài <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/21</code> mà thiếu <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.54.0/23</code>, cộng lại như bảng Lỗi 2 ở Mục 4: tổng phải là 2048.</li></ul></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 1. L3 nhận <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.52.0/24</code>. Cổng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">g0/1</code> của R2 nối L3 nhận địa chỉ và mask nào?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="A" class="accent-rikkei-red" /><span>A. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.52.0</code> và 255.255.255.0</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="B" class="accent-rikkei-red" /><span>B. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.52.1</code> và 255.255.254.0</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="C" class="accent-rikkei-red" /><span>C. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.52.1</code> và 255.255.255.0</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="D" class="accent-rikkei-red" /><span>D. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.52.254</code> và 255.255.255.192</span></label></div><div id="feedback-q1" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: C</strong>. Cổng router nhận địa chỉ khả dụng đầu tiên của mạng: 192.168.52.0 + 1 = 192.168.52.1. Mạng /24 có mask 255.255.255.0; 192.168.52.0 là địa chỉ mạng, không gán cho cổng được.</div></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 2. Giả sử L4 cần 70 host thay vì 50; L1, L2, L3 giữ nguyên. L4 dùng prefix nào và bắt đầu ở đâu?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="A" class="accent-rikkei-red" /><span>A. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/26</code>, tại <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.0</code></span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="B" class="accent-rikkei-red" /><span>B. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/25</code>, tại <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.0</code></span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="C" class="accent-rikkei-red" /><span>C. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/25</code>, tại <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.53.64</code></span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="D" class="accent-rikkei-red" /><span>D. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">/24</code>, tại <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.54.0</code></span></label></div><div id="feedback-q2" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: B</strong>. 70 host vượt 62 của /26 nên cần 126 host, tức 7 bit host, prefix /25. Sau L3 192.168.52.0/24, địa chỉ trống kế tiếp là 192.168.53.0, là bội của 128 nên L4 nhận 192.168.53.0/25.</div></div>
+<p class="font-semibold text-slate-900 mb-2">Tài liệu tham khảo</p><ul class="space-y-2 list-none pl-0 mb-4"><li><a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> RFC 4632, Classless Inter-domain Routing (CIDR)</a></li><li><a href="https://www.netacad.com/courses/networking-basics" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Cisco Networking Academy, Networking Basics</a></li></ul>
+<p class="text-slate-600 leading-relaxed">Tự học thêm: Lesson 02 dùng bảng mục 2.3 để gán địa chỉ cho cổng R1, R2.</p>
+<button type="button" id="btn-check-answers" onclick="checkSelfTest()" class="w-full py-3 bg-rikkei-red text-white font-bold text-sm rounded-xl">Kiểm tra đáp án</button><div id="selftest-result" class="hidden mt-4 p-4 rounded-xl border border-slate-200 text-sm font-semibold text-center"></div></div></section>
+
+</article>
+</main>
+
+<script>
+function toggleMobileToc() {
+  var drawer = document.getElementById("mobile-toc-drawer");
+  if (drawer) drawer.classList.toggle("hidden");
+}
+
+window.addEventListener("scroll", function () {
+  var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var bar = document.getElementById("scroll-progress");
+  if (bar && h > 0) bar.style.width = (document.documentElement.scrollTop / h) * 100 + "%";
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var links = document.querySelectorAll(".toc-link");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.getAttribute("id");
+      links.forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+      });
+    });
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  document.querySelectorAll("article section[id]").forEach(function (s) { observer.observe(s); });
+  document.querySelectorAll("code[data-original]").forEach(function (el) { el._originalText = el.textContent; });
+  if (window.hljs) {
+    document.querySelectorAll("pre code").forEach(function (block) { hljs.highlightElement(block); });
+  }
+  if (typeof simReset === "function") simReset();
+});
+
+/* Sandbox Python chạy bằng Pyodide */
+var pyodideInstance = null;
+async function getPyodide() {
+  if (!pyodideInstance && window.loadPyodide) pyodideInstance = await window.loadPyodide();
+  return pyodideInstance;
+}
+
+async function runPythonCode(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (!editor || !output) return;
+  if (container) container.classList.remove("hidden");
+  var code = editor.innerText || editor.textContent;
+  var preludeIds = (editor.getAttribute("data-prelude") || "").split(",").filter(Boolean);
+  var prelude = preludeIds.map(function (id) {
+    var el = document.getElementById("py-prelude-" + id);
+    return el ? el.textContent : "";
+  }).join("\n");
+  output.innerText = "Đang khởi tạo trình thông dịch Python trong trình duyệt...";
+  try {
+    var pyodide = await getPyodide();
+    if (!pyodide) { output.innerText = "Không tải được trình thông dịch Python. Kiểm tra kết nối mạng."; return; }
+    var buffer = "";
+    pyodide.setStdout({ batched: function (s) { buffer += s + "\n"; } });
+    pyodide.setStderr({ batched: function (s) { buffer += "Lỗi: " + s + "\n"; } });
+    try {
+      await pyodide.runPythonAsync("import sys\nfor _k in [k for k in list(sys.modules['__main__'].__dict__) if not k.startswith('__') and k not in ('sys',)]:\n    del sys.modules['__main__'].__dict__[_k]");
+    } catch (e) {}
+    if (prelude) await pyodide.runPythonAsync(prelude);
+    await pyodide.runPythonAsync(code);
+    output.innerText = buffer.trim() || "Chạy xong, không có dòng in ra.";
+    showMatch(editorId, buffer.trim());
+  } catch (err) {
+    output.innerText = "Lỗi khi chạy:\n" + err;
+  }
+}
+
+function clearSandbox(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (editor) {
+    var orig = editor._originalText || editor.getAttribute("data-original");
+    if (orig) {
+      editor.textContent = orig;
+      editor.removeAttribute("data-highlighted");
+      if (window.hljs) hljs.highlightElement(editor);
+    }
+  }
+  if (output) output.innerText = "";
+  if (container) container.classList.add("hidden");
+}
+
+function copySandboxCode(editorId, btn) {
+  var editor = document.getElementById(editorId);
+  if (!editor || !navigator.clipboard) return;
+  navigator.clipboard.writeText(editor.innerText || editor.textContent).then(function () {
+    var old = btn.innerHTML;
+    btn.innerHTML = '<i class="ph-bold ph-check text-emerald-600 text-xs"></i> Đã chép';
+    setTimeout(function () { btn.innerHTML = old; }, 1500);
+  }).catch(function () {});
+}
+
+/* Tự kiểm tra */
+var SELFTEST_KEYS = {"q1": "C", "q2": "B"};
+function checkSelfTest() {
+  var correct = 0;
+  var total = Object.keys(SELFTEST_KEYS).length;
+  Object.keys(SELFTEST_KEYS).forEach(function (q) {
+    var chosen = document.querySelector('input[name="' + q + '"]:checked');
+    var fb = document.getElementById("feedback-" + q);
+    var ok = chosen && chosen.value === SELFTEST_KEYS[q];
+    if (ok) correct++;
+    fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+    fb.classList.add(ok ? "bg-emerald-50" : "bg-rose-50", ok ? "border-emerald-200" : "border-rose-200");
+  });
+  var res = document.getElementById("selftest-result");
+  res.classList.remove("hidden");
+  res.textContent = "Bạn trả lời đúng " + correct + "/" + total + " câu.";
+}
+
+/* So khớp kết quả chạy với kết quả mong đợi */
+function normOut(t) { return (t || "").replace(/\r/g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").trim(); }
+function showMatch(editorId, actual) {
+  var n = editorId.replace("code-", "");
+  var exp = document.getElementById("expected-" + n);
+  var badge = document.getElementById("match-" + n);
+  if (!exp || !badge) return;
+  var ok = normOut(exp.textContent) === normOut(actual);
+  badge.classList.remove("hidden", "text-emerald-700", "text-amber-700");
+  badge.classList.add(ok ? "text-emerald-700" : "text-amber-700");
+  badge.textContent = ok ? "Khớp với kết quả mong đợi." : "Chưa khớp với kết quả mong đợi. Nếu bạn đã sửa mã, bấm nút khôi phục để chạy lại mã gốc.";
+}
+
+/* Thẻ tóm tắt mở hộp thoại chi tiết */
+function openModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  document.body.classList.add("modal-open");
+  var body = d.querySelector(".ks-modal-body");
+  if (body) body.scrollTop = 0;
+}
+function closeModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.close === "function") d.close(); else d.removeAttribute("open");
+  document.body.classList.remove("modal-open");
+}
+function switchModal(fromId, toId) { closeModal(fromId); openModal(toId); }
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("dialog.ks-modal").forEach(function (d) {
+    d.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
+    d.addEventListener("click", function (e) { if (e.target === d) closeModal(d.id); });
+  });
+});
+
+/* ===== Dữ liệu mô phỏng của lesson (phần duy nhất thay đổi giữa các lesson) =====
+   nodes: các ô hiển thị theo hàng ngang; label là dòng chính, sub là dòng phụ.
+   frames: mỗi bước gồm
+     cur  - chỉ số ô đang xử lý (-1 nếu không có)
+     done - các ô đã qua
+     fail - các ô gặp sự cố (tô đỏ)
+     ok   - các ô hoàn thành (tô xanh)
+     rows - các dòng [tên, giá trị] của bảng trạng thái
+     msg  - câu giải thích của bước */
+var SIM_TITLES = { nodes: "Năm mạng của bài ôn trong khối 192.168.48.0/21, sắp từ lớn đến nhỏ", table: "Trạng thái sau bước này" };
+var SIM_NODES = [
+  { label: "L1", sub: "500 host, /23" },
+  { label: "L2", sub: "500 host, /23" },
+  { label: "L3", sub: "200 host, /24" },
+  { label: "L4", sub: "50 host, /26" },
+  { label: "L5", sub: "2 host, /30" },
+  { label: "Dự phòng", sub: "phần chưa cấp" }
+];
+var SIM_DATA = {
+  dung: {
+    name: "Cấp lớn trước, chia dần khối",
+    frames: [
+      { cur: -1, done: [], rows: [["Khối được cấp", "192.168.48.0/21, 2048 địa chỉ"], ["Tổng cần", "512 + 512 + 256 + 64 + 4 = 1348"], ["Phần còn trống", "192.168.48.0/21"]], msg: "Năm mạng đã có prefix và đã sắp từ lớn đến nhỏ. Tổng 1348 địa chỉ, vừa khối 2048 địa chỉ." },
+      { cur: 1, done: [0], ok: [0, 1], rows: [["Khối đang chia", "/21 thành bốn /23 (mượn 2 bit của octet ba)"], ["Mạng vừa cấp", "L1: 192.168.48.0/23, L2: 192.168.50.0/23"], ["Phần còn trống", "192.168.52.0/23, 192.168.54.0/23"]], msg: "Hai bit mượn 00 và 01 cho octet ba 48 và 50: L1 và L2 nhận hai mạng /23 đầu. Hai mạng /23 sau còn trống." },
+      { cur: 2, done: [0, 1], ok: [2], rows: [["Khối đang chia", "192.168.52.0/23 thành hai /24"], ["Mạng vừa cấp", "L3: 192.168.52.0/24"], ["Phần còn trống", "192.168.53.0/24, 192.168.54.0/23"]], msg: "Chia 192.168.52.0/23 làm đôi. Nửa đầu 192.168.52.0/24 cấp cho L3, nửa sau 192.168.53.0/24 chia tiếp." },
+      { cur: 3, done: [0, 1, 2], ok: [3], rows: [["Khối đang chia", "192.168.53.0/24 thành bốn /26"], ["Mạng vừa cấp", "L4: 192.168.53.0/26"], ["Phần còn trống", "192.168.53.64/26, 192.168.53.128/26, 192.168.53.192/26, 192.168.54.0/23"]], msg: "Chia 192.168.53.0/24 thành bốn /26. L4 nhận mạng đầu 192.168.53.0/26, dải khả dụng .53.1 đến .53.62." },
+      { cur: 4, done: [0, 1, 2, 3], ok: [4, 5], rows: [["Khối đang chia", "192.168.53.64/26, chia đôi bốn lần tới /30"], ["Mạng vừa cấp", "L5: 192.168.53.64/30, R1 .65 và R2 .66"], ["Phần dự phòng", "53.68/30, 53.72/29, 53.80/28, 53.96/27, 53.128/26, 53.192/26, 54.0/23"], ["Kiểm tra", "1348 đã cấp + 700 dự phòng = 2048"]], msg: "L5 nhận 192.168.53.64/30, đủ hai địa chỉ cho hai đầu đường nối R1 và R2. Bảy mạng còn lại là phần dự phòng, cộng đủ 2048." }
+    ]
+  },
+  sai: {
+    name: "Minh cấp L5 trước L4: địa chỉ bị chồng",
+    frames: [
+      { cur: -1, done: [0, 1, 2], rows: [["Đã cấp đúng", "L1 192.168.48.0/23, L2 192.168.50.0/23, L3 192.168.52.0/24"], ["Phần còn trống", "192.168.53.0/24, 192.168.54.0/23"], ["Thứ tự Minh dùng", "L5 trước, rồi L4"]], msg: "Ba mạng đầu đúng. Minh thấy L5 nhỏ nên cấp trước, mỗi mạng đặt ngay ở địa chỉ trống kế tiếp." },
+      { cur: 4, done: [0, 1, 2], ok: [4], rows: [["Minh ghi", "L5: 192.168.53.0/30"], ["Dải địa chỉ", ".53.0 – .53.3"], ["Địa chỉ trống kế tiếp", "192.168.53.4"]], msg: "L5 nhận 192.168.53.0/30, gồm bốn địa chỉ .53.0 đến .53.3. Mạng này tự nó đúng." },
+      { cur: 3, done: [0, 1, 2], fail: [3, 4], rows: [["Minh ghi", "L4: 192.168.53.4/26"], ["Mạng thật theo /26", "192.168.53.0/26, tức .53.0 – .53.63"], ["Kết quả", "chồng bốn địa chỉ của L5"]], msg: "Mạng /26 có 64 địa chỉ, phải bắt đầu ở bội của 64. Với prefix /26, địa chỉ .53.4 thuộc mạng 192.168.53.0/26, chồng lên L5." },
+      { cur: -1, done: [0, 1, 2], ok: [3, 4], rows: [["Cách sửa", "cấp L4 trước: 192.168.53.0/26"], ["Sau đó", "L5: 192.168.53.64/30"], ["Lý do", "64 là bội của 4 nên L5 bắt đầu đúng ranh giới"]], msg: "Cấp lớn trước thì địa chỉ trống kế tiếp .53.64 vừa là bội của 64 vừa là bội của 4, không chồng và không để lỗ trống." }
+    ]
+  },
+  duphong: {
+    name: "Cộng đủ phần dự phòng",
+    frames: [
+      { cur: 5, done: [0, 1, 2, 3, 4], rows: [["Đã cấp", "1348 địa chỉ"], ["Minh ghi dự phòng", "192.168.53.128/26, 192.168.53.192/26"], ["Cộng dồn", "1348 + 128 = 1476"]], msg: "Minh chỉ ghi hai mạng /26 cuối của 192.168.53.0/24. Cộng lại mới được 1476, chưa đủ 2048." },
+      { cur: -1, done: [0, 1, 2, 3, 4], fail: [5], rows: [["Bỏ sót sau bước cấp L5", "192.168.53.68/30, .72/29, .80/28, .96/27"], ["Số địa chỉ", "4 + 8 + 16 + 32 = 60"], ["Cộng dồn", "1476 + 60 = 1536"]], msg: "Bốn lần chia đôi 192.168.53.64/26 để L5 nhận /30 để lại bốn nửa sau: /30, /29, /28, /27." },
+      { cur: -1, done: [0, 1, 2, 3, 4], fail: [5], rows: [["Bỏ sót sau bước chia /21", "192.168.54.0/23"], ["Số địa chỉ", "512"], ["Cộng dồn", "1536 + 512 = 2048"]], msg: "Bước đầu chia /21 thành bốn /23, mạng /23 thứ tư 192.168.54.0/23 chưa cấp cho ai. Đây là phần dự phòng lớn nhất." },
+      { cur: -1, done: [0, 1, 2, 3, 4], ok: [5], rows: [["Dự phòng đủ", "7 mạng, 700 địa chỉ"], ["Kiểm tra", "1348 + 700 = 2048, bằng khối /21"], ["Gộp được", "53.128/26 và 53.192/26 thành 192.168.53.128/25"]], msg: "Đã cấp cộng dự phòng bằng đúng 2048: không thiếu, không chồng. Đây là phép kiểm tra cuối của mỗi bài phân bổ." }
+    ]
+  }
+};
+
+/* ===== Bộ máy mô phỏng dùng chung (không sửa khi làm lesson khác) ===== */
+var simFrames = [];
+var simIndex = 0;
+var simTimer = null;
+
+function simEsc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function simRender() {
+  var fr = simFrames[simIndex];
+  var done = fr.done || [], fail = fr.fail || [], ok = fr.ok || [];
+  var h = "";
+  for (var i = 0; i < SIM_NODES.length; i++) {
+    var cls = "sim-cell";
+    if (fail.indexOf(i) >= 0) cls += " fail";
+    else if (ok.indexOf(i) >= 0) cls += " found";
+    else if (i === fr.cur) cls += " current";
+    else if (done.indexOf(i) >= 0) cls += " visited";
+    h += '<div class="' + cls + '">' + simEsc(SIM_NODES[i].label) + '<span class="sim-node-label">' + simEsc(SIM_NODES[i].sub || "") + "</span></div>";
+  }
+  document.getElementById("sim-nodes").innerHTML = h;
+  var r = "";
+  for (var k = 0; k < fr.rows.length; k++) {
+    r += '<tr><td class="px-3 py-2 font-semibold text-slate-700 w-2/5">' + simEsc(fr.rows[k][0]) + '</td><td class="px-3 py-2 text-slate-800">' + simEsc(fr.rows[k][1]) + "</td></tr>";
+  }
+  document.getElementById("sim-rows").innerHTML = r;
+  document.getElementById("sim-console").textContent = fr.msg;
+  document.getElementById("sim-badge").textContent = "Bước " + simIndex + "/" + (simFrames.length - 1);
+}
+
+function simStep(delta) {
+  var next = simIndex + delta;
+  if (next < 0 || next >= simFrames.length) { simStop(); return; }
+  simIndex = next;
+  simRender();
+  if (simIndex === simFrames.length - 1) simStop();
+}
+
+function simStop() {
+  if (simTimer) { clearInterval(simTimer); simTimer = null; }
+  var btn = document.getElementById("sim-btn-auto");
+  if (btn) btn.innerHTML = '<i class="ph-bold ph-play"></i> Tự động chạy';
+}
+
+function simToggleAuto() {
+  if (simTimer) { simStop(); return; }
+  if (simIndex >= simFrames.length - 1) { simIndex = 0; simRender(); }
+  var ms = parseInt(document.getElementById("sim-speed").value, 10);
+  simTimer = setInterval(function () { simStep(1); }, ms);
+  document.getElementById("sim-btn-auto").innerHTML = '<i class="ph-bold ph-pause"></i> Tạm dừng';
+}
+
+function simSetSpeed() { if (simTimer) { simStop(); simToggleAuto(); } }
+
+var simReady = false;
+
+function simInit() {
+  if (simReady) return;
+  var sel = document.getElementById("sim-op");
+  var o = "";
+  for (var key in SIM_DATA) o += '<option value="' + key + '">' + simEsc(SIM_DATA[key].name) + "</option>";
+  sel.innerHTML = o;
+  document.getElementById("sim-nodes-title").textContent = SIM_TITLES.nodes;
+  document.getElementById("sim-table-title").textContent = SIM_TITLES.table;
+  simReady = true;
+}
+
+/* Trang gọi simReset() khi tải xong (ks26_page.js). */
+function simReset() {
+  simInit();
+  simStop();
+  simFrames = SIM_DATA[document.getElementById("sim-op").value].frames;
+  simIndex = 0;
+  simRender();
+}
+</script>
+</body>
+</html>

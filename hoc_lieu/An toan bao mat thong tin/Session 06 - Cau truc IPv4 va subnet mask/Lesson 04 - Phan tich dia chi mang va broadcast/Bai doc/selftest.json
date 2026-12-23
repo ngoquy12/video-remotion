@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Mạng /25 có 7 bit host. Broadcast có 7 bit host toàn 1: octet 4 là 0|1111111 = 127, nên broadcast là 192.168.10.127."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Mượn k = 3 bit cho 2^3 = 8 mạng con, prefix mới là 23 + 3 = /26, mỗi mạng con có 2^6 - 2 = 62 host."
+  }
+}

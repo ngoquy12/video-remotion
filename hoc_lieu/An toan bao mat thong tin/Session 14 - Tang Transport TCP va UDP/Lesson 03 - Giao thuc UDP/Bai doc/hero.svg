@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Cuộc gọi video qua UDP: datagram 2 mất, khung 2 vỡ ô, cuộc gọi vẫn chạy" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- đường truyền -->
+  <line x1="196" y1="120" x2="604" y2="120" stroke="#c9c2bd" stroke-width="4" stroke-linecap="round"/>
+  <rect x="318" y="66" width="164" height="108" rx="12" fill="none" stroke="#be111c" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="400" y="194" text-anchor="middle" font-size="13" font-weight="600" fill="#be111c">Mạng chập chờn</text>
+
+  <!-- hai máy -->
+  <rect x="56" y="90" width="140" height="60" rx="10" fill="#171719"/>
+  <text x="126" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">PC-01</text>
+  <text x="126" y="136" text-anchor="middle" font-size="12" fill="#f7f4f3">chị Lan, Hà Nội</text>
+  <rect x="604" y="90" width="140" height="60" rx="10" fill="#171719"/>
+  <text x="674" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">PC-DN-01</text>
+  <text x="674" y="136" text-anchor="middle" font-size="12" fill="#f7f4f3">Đà Nẵng</text>
+
+  <!-- datagram -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="214" y="103" width="80" height="34" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="254" y="125" fill="#171719">Datagram 3</text>
+    <rect x="360" y="103" width="80" height="34" rx="6" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+    <text x="400" y="125" fill="#be111c">Datagram 2</text>
+    <rect x="506" y="103" width="80" height="34" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="546" y="125" fill="#171719">Datagram 1</text>
+  </g>
+  <g stroke="#be111c" stroke-width="4" stroke-linecap="round">
+    <line x1="386" y1="78" x2="414" y2="96"/>
+    <line x1="414" y1="78" x2="386" y2="96"/>
+  </g>
+  <text x="400" y="160" text-anchor="middle" font-size="12" fill="#57534e">mất, không gửi lại</text>
+
+  <!-- màn hình bên nhận -->
+  <text x="400" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">Màn hình ở Đà Nẵng</text>
+  <rect x="110" y="250" width="160" height="100" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <circle cx="190" cy="288" r="18" fill="#e7e0dd"/>
+  <rect x="160" y="310" width="60" height="30" rx="12" fill="#e7e0dd"/>
+  <rect x="320" y="250" width="160" height="100" rx="8" fill="#ffffff" stroke="#be111c" stroke-width="3"/>
+    <rect x="330" y="258" width="20" height="18" fill="#9ca3af"/>
+    <rect x="354" y="258" width="20" height="18" fill="#9ca3af"/>
+    <rect x="378" y="258" width="20" height="18" fill="#9ca3af"/>
+    <rect x="402" y="258" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="426" y="258" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="450" y="258" width="20" height="18" fill="#9ca3af"/>
+    <rect x="330" y="280" width="20" height="18" fill="#9ca3af"/>
+    <rect x="354" y="280" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="378" y="280" width="20" height="18" fill="#9ca3af"/>
+    <rect x="402" y="280" width="20" height="18" fill="#9ca3af"/>
+    <rect x="426" y="280" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="450" y="280" width="20" height="18" fill="#9ca3af"/>
+    <rect x="330" y="302" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="354" y="302" width="20" height="18" fill="#9ca3af"/>
+    <rect x="378" y="302" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="402" y="302" width="20" height="18" fill="#9ca3af"/>
+    <rect x="426" y="302" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="450" y="302" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="330" y="324" width="20" height="18" fill="#9ca3af"/>
+    <rect x="354" y="324" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="378" y="324" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="402" y="324" width="20" height="18" fill="#9ca3af"/>
+    <rect x="426" y="324" width="20" height="18" fill="#d6d3d1"/>
+    <rect x="450" y="324" width="20" height="18" fill="#d6d3d1"/>
+  <rect x="530" y="250" width="160" height="100" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <circle cx="610" cy="288" r="18" fill="#e7e0dd"/>
+  <rect x="580" y="310" width="60" height="30" rx="12" fill="#e7e0dd"/>
+  <g font-size="13" font-weight="600" text-anchor="middle">
+    <text x="190" y="372" fill="#15803d">Khung 1: rõ</text>
+    <text x="400" y="372" fill="#be111c">Khung 2: vỡ ô</text>
+    <text x="610" y="372" fill="#15803d">Khung 3: rõ</text>
+  </g>
+  <text x="400" y="406" text-anchor="middle" font-size="13" fill="#57534e">Không xác nhận, không gửi lại: dữ liệu thiếu nhưng cuộc gọi vẫn chạy</text>
+</svg>

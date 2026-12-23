@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Hub chỉ lặp tín hiệu ở lớp vật lý, không đọc địa chỉ MAC và không có bảng MAC. Tín hiệu từ PC-01 được lặp ra mọi cổng còn lại nên cả ba máy kia đều nhận được."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Router chuyển tiếp gói tin giữa các mạng IP theo bảng định tuyến, ở Sao Biển là R-01. Switch chỉ chuyển frame trong cùng mạng theo bảng MAC, Access Point chỉ cung cấp kết nối Wi-Fi vào mạng."
+  }
+}

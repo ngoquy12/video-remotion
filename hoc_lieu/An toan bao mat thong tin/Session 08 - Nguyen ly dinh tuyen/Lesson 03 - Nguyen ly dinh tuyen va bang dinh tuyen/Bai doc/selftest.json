@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Tuyến 10.20.2.192/27 có dải 10.20.2.192 đến 10.20.2.223, chứa 10.20.2.220, nên R-01 chuyển gói ra cổng g0/2. Router so IP đích với dải của từng tuyến, không chọn tuyến có địa chỉ gần nhất."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Bảng định tuyến nằm trên RAM nên mất điện thì bị xóa trắng. Khi khởi động lại, router tự xây lại bảng từ cấu hình đã lưu và các cổng đang hoạt động; các dòng C, L không cần gõ tay."
+  }
+}

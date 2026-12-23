@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Các trường của Ethernet frame và cách switch dùng FCS để chuyển tiếp hoặc hủy frame" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="712" height="190" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- ===== Cấu trúc frame ===== -->
+  <path d="M168 84 L168 74 L722 74 L722 84" stroke="#be111c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="445" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#be111c">Frame: 64 đến 1518 byte</text>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="66" y="96" width="96" height="70" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="114" y="126" fill="#57534e">Preamble</text>
+    <text x="114" y="146" fill="#57534e">và SFD</text>
+    <rect x="168" y="96" width="112" height="70" rx="8" fill="#171719"/>
+    <text x="224" y="126" fill="#ffffff">MAC đích</text>
+    <rect x="286" y="96" width="112" height="70" rx="8" fill="#171719"/>
+    <text x="342" y="126" fill="#ffffff">MAC nguồn</text>
+    <rect x="404" y="96" width="70" height="70" rx="8" fill="#171719"/>
+    <text x="439" y="126" fill="#ffffff">Type</text>
+    <rect x="480" y="96" width="156" height="70" rx="8" fill="#e7e5e4" stroke="#171719" stroke-width="2"/>
+    <text x="558" y="126" fill="#171719">Data (packet)</text>
+    <rect x="642" y="96" width="80" height="70" rx="8" fill="#be111c"/>
+    <text x="682" y="126" fill="#ffffff">FCS</text>
+  </g>
+  <g font-size="12" text-anchor="middle">
+    <text x="114" y="190" fill="#57534e">8 byte, không tính</text>
+    <text x="224" y="152" fill="#f7f4f3">6 byte</text>
+    <text x="342" y="152" fill="#f7f4f3">6 byte</text>
+    <text x="439" y="152" fill="#f7f4f3">2 byte</text>
+    <text x="558" y="152" fill="#57534e">46 đến 1500 byte</text>
+    <text x="682" y="152" fill="#ffffff">4 byte</text>
+    <text x="439" y="190" fill="#57534e">0x0800 = IPv4</text>
+    <text x="682" y="190" fill="#57534e">kiểm tra lỗi</text>
+  </g>
+
+  <!-- ===== Switch kiểm tra FCS ===== -->
+  <rect x="44" y="254" width="346" height="152" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="410" y="254" width="346" height="152" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="217" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">FCS tính lại khớp</text>
+  <rect x="74" y="308" width="96" height="44" rx="8" fill="#171719"/>
+  <text x="122" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">SW-01</text>
+  <path d="M174 330 L250 330" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M240 320 L254 330 L240 340" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="264" y="308" width="96" height="44" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+  <text x="312" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">SRV-01</text>
+  <text x="217" y="382" text-anchor="middle" font-size="13" fill="#57534e">Chuyển tiếp frame ra cổng 10</text>
+
+  <text x="583" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">FCS tính lại không khớp</text>
+  <rect x="440" y="308" width="96" height="44" rx="8" fill="#171719"/>
+  <text x="488" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">SW-01</text>
+  <path d="M540 330 L590 330" stroke="#be111c" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7"/>
+  <path d="M606 316 L630 344 M630 316 L606 344" stroke="#be111c" stroke-width="4" stroke-linecap="round"/>
+  <rect x="646" y="308" width="96" height="44" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="3"/>
+  <text x="694" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#a8a29e">SRV-01</text>
+  <text x="583" y="382" text-anchor="middle" font-size="13" fill="#57534e">Hủy frame sai bit</text>
+</svg>

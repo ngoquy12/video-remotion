@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Dual stack chạy IPv4 và IPv6 song song; máy chọn phiên bản theo địa chỉ của đích. PRN-01 chỉ có IPv4 nên PC-01 gửi lệnh in bằng IPv4, cùng LAN nên không cần tunnel hay NAT64."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Trong tunnel, R-01 thêm header IPv4 bên ngoài gói IPv6. Các router trên WAN chỉ hiểu IPv4 nên chỉ đọc header IPv4 đó; R-02 bóc lớp này và gói IPv6 đi tiếp nguyên vẹn."
+  }
+}

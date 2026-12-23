@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chuyển đổi nhị phân và thập phân - Rikkei Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { colors: { rikkei: { red: "#be111c", darkred: "#90000a" }, slate: { 50: "#fbf8f7", 100: "#f7f4f3", 200: "#e7dfde", 300: "#d6cccb", 400: "#a49b9c", 500: "#706b70", 600: "#4d484c", 700: "#3a363a", 800: "#262428", 900: "#171719" }, sky: { 50: "#fdf3f2", 100: "#fbe9e8", 200: "#f3c9c6", 300: "#e9a29d", 400: "#d9625b", 500: "#be111c", 600: "#a50f18", 700: "#8a0e16", 800: "#700b12", 900: "#5a0a0f" } }, fontFamily: { sans: ["Inter", "system-ui", "sans-serif"], montserrat: ["Space Grotesk", "Inter", "sans-serif"], display: ["Space Grotesk", "Inter", "sans-serif"], mono: ["JetBrains Mono", "monospace"] } } } };</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+.rikkei-diagram { max-width: 100%; height: auto; display: block; }
+.rikkei-diagram text { font-family: "Inter", system-ui, sans-serif; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; vertical-align: top; }
+th { background-color: #f1f5f9; font-weight: 600; color: #0f172a; }
+h1, h2, h3, h4 { color: #0f172a; }
+p, li, td { color: #334155; }
+.toc-link, .mobile-toc-link { color: #475569; }
+.toc-link:hover, .mobile-toc-link:hover { color: #0f172a; }
+.toc-link.active { color: #be111c; border-left-color: #be111c; }
+pre code.hljs { padding: 1rem 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; }
+pre { white-space: pre; overflow-x: auto; }
+code[contenteditable] { font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; color: #0f172a; }
+.tracker-line { color: #334155; font-weight: 500; padding: 2px 6px; border-radius: 4px; border-left: 3px solid transparent; white-space: pre; }
+.tracker-line.active-step { background: rgba(190, 17, 28, .10); border-left-color: #be111c; color: #0f172a; font-weight: 700; }
+.sim-cell { padding: 6px 4px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; background: #fff; color: #334155; }
+.sim-cell.current { border-color: #be111c; background: #fff1f2; color: #0f172a; font-weight: 700; }
+.sim-cell.visited { background: #f1f5f9; color: #64748b; }
+.sim-cell.found { border-color: #10b981; background: #d1fae5; color: #065f46; font-weight: 700; }
+.selftest-question { justify-content: flex-start !important; gap: 8px !important; text-align: left !important; }
+.selftest-answer, .selftest-answer * { text-align: left !important; }
+.ks-card { transition: border-color .15s, box-shadow .15s; }
+.ks-card:focus-visible { outline: 2px solid #be111c; outline-offset: 2px; }
+dialog.ks-modal { width: min(880px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: none; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, .35); overflow: hidden; background: #fff; color: #1e293b; }
+dialog.ks-modal[open] { display: flex; flex-direction: column; }
+dialog.ks-modal::backdrop { background: rgba(15, 23, 42, .55); }
+.ks-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+.ks-modal-body { padding: 1.25rem 1.5rem 1.5rem; overflow-y: auto; flex: 1; }
+.ks-modal-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem 1.5rem; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+body.modal-open { overflow: hidden; }
+@media (max-width: 640px) { .ks-modal-head, .ks-modal-body, .ks-modal-foot { padding-left: 1rem; padding-right: 1rem; } }
+</style>
+<style id="ks26-design">
+/* ===== KS26 DESIGN · lớp giao diện chung cho bài đọc (cùng hệ thiết kế với slide bài giảng) =====
+   Phông: Space Grotesk (tiêu đề) · Inter (chữ) · JetBrains Mono (mã, nhãn)
+   Màu: nền #fffdfc · panel #f7f4f3 · đường kẻ #e7dfde · chữ phụ #706b70 · mực #171719 · đỏ #be111c */
+:root {
+  --ks-bg: #fffdfc; --ks-panel: #f7f4f3; --ks-panel-2: #fbe9e8; --ks-line: #e7dfde;
+  --ks-sub: #706b70; --ks-text: #202024; --ks-ink: #171719; --ks-red: #be111c; --ks-green: #19704a;
+  --ks-shadow: 0 18px 50px rgba(35, 21, 20, .08);
+}
+body { background: var(--ks-bg) !important; color: var(--ks-text); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+p, li, td { color: #4d484c; }
+h1, h2, h3, h4 { color: var(--ks-ink); font-family: 'Space Grotesk', Inter, sans-serif !important; }
+h1 { letter-spacing: -0.035em; line-height: 1.08 !important; }
+h2 { letter-spacing: -0.025em; display: flex; align-items: center; gap: 14px; }
+h2::before { content: ''; flex: 0 0 28px; height: 2px; background: var(--ks-red); }
+h3 { letter-spacing: -0.015em; }
+::selection { background: var(--ks-panel-2); }
+
+/* Thanh đầu trang */
+header.fixed { background: rgba(255, 253, 252, .9) !important; backdrop-filter: blur(10px); border-color: var(--ks-line) !important; }
+header.fixed::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 140px; height: 2px; background: var(--ks-red); }
+
+/* Khung bài đọc và mục lục */
+main .bg-white, article.bg-white, .rounded-2xl.bg-white { background: #fff; }
+.toc-link { font-size: 13px; }
+.toc-link.active { color: var(--ks-red) !important; border-left-color: var(--ks-red) !important; font-weight: 600; }
+
+/* Bảng: kiểu bảng gọn của slide */
+table { border-collapse: collapse; }
+th, td { border: 0 !important; border-bottom: 1px solid var(--ks-line) !important; }
+th { background: transparent !important; color: var(--ks-sub) !important; font: 600 11px/1.3 'JetBrains Mono', monospace !important; letter-spacing: .08em; text-transform: uppercase; }
+thead tr { border-bottom: 1px solid var(--ks-line); }
+tbody tr:hover td { background: #fdf8f7; }
+
+/* Mã trong dòng */
+code:not(.hljs):not([contenteditable]) { background: var(--ks-panel-2) !important; color: var(--ks-red) !important; border-radius: 6px; }
+
+/* Khung mã tĩnh: cửa sổ tối như slide */
+div:has(> pre > code.hljs) { background: var(--ks-ink) !important; border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+div:has(> pre > code.hljs) > div:first-child { background: #232227 !important; border-color: #2f2d33 !important; color: #b9b3b6 !important; font-family: 'JetBrains Mono', monospace; }
+div:has(> pre > code.hljs) > div:first-child span { color: #d8d3d5 !important; }
+div:has(> pre > code.hljs) > div:first-child button { background: #2f2d33 !important; border-color: #3b3940 !important; color: #d8d3d5 !important; }
+pre code.hljs { display: block !important; overflow-x: auto; background: var(--ks-ink) !important; color: #f1edee !important; font-family: 'JetBrains Mono', monospace; }
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta { color: #ff8c8c !important; }
+.hljs-string, .hljs-number { color: #a9d6b9 !important; }
+.hljs-comment { color: #8d8d95 !important; font-style: normal !important; }
+.hljs-title, .hljs-title.function_, .hljs-params { color: #f6e3c8 !important; }
+
+/* Khung chạy mã (sandbox): vùng soạn mã tối, kết quả sáng */
+div.relative:has(code[contenteditable]) { background: var(--ks-ink) !important; color: #f1edee !important; border-color: #2f2d33 !important; }
+div:has(> div.relative > pre > code[contenteditable]) { border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+code[contenteditable] { background: var(--ks-ink) !important; color: #f1edee !important; caret-color: #ff8c8c; }
+div.relative:has(code[contenteditable]) > div.absolute { background: #2f2d33 !important; border-color: #3b3940 !important; box-shadow: none !important; }
+div.relative:has(code[contenteditable]) > div.absolute button { color: #d8d3d5 !important; }
+div.relative:has(code[contenteditable]) > div.absolute button:hover { background: #3b3940 !important; color: #ff8c8c !important; }
+[id^="container-sb-"] { background: var(--ks-panel) !important; border-color: var(--ks-line) !important; }
+[id^="output-sb-"], [id^="expected-sb-"] { border-color: var(--ks-line) !important; }
+
+/* Thẻ, hộp thoại, nút */
+.ks-card { border-color: var(--ks-line) !important; border-radius: 16px !important; background: #fff; }
+.ks-card:hover { border-color: rgba(190, 17, 28, .45) !important; box-shadow: 0 22px 54px rgba(73, 19, 18, .12), 0 0 0 3px rgba(190, 17, 28, .08) !important; transform: translateY(-2px); }
+.ks-card { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s, border-color .25s !important; }
+dialog.ks-modal { border-radius: 18px !important; background: var(--ks-bg) !important; color: var(--ks-text) !important; box-shadow: 0 30px 80px rgba(35, 21, 20, .28) !important; }
+dialog.ks-modal::backdrop { background: rgba(23, 23, 25, .55) !important; backdrop-filter: blur(2px); }
+.ks-modal-head { border-color: var(--ks-line) !important; border-top: 3px solid var(--ks-red); }
+.ks-modal-foot { border-color: var(--ks-line) !important; background: var(--ks-panel) !important; }
+button.bg-rikkei-red, a.bg-rikkei-red { border-radius: 999px !important; }
+
+/* Hình minh họa SVG */
+.rikkei-diagram text { font-family: Inter, system-ui, sans-serif; }
+figure, .rikkei-figure { border-radius: 18px; }
+
+/* Thẻ tự kiểm tra và hộp thông tin */
+.selftest-question { border-radius: 12px !important; }
+[class*="border-sky-"] { border-color: #f3c9c6 !important; }
+
+/* Nhãn đầu bài (eyebrow) như slide */
+.ks-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--ks-red); font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.ks-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--ks-red); }
+</style>
+</head>
+<body class="bg-slate-50 text-base text-slate-800 font-sans leading-relaxed min-h-screen">
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 z-40">
+<div class="max-w-[1680px] mx-auto h-full px-6 flex items-center gap-4"><img src="https://rikkei.edu.vn/wp-content/uploads/2025/09/Logo.png" alt="Rikkei Education" class="h-9 object-contain" /><span class="text-sm font-semibold text-slate-500 border-l border-slate-300 pl-4 truncate">Chuyển đổi nhị phân và thập phân</span></div>
+<div class="w-full h-1 bg-slate-100"><div id="scroll-progress" class="h-full w-0 bg-rikkei-red"></div></div>
+</header>
+<main class="max-w-[1680px] mx-auto px-4 sm:px-6 pt-24 pb-16 flex gap-8">
+<aside class="w-80 shrink-0 hidden lg:block sticky top-24 h-[calc(100vh-120px)] overflow-y-auto pr-2">
+<p class="font-montserrat font-bold text-sm text-slate-700 flex items-center gap-2 mb-4"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p>
+<nav class="flex flex-col border-l border-slate-200 space-y-1 text-sm"><a href="#section-1" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">1. Bài toán: viết số của Sao Biển ở hệ 2</a><a href="#section-2" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">2. Khái niệm và cơ chế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-2-1" class="block py-1 text-slate-500 hover:text-rikkei-red">2.1. Nhị phân sang thập phân: cộng lũy thừa</a><a href="#sec-2-2" class="block py-1 text-slate-500 hover:text-rikkei-red">2.2. Thập phân sang nhị phân: chia 2 lấy dư</a><a href="#sec-2-3" class="block py-1 text-slate-500 hover:text-rikkei-red">2.3. Thập phân sang nhị phân: ướm số</a><a href="#sec-2-4" class="block py-1 text-slate-500 hover:text-rikkei-red">2.4. Mô phỏng ướm số và chia 2</a></div><a href="#section-3" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">3. Ví dụ thực tế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-3-1" class="block py-1 text-slate-500 hover:text-rikkei-red">3.1. Đọc số đầu của dải địa chỉ</a><a href="#sec-3-2" class="block py-1 text-slate-500 hover:text-rikkei-red">3.2. Đổi cổng 443 bằng chia 2</a><a href="#sec-3-3" class="block py-1 text-slate-500 hover:text-rikkei-red">3.3. Đổi số đơn cả năm bằng ướm số</a></div><a href="#section-4" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">5. Tự kiểm tra</a></nav>
+</aside>
+<button type="button" id="mobile-toc-toggle" onclick="toggleMobileToc()" class="lg:hidden fixed bottom-6 right-6 z-50 bg-rikkei-red text-white p-3.5 rounded-full shadow-xl flex items-center justify-center" title="Mở mục lục bài đọc"><i class="ph-bold ph-list text-xl"></i></button>
+<div id="mobile-toc-drawer" class="lg:hidden fixed inset-0 z-50 bg-slate-900/40 hidden"><div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white p-6 shadow-2xl overflow-y-auto">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200"><p class="font-montserrat font-bold text-base text-slate-900 flex items-center gap-2"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p><button type="button" onclick="toggleMobileToc()" class="p-1 rounded text-slate-500" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div>
+<nav class="flex flex-col space-y-2 text-sm"><a href="#section-1" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">1. Bài toán: viết số của Sao Biển ở hệ 2</a><a href="#section-2" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">2. Khái niệm và cơ chế</a><a href="#section-3" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">3. Ví dụ thực tế</a><a href="#section-4" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">5. Tự kiểm tra</a></nav></div></div>
+<article class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-sm">
+<div class="border-b border-slate-200 pb-6 mb-8"><div class="ks-eyebrow">Session 05 · Lesson 02 · Bài đọc</div><h1 class="font-montserrat font-bold text-3xl text-slate-900 leading-tight">Chuyển đổi nhị phân và thập phân</h1></div>
+<section id="section-1" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">1. Bài toán: viết số của Sao Biển ở hệ 2</h2><div class="space-y-4"><figure class="my-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Chia 2 lấy dư với 105 và ướm số với 10501" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="410" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="217" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#be111c">Chia 2 lấy dư: 105</text>
+  <text x="583" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">Ướm số: 10501</text>
+  <g font-size="12" font-weight="600" fill="#57534e" text-anchor="middle"><text x="110" y="104">Phép chia</text><text x="200" y="104">Thương</text><text x="260" y="104">Dư</text></g>
+  <text x="110" y="130" text-anchor="middle" font-size="14" fill="#171719">105 : 2</text>
+  <text x="200" y="130" text-anchor="middle" font-size="14" fill="#171719">52</text>
+  <rect x="246" y="113" width="28" height="24" rx="6" fill="#fde8e8"/>
+  <text x="260" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">1</text>
+  <text x="110" y="160" text-anchor="middle" font-size="14" fill="#171719">52 : 2</text>
+  <text x="200" y="160" text-anchor="middle" font-size="14" fill="#171719">26</text>
+  <rect x="246" y="143" width="28" height="24" rx="6" fill="#fde8e8"/>
+  <text x="260" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">0</text>
+  <text x="110" y="190" text-anchor="middle" font-size="14" fill="#171719">26 : 2</text>
+  <text x="200" y="190" text-anchor="middle" font-size="14" fill="#171719">13</text>
+  <rect x="246" y="173" width="28" height="24" rx="6" fill="#fde8e8"/>
+  <text x="260" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">0</text>
+  <text x="110" y="220" text-anchor="middle" font-size="14" fill="#171719">13 : 2</text>
+  <text x="200" y="220" text-anchor="middle" font-size="14" fill="#171719">6</text>
+  <rect x="246" y="203" width="28" height="24" rx="6" fill="#fde8e8"/>
+  <text x="260" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">1</text>
+  <text x="110" y="250" text-anchor="middle" font-size="14" fill="#171719">6 : 2</text>
+  <text x="200" y="250" text-anchor="middle" font-size="14" fill="#171719">3</text>
+  <rect x="246" y="233" width="28" height="24" rx="6" fill="#fde8e8"/>
+  <text x="260" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">0</text>
+  <text x="110" y="280" text-anchor="middle" font-size="14" fill="#171719">3 : 2</text>
+  <text x="200" y="280" text-anchor="middle" font-size="14" fill="#171719">1</text>
+  <rect x="246" y="263" width="28" height="24" rx="6" fill="#fde8e8"/>
+  <text x="260" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">1</text>
+  <text x="110" y="310" text-anchor="middle" font-size="14" fill="#171719">1 : 2</text>
+  <text x="200" y="310" text-anchor="middle" font-size="14" fill="#171719">0</text>
+  <rect x="246" y="293" width="28" height="24" rx="6" fill="#fde8e8"/>
+  <text x="260" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">1</text>
+  <path d="M310 316 L310 124" stroke="#be111c" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M300 136 L310 120 L320 136" stroke="#be111c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="338" y="210" text-anchor="middle" font-size="12" fill="#be111c" transform="rotate(-90 338 210)">đọc từ dưới lên</text>
+  <text x="217" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">105 = 110 1001₂</text>
+  <text x="217" y="384" text-anchor="middle" font-size="13" fill="#57534e">7 phép chia, bằng số bit</text>
+  <g font-size="12" font-weight="600" fill="#57534e" text-anchor="middle"><text x="480" y="104">Số đang xét</text><text x="583" y="104">Trừ lũy thừa</text><text x="690" y="104">Còn lại</text></g>
+  <text x="480" y="136" text-anchor="middle" font-size="14" fill="#171719">10501</text>
+  <rect x="530" y="118" width="106" height="26" rx="6" fill="#dcfce7"/>
+  <text x="583" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">2¹³ = 8192</text>
+  <text x="690" y="136" text-anchor="middle" font-size="14" fill="#171719">2309</text>
+  <text x="480" y="174" text-anchor="middle" font-size="14" fill="#171719">2309</text>
+  <rect x="530" y="156" width="106" height="26" rx="6" fill="#dcfce7"/>
+  <text x="583" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">2¹¹ = 2048</text>
+  <text x="690" y="174" text-anchor="middle" font-size="14" fill="#171719">261</text>
+  <text x="480" y="212" text-anchor="middle" font-size="14" fill="#171719">261</text>
+  <rect x="530" y="194" width="106" height="26" rx="6" fill="#dcfce7"/>
+  <text x="583" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">2⁸ = 256</text>
+  <text x="690" y="212" text-anchor="middle" font-size="14" fill="#171719">5</text>
+  <text x="480" y="250" text-anchor="middle" font-size="14" fill="#171719">5</text>
+  <rect x="530" y="232" width="106" height="26" rx="6" fill="#dcfce7"/>
+  <text x="583" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">2² = 4</text>
+  <text x="690" y="250" text-anchor="middle" font-size="14" fill="#171719">1</text>
+  <text x="480" y="288" text-anchor="middle" font-size="14" fill="#171719">1</text>
+  <rect x="530" y="270" width="106" height="26" rx="6" fill="#dcfce7"/>
+  <text x="583" y="288" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">2⁰ = 1</text>
+  <text x="690" y="288" text-anchor="middle" font-size="14" fill="#171719">0</text>
+  <text x="583" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">10501 = 10 1001 0000 0101₂</text>
+  <text x="583" y="384" text-anchor="middle" font-size="13" fill="#57534e">5 phép trừ, bằng số bit 1</text>
+</svg>
+<figcaption class="text-center text-sm text-slate-500 italic mt-3">Hình 1.1: Hai cách đổi số hệ 10 sang hệ 2: chia 2 lấy dư với 105 và ướm số với 10501</figcaption></figure>
+<p class="text-slate-600 leading-relaxed">Chị Hạnh giao Minh viết sang hệ 2 các số 168 trong dải <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.10.x</code>, 21 cuối địa chỉ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> và cổng 443 của <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code>. Lesson 01 mới dạy chiều ngược lại.</p>
+<p class="text-slate-600 leading-relaxed">Có hai rủi ro. Sai một bit là thành số khác, khi đọc địa chỉ IP ở Lesson 04 sẽ chỉ sang máy khác. Với số lớn như 10501, cách làm dài dễ nhầm giữa chừng.</p>
+<p class="text-slate-600 leading-relaxed">Minh cần hai cách đổi từ hệ 10 sang hệ 2 và cách kiểm tra lại bằng chiều ngược.</p></div></section>
+<section id="section-2" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">2. Khái niệm và cơ chế</h2><div class="space-y-4"><h3 id="sec-2-1" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.1. Nhị phân sang thập phân: cộng lũy thừa</h3>
+<p class="text-slate-600 leading-relaxed">Nhắc lại Lesson 01: đánh vị trí từ 0 bên phải, cộng 2ⁿ ở các vị trí có bit 1. Phép này cũng dùng để kiểm tra kết quả của chiều ngược.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Vị trí</th><th class="px-4 py-3 text-left">10</th><th class="px-4 py-3 text-left">9</th><th class="px-4 py-3 text-left">8</th><th class="px-4 py-3 text-left">7</th><th class="px-4 py-3 text-left">6</th><th class="px-4 py-3 text-left">5</th><th class="px-4 py-3 text-left">4</th><th class="px-4 py-3 text-left">3</th><th class="px-4 py-3 text-left">2</th><th class="px-4 py-3 text-left">1</th><th class="px-4 py-3 text-left">0</th></tr></thead><tbody><tr><td class="px-4 py-3">Bit</td><td class="px-4 py-3">1</td><td class="px-4 py-3">1</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">1</td><td class="px-4 py-3">0</td><td class="px-4 py-3">1</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">Giá trị</td><td class="px-4 py-3">1024</td><td class="px-4 py-3">512</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">32</td><td class="px-4 py-3">0</td><td class="px-4 py-3">8</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">1</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">110 0010 1001₂ = 1024 + 512 + 32 + 8 + 1 = 1577.</p>
+<h3 id="sec-2-2" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.2. Thập phân sang nhị phân: chia 2 lấy dư</h3>
+<p class="text-slate-600 leading-relaxed">Chia số cho 2, ghi số dư, lấy thương chia tiếp cho tới khi thương bằng 0.</p>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Số dư</strong> (remainder) của mỗi phép chia cho 2 chỉ là 0 hoặc 1, đó chính là một bit.</li><li><strong class="font-semibold text-slate-900">Thứ tự bit</strong>: số dư của phép chia đầu tiên là bit ở vị trí 0, nên kết quả đọc các số dư <strong class="font-semibold text-slate-900">từ dưới lên</strong>.</li></ul>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Lần</th><th class="px-4 py-3 text-left">Phép chia</th><th class="px-4 py-3 text-left">Thương</th><th class="px-4 py-3 text-left">Dư</th></tr></thead><tbody><tr><td class="px-4 py-3">1</td><td class="px-4 py-3">105 : 2</td><td class="px-4 py-3">52</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">2</td><td class="px-4 py-3">52 : 2</td><td class="px-4 py-3">26</td><td class="px-4 py-3">0</td></tr><tr><td class="px-4 py-3">3</td><td class="px-4 py-3">26 : 2</td><td class="px-4 py-3">13</td><td class="px-4 py-3">0</td></tr><tr><td class="px-4 py-3">4</td><td class="px-4 py-3">13 : 2</td><td class="px-4 py-3">6</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">5</td><td class="px-4 py-3">6 : 2</td><td class="px-4 py-3">3</td><td class="px-4 py-3">0</td></tr><tr><td class="px-4 py-3">6</td><td class="px-4 py-3">3 : 2</td><td class="px-4 py-3">1</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">7</td><td class="px-4 py-3">1 : 2</td><td class="px-4 py-3">0</td><td class="px-4 py-3">1</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">Đọc cột dư từ lần 7 lên lần 1: 105 = 110 1001₂. Cách này dễ làm nhưng dài: số có bao nhiêu bit thì cần bấy nhiêu phép chia.</p>
+<h3 id="sec-2-3" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.3. Thập phân sang nhị phân: ướm số</h3>
+<p class="text-slate-600 leading-relaxed">Cách "ướm số" (tên gọi của tài liệu gốc) dùng dãy lũy thừa của 2 đã thuộc ở Lesson 01, theo ba bước:</p>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Bước 1</strong>: chọn lũy thừa của 2 lớn nhất mà không vượt quá số đang xét.</li><li><strong class="font-semibold text-slate-900">Bước 2</strong>: trừ lũy thừa đó, lặp lại với phần còn lại cho tới khi bằng 0. Mỗi lũy thừa dùng tối đa một lần.</li><li><strong class="font-semibold text-slate-900">Bước 3</strong>: ghi bit 1 ở vị trí các lũy thừa đã dùng, bit 0 ở mọi vị trí còn lại.</li></ul>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Lần</th><th class="px-4 py-3 text-left">Số đang xét</th><th class="px-4 py-3 text-left">Lũy thừa chọn</th><th class="px-4 py-3 text-left">Còn lại</th></tr></thead><tbody><tr><td class="px-4 py-3">1</td><td class="px-4 py-3">10501</td><td class="px-4 py-3">2¹³ = 8192</td><td class="px-4 py-3">2309</td></tr><tr><td class="px-4 py-3">2</td><td class="px-4 py-3">2309</td><td class="px-4 py-3">2¹¹ = 2048</td><td class="px-4 py-3">261</td></tr><tr><td class="px-4 py-3">3</td><td class="px-4 py-3">261</td><td class="px-4 py-3">2⁸ = 256</td><td class="px-4 py-3">5</td></tr><tr><td class="px-4 py-3">4</td><td class="px-4 py-3">5</td><td class="px-4 py-3">2² = 4</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">5</td><td class="px-4 py-3">1</td><td class="px-4 py-3">2⁰ = 1</td><td class="px-4 py-3">0</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">Bit 1 ở vị trí 13, 11, 8, 2, 0 nên 10501 = 10 1001 0000 0101₂. Ướm số cần 5 phép trừ, bằng số bit 1; chia 2 cần 14 phép chia, bằng số bit của kết quả. Khung dưới kiểm tra: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">bin(x)</code> viết <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">x</code> ở hệ 2 có tiền tố <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">0b</code>; <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">format(x, 'b')</code> viết như vậy nhưng bỏ tiền tố; <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">int(s, 2)</code> đổi ngược chuỗi bit sang hệ 10.</p>
+<div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm my-5 bg-slate-50">
+<div class="relative bg-slate-50 text-slate-800 font-mono text-sm border-b border-slate-200">
+<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10 bg-white px-2 py-1 rounded-md border border-slate-200 shadow-sm">
+<button type="button" onclick="clearSandbox('code-sb-1', 'output-sb-1', 'container-sb-1')" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-rikkei-red" title="Khôi phục mã gốc"><i class="ph-bold ph-arrow-counter-clockwise text-xs"></i></button>
+<button type="button" onclick="runPythonCode('code-sb-1', 'output-sb-1', 'container-sb-1')" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-rikkei-red" title="Chạy chương trình"><i class="ph-bold ph-play text-xs"></i></button>
+<button type="button" onclick="copySandboxCode('code-sb-1', this)" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-rikkei-red" title="Sao chép"><i class="ph-bold ph-copy text-xs"></i></button>
+</div>
+<pre class="m-0 p-0 bg-transparent"><code id="code-sb-1" class="language-python" contenteditable="true" spellcheck="false" data-prelude="" data-original="print(bin(10501))
+print(format(10501, &#x27;b&#x27;))
+print(int(&#x27;10100100000101&#x27;, 2))" style="display:block; padding:0.75rem 7rem 0.75rem 0.75rem; outline:none; white-space:pre; overflow-x:auto;">print(bin(10501))
+print(format(10501, 'b'))
+print(int('10100100000101', 2))</code></pre>
+</div>
+<div id="container-sb-1" class="hidden bg-slate-100 border-t border-slate-200 p-3.5">
+<p class="text-slate-700 text-xs font-bold flex items-center gap-1.5 mb-1"><i class="ph-bold ph-terminal text-rikkei-red"></i> Kết quả chạy</p>
+<pre id="output-sb-1" class="font-mono text-sm text-slate-800 bg-white p-2.5 rounded-lg border border-slate-200 whitespace-pre-wrap m-0"></pre>
+<p id="match-sb-1" class="hidden mt-2 text-xs font-semibold"></p>
+</div><div class="border-t border-slate-200 bg-white px-3.5 py-2.5"><p class="text-xs font-bold text-slate-600 mb-1 flex items-center gap-1.5"><i class="ph-bold ph-check-square-offset text-emerald-600"></i> Kết quả mong đợi</p><pre id="expected-sb-1" class="font-mono text-sm text-slate-700 whitespace-pre-wrap m-0">0b10100100000101
+10100100000101
+10501</pre></div></div>
+<h3 id="sec-2-4" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.4. Mô phỏng ướm số và chia 2</h3>
+<p class="text-slate-600 leading-relaxed">Chọn một số rồi bấm Tiếp theo: mỗi bước là một phép trừ (ướm số) hoặc một phép chia (chia 2); bước cuối ghi dãy bit kết quả.</p>
+<style>
+.sim-cell.fail { border-color: #e11d48; background: #ffe4e6; color: #9f1239; font-weight: 700; }
+.sim-node-label { display: block; font-size: 11px; font-weight: 500; color: #64748b; margin-top: 2px; }
+</style>
+<div class="w-full my-8 rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm" id="viz-flow">
+  <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 bg-slate-50 text-sm">
+    <label for="sim-op" class="font-semibold text-slate-700">Tình huống</label>
+    <select id="sim-op" onchange="simReset()" class="px-2 py-1 rounded-md border border-slate-300 bg-white"></select>
+    <button type="button" id="sim-btn-auto" onclick="simToggleAuto()" class="px-3 py-1.5 rounded-md bg-rikkei-red text-white font-semibold flex items-center gap-1"><i class="ph-bold ph-play"></i> Tự động chạy</button>
+    <button type="button" onclick="simStep(-1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-back"></i> Lùi lại</button>
+    <button type="button" onclick="simStep(1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-forward"></i> Tiếp theo</button>
+    <button type="button" onclick="simReset()" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-arrow-counter-clockwise"></i> Thử lại</button>
+    <label for="sim-speed" class="text-slate-700">Tốc độ</label>
+    <select id="sim-speed" onchange="simSetSpeed()" class="px-2 py-1 rounded-md border border-slate-300 bg-white">
+      <option value="2500">2.5s</option><option value="1500" selected>1.5s</option><option value="800">0.8s</option>
+    </select>
+    <span id="sim-badge" class="ml-auto text-xs font-semibold text-slate-600">Bước 0</span>
+  </div>
+  <div class="p-4 space-y-4">
+    <div><p id="sim-nodes-title" class="text-xs font-bold text-slate-600 mb-2"></p><div id="sim-nodes" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm"></div></div>
+    <div><p id="sim-table-title" class="text-xs font-bold text-slate-600 mb-2"></p>
+      <div class="overflow-x-auto"><table class="w-full text-sm"><tbody id="sim-rows"></tbody></table></div></div>
+  </div>
+  <div class="p-3 border-t border-slate-200 bg-slate-50 text-sm text-slate-800" id="sim-console">Chọn tình huống rồi bấm Tiếp theo.</div>
+</div>
+</div></section>
+<section id="section-3" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">3. Ví dụ thực tế</h2><div class="space-y-4"><p class="text-slate-600 leading-relaxed">Ba ví dụ áp dụng lần lượt: cộng lũy thừa (2.1), chia 2 lấy dư (2.2), ướm số và so số bước (2.3).</p><p class="text-sm text-slate-500 flex items-center gap-1.5"><i class="ph-bold ph-cursor-click"></i> Bấm vào từng ví dụ để xem chi tiết.</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4"><button type="button" id="sec-3-1" onclick="openModal('modal-sec-3-1')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 1</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Đọc số đầu của dải địa chỉ</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.1: đổi 1100 0000₂ sang hệ 10 bằng cộng lũy thừa.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-2" onclick="openModal('modal-sec-3-2')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 2</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Đổi cổng 443 bằng chia 2</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.2: chia 443 cho 2 liên tiếp, đọc số dư từ dưới lên.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-3" onclick="openModal('modal-sec-3-3')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 3</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Đổi số đơn cả năm bằng ướm số</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.3: ướm 2056 bằng hai phép trừ, so với 12 phép chia.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button></div><dialog id="modal-sec-3-1" class="ks-modal" aria-labelledby="modal-sec-3-1-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 1</p><h3 id="modal-sec-3-1-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Đọc số đầu của dải địa chỉ</h3></div><button type="button" onclick="closeModal('modal-sec-3-1')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Số đầu của dải <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.10.x</code> được ghi là 1100 0000₂. Đổi sang hệ 10 để kiểm tra có đúng 192 không.</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Vị trí</th><th class="px-4 py-3 text-left">7</th><th class="px-4 py-3 text-left">6</th><th class="px-4 py-3 text-left">5</th><th class="px-4 py-3 text-left">4</th><th class="px-4 py-3 text-left">3</th><th class="px-4 py-3 text-left">2</th><th class="px-4 py-3 text-left">1</th><th class="px-4 py-3 text-left">0</th></tr></thead><tbody><tr><td class="px-4 py-3">Bit</td><td class="px-4 py-3">1</td><td class="px-4 py-3">1</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td></tr><tr><td class="px-4 py-3">Giá trị</td><td class="px-4 py-3">128</td><td class="px-4 py-3">64</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td><td class="px-4 py-3">0</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">128 + 64 = 192, đúng.</p></div><div class="ks-modal-foot"><span></span><button type="button" onclick="switchModal('modal-sec-3-1', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Đổi cổng 443 bằng chia 2 <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-2" class="ks-modal" aria-labelledby="modal-sec-3-2-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 2</p><h3 id="modal-sec-3-2-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Đổi cổng 443 bằng chia 2</h3></div><button type="button" onclick="closeModal('modal-sec-3-2')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Viết cổng 443 của trang đặt tour trên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> sang hệ 2 bằng cách chia 2 lấy dư.</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Lần</th><th class="px-4 py-3 text-left">Phép chia</th><th class="px-4 py-3 text-left">Thương</th><th class="px-4 py-3 text-left">Dư</th></tr></thead><tbody><tr><td class="px-4 py-3">1</td><td class="px-4 py-3">443 : 2</td><td class="px-4 py-3">221</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">2</td><td class="px-4 py-3">221 : 2</td><td class="px-4 py-3">110</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">3</td><td class="px-4 py-3">110 : 2</td><td class="px-4 py-3">55</td><td class="px-4 py-3">0</td></tr><tr><td class="px-4 py-3">4</td><td class="px-4 py-3">55 : 2</td><td class="px-4 py-3">27</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">5</td><td class="px-4 py-3">27 : 2</td><td class="px-4 py-3">13</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">6</td><td class="px-4 py-3">13 : 2</td><td class="px-4 py-3">6</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">7</td><td class="px-4 py-3">6 : 2</td><td class="px-4 py-3">3</td><td class="px-4 py-3">0</td></tr><tr><td class="px-4 py-3">8</td><td class="px-4 py-3">3 : 2</td><td class="px-4 py-3">1</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">9</td><td class="px-4 py-3">1 : 2</td><td class="px-4 py-3">0</td><td class="px-4 py-3">1</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">Đọc cột dư từ lần 9 lên: 443 = 1 1011 1011₂, sau 9 phép chia.</p></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-1')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Đọc số đầu của dải địa chỉ</button><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Đổi số đơn cả năm bằng ướm số <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-3" class="ks-modal" aria-labelledby="modal-sec-3-3-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 3</p><h3 id="modal-sec-3-3-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Đổi số đơn cả năm bằng ướm số</h3></div><button type="button" onclick="closeModal('modal-sec-3-3')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Cả năm trang đặt tour ghi nhận 2056 đơn. Đổi 2056 sang hệ 2 bằng ướm số và cho biết cách chia 2 cần bao nhiêu phép chia.</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Lần</th><th class="px-4 py-3 text-left">Số đang xét</th><th class="px-4 py-3 text-left">Lũy thừa chọn</th><th class="px-4 py-3 text-left">Còn lại</th></tr></thead><tbody><tr><td class="px-4 py-3">1</td><td class="px-4 py-3">2056</td><td class="px-4 py-3">2¹¹ = 2048</td><td class="px-4 py-3">8</td></tr><tr><td class="px-4 py-3">2</td><td class="px-4 py-3">8</td><td class="px-4 py-3">2³ = 8</td><td class="px-4 py-3">0</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">Bit 1 ở vị trí 11 và 3: 2056 = 1000 0000 1000₂. Kết quả có 12 bit nên chia 2 cần 12 phép chia, ướm số chỉ cần 2 phép trừ.</p>
+<div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm my-5 bg-slate-50">
+<div class="relative bg-slate-50 text-slate-800 font-mono text-sm border-b border-slate-200">
+<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10 bg-white px-2 py-1 rounded-md border border-slate-200 shadow-sm">
+<button type="button" onclick="clearSandbox('code-sb-2', 'output-sb-2', 'container-sb-2')" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-rikkei-red" title="Khôi phục mã gốc"><i class="ph-bold ph-arrow-counter-clockwise text-xs"></i></button>
+<button type="button" onclick="runPythonCode('code-sb-2', 'output-sb-2', 'container-sb-2')" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-rikkei-red" title="Chạy chương trình"><i class="ph-bold ph-play text-xs"></i></button>
+<button type="button" onclick="copySandboxCode('code-sb-2', this)" class="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-rikkei-red" title="Sao chép"><i class="ph-bold ph-copy text-xs"></i></button>
+</div>
+<pre class="m-0 p-0 bg-transparent"><code id="code-sb-2" class="language-python" contenteditable="true" spellcheck="false" data-prelude="" data-original="print(format(2056, &#x27;b&#x27;))
+print(int(&#x27;100000001000&#x27;, 2))" style="display:block; padding:0.75rem 7rem 0.75rem 0.75rem; outline:none; white-space:pre; overflow-x:auto;">print(format(2056, 'b'))
+print(int('100000001000', 2))</code></pre>
+</div>
+<div id="container-sb-2" class="hidden bg-slate-100 border-t border-slate-200 p-3.5">
+<p class="text-slate-700 text-xs font-bold flex items-center gap-1.5 mb-1"><i class="ph-bold ph-terminal text-rikkei-red"></i> Kết quả chạy</p>
+<pre id="output-sb-2" class="font-mono text-sm text-slate-800 bg-white p-2.5 rounded-lg border border-slate-200 whitespace-pre-wrap m-0"></pre>
+<p id="match-sb-2" class="hidden mt-2 text-xs font-semibold"></p>
+</div><div class="border-t border-slate-200 bg-white px-3.5 py-2.5"><p class="text-xs font-bold text-slate-600 mb-1 flex items-center gap-1.5"><i class="ph-bold ph-check-square-offset text-emerald-600"></i> Kết quả mong đợi</p><pre id="expected-sb-2" class="font-mono text-sm text-slate-700 whitespace-pre-wrap m-0">100000001000
+2056</pre></div></div></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-3', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Đổi cổng 443 bằng chia 2</button><button type="button" onclick="closeModal('modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold">Đóng và đọc tiếp</button></div></dialog></div></section>
+<section id="section-4" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">4. Lỗi thường gặp và bảng quyết định</h2><div class="space-y-4"><h3 id="sub-0" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Lỗi thường gặp: đọc số dư từ trên xuống</h3>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Tình huống:</strong> Minh đổi 22, số cuối địa chỉ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.10.22</code> của <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-02</code>, bằng chia 2 và ghi các số dư theo thứ tự chia được 01101₂.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Chạy thử:</strong> ghi từng phép chia rồi kiểm tra ngược.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Lần</th><th class="px-4 py-3 text-left">Phép chia</th><th class="px-4 py-3 text-left">Thương</th><th class="px-4 py-3 text-left">Dư</th></tr></thead><tbody><tr><td class="px-4 py-3">1</td><td class="px-4 py-3">22 : 2</td><td class="px-4 py-3">11</td><td class="px-4 py-3">0</td></tr><tr><td class="px-4 py-3">2</td><td class="px-4 py-3">11 : 2</td><td class="px-4 py-3">5</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">3</td><td class="px-4 py-3">5 : 2</td><td class="px-4 py-3">2</td><td class="px-4 py-3">1</td></tr><tr><td class="px-4 py-3">4</td><td class="px-4 py-3">2 : 2</td><td class="px-4 py-3">1</td><td class="px-4 py-3">0</td></tr><tr><td class="px-4 py-3">5</td><td class="px-4 py-3">1 : 2</td><td class="px-4 py-3">0</td><td class="px-4 py-3">1</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">Kiểm tra ngược dãy của Minh: 01101₂ = 8 + 4 + 1 = 13, không phải 22.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Vì sao:</strong> theo mục 2.2, số dư đầu tiên là bit ở vị trí 0, tức bit bên phải. Ghi theo thứ tự chia đã đảo ngược dãy bit.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Cách sửa:</strong> đọc cột dư từ lần 5 lên lần 1: 22 = 1 0110₂. Kiểm tra lại: 16 + 4 + 2 = 22, hoặc chạy <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">format(22, 'b')</code>.</p>
+<h3 id="sub-7" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Bảng quyết định</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Câu hỏi</th><th class="px-4 py-3 text-left">Cách làm</th></tr></thead><tbody><tr><td class="px-4 py-3">Số nhỏ, hoặc chưa thuộc dãy lũy thừa của 2?</td><td class="px-4 py-3">Chia 2 lấy dư, đọc số dư từ dưới lên</td></tr><tr><td class="px-4 py-3">Số lớn, đã thuộc dãy lũy thừa?</td><td class="px-4 py-3">Ướm số, mỗi lũy thừa dùng tối đa một lần</td></tr><tr><td class="px-4 py-3">Đã có kết quả hệ 2?</td><td class="px-4 py-3">Cộng lũy thừa để đổi ngược, so với số ban đầu</td></tr></tbody></table></div></div></section>
+<section id="section-5" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">5. Tự kiểm tra</h2><div class="space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-2 flex items-center gap-2"><i class="ph-bold ph-sparkle"></i> Học cùng AI (mức AI-1)</p><ul class="list-disc pl-6 space-y-2 text-slate-600"><li>Câu lệnh mẫu: "Cho tôi 4 số hệ 10 từ 50 đến 5000 để tự đổi sang hệ 2 bằng ướm số. Chỉ chấm sau khi tôi gửi từng phép trừ, không đưa đáp án trước."</li><li>Kiểm chứng: nếu AI đưa kết quả khác 10 1001 0000 0101₂ cho 10501, đối chiếu bảng ướm số ở mục 2.3 và chạy <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">bin(10501)</code>.</li></ul></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 1. Đổi 37 sang hệ 2 bằng ướm số, kết quả là gì?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="A" class="accent-rikkei-red" /><span>A. 10 0101₂</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="B" class="accent-rikkei-red" /><span>B. 10 0011₂</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="C" class="accent-rikkei-red" /><span>C. 1 0101₂</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="D" class="accent-rikkei-red" /><span>D. 10 1001₂</span></label></div><div id="feedback-q1" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: A</strong>. Ướm số: 37 - 32 = 5, 5 - 4 = 1, 1 - 1 = 0. Bit 1 ở vị trí 5, 2, 0 nên 37 = 10 0101₂. Kiểm tra ngược: 32 + 4 + 1 = 37.</div></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 2. Chia 13 cho 2 liên tiếp được các số dư theo thứ tự chia là 1, 0, 1, 1. Kết quả ở hệ 2 là gì?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="A" class="accent-rikkei-red" /><span>A. 1011₂</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="B" class="accent-rikkei-red" /><span>B. 1101₂</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="C" class="accent-rikkei-red" /><span>C. 0111₂</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="D" class="accent-rikkei-red" /><span>D. 1110₂</span></label></div><div id="feedback-q2" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: B</strong>. Số dư đầu tiên là bit ở vị trí 0, nên đọc các số dư từ dưới lên: 1, 1, 0, 1, được 1101₂. Kiểm tra ngược: 8 + 4 + 1 = 13.</div></div>
+<p class="font-semibold text-slate-900 mb-2">Tài liệu tham khảo</p><ul class="space-y-2 list-none pl-0 mb-4"><li><a href="https://docs.python.org/3/library/functions.html#bin" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Python Documentation, Built-in Functions, bin</a></li><li><a href="https://docs.python.org/3/library/functions.html#format" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Python Documentation, Built-in Functions, format</a></li></ul>
+<p class="text-slate-600 leading-relaxed">Tự học thêm: đổi bốn số 192, 168, 10, 21 sang hệ 2 bằng cả hai cách và đếm số bước.</p>
+<button type="button" id="btn-check-answers" onclick="checkSelfTest()" class="w-full py-3 bg-rikkei-red text-white font-bold text-sm rounded-xl">Kiểm tra đáp án</button><div id="selftest-result" class="hidden mt-4 p-4 rounded-xl border border-slate-200 text-sm font-semibold text-center"></div></div></section>
+
+</article>
+</main>
+
+<script>
+function toggleMobileToc() {
+  var drawer = document.getElementById("mobile-toc-drawer");
+  if (drawer) drawer.classList.toggle("hidden");
+}
+
+window.addEventListener("scroll", function () {
+  var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var bar = document.getElementById("scroll-progress");
+  if (bar && h > 0) bar.style.width = (document.documentElement.scrollTop / h) * 100 + "%";
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var links = document.querySelectorAll(".toc-link");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.getAttribute("id");
+      links.forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+      });
+    });
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  document.querySelectorAll("article section[id]").forEach(function (s) { observer.observe(s); });
+  document.querySelectorAll("code[data-original]").forEach(function (el) { el._originalText = el.textContent; });
+  if (window.hljs) {
+    document.querySelectorAll("pre code").forEach(function (block) { hljs.highlightElement(block); });
+  }
+  if (typeof simReset === "function") simReset();
+});
+
+/* Sandbox Python chạy bằng Pyodide */
+var pyodideInstance = null;
+async function getPyodide() {
+  if (!pyodideInstance && window.loadPyodide) pyodideInstance = await window.loadPyodide();
+  return pyodideInstance;
+}
+
+async function runPythonCode(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (!editor || !output) return;
+  if (container) container.classList.remove("hidden");
+  var code = editor.innerText || editor.textContent;
+  var preludeIds = (editor.getAttribute("data-prelude") || "").split(",").filter(Boolean);
+  var prelude = preludeIds.map(function (id) {
+    var el = document.getElementById("py-prelude-" + id);
+    return el ? el.textContent : "";
+  }).join("\n");
+  output.innerText = "Đang khởi tạo trình thông dịch Python trong trình duyệt...";
+  try {
+    var pyodide = await getPyodide();
+    if (!pyodide) { output.innerText = "Không tải được trình thông dịch Python. Kiểm tra kết nối mạng."; return; }
+    var buffer = "";
+    pyodide.setStdout({ batched: function (s) { buffer += s + "\n"; } });
+    pyodide.setStderr({ batched: function (s) { buffer += "Lỗi: " + s + "\n"; } });
+    try {
+      await pyodide.runPythonAsync("import sys\nfor _k in [k for k in list(sys.modules['__main__'].__dict__) if not k.startswith('__') and k not in ('sys',)]:\n    del sys.modules['__main__'].__dict__[_k]");
+    } catch (e) {}
+    if (prelude) await pyodide.runPythonAsync(prelude);
+    await pyodide.runPythonAsync(code);
+    output.innerText = buffer.trim() || "Chạy xong, không có dòng in ra.";
+    showMatch(editorId, buffer.trim());
+  } catch (err) {
+    output.innerText = "Lỗi khi chạy:\n" + err;
+  }
+}
+
+function clearSandbox(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (editor) {
+    var orig = editor._originalText || editor.getAttribute("data-original");
+    if (orig) {
+      editor.textContent = orig;
+      editor.removeAttribute("data-highlighted");
+      if (window.hljs) hljs.highlightElement(editor);
+    }
+  }
+  if (output) output.innerText = "";
+  if (container) container.classList.add("hidden");
+}
+
+function copySandboxCode(editorId, btn) {
+  var editor = document.getElementById(editorId);
+  if (!editor || !navigator.clipboard) return;
+  navigator.clipboard.writeText(editor.innerText || editor.textContent).then(function () {
+    var old = btn.innerHTML;
+    btn.innerHTML = '<i class="ph-bold ph-check text-emerald-600 text-xs"></i> Đã chép';
+    setTimeout(function () { btn.innerHTML = old; }, 1500);
+  }).catch(function () {});
+}
+
+/* Tự kiểm tra */
+var SELFTEST_KEYS = {"q1": "A", "q2": "B"};
+function checkSelfTest() {
+  var correct = 0;
+  var total = Object.keys(SELFTEST_KEYS).length;
+  Object.keys(SELFTEST_KEYS).forEach(function (q) {
+    var chosen = document.querySelector('input[name="' + q + '"]:checked');
+    var fb = document.getElementById("feedback-" + q);
+    var ok = chosen && chosen.value === SELFTEST_KEYS[q];
+    if (ok) correct++;
+    fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+    fb.classList.add(ok ? "bg-emerald-50" : "bg-rose-50", ok ? "border-emerald-200" : "border-rose-200");
+  });
+  var res = document.getElementById("selftest-result");
+  res.classList.remove("hidden");
+  res.textContent = "Bạn trả lời đúng " + correct + "/" + total + " câu.";
+}
+
+/* So khớp kết quả chạy với kết quả mong đợi */
+function normOut(t) { return (t || "").replace(/\r/g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").trim(); }
+function showMatch(editorId, actual) {
+  var n = editorId.replace("code-", "");
+  var exp = document.getElementById("expected-" + n);
+  var badge = document.getElementById("match-" + n);
+  if (!exp || !badge) return;
+  var ok = normOut(exp.textContent) === normOut(actual);
+  badge.classList.remove("hidden", "text-emerald-700", "text-amber-700");
+  badge.classList.add(ok ? "text-emerald-700" : "text-amber-700");
+  badge.textContent = ok ? "Khớp với kết quả mong đợi." : "Chưa khớp với kết quả mong đợi. Nếu bạn đã sửa mã, bấm nút khôi phục để chạy lại mã gốc.";
+}
+
+/* Thẻ tóm tắt mở hộp thoại chi tiết */
+function openModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  document.body.classList.add("modal-open");
+  var body = d.querySelector(".ks-modal-body");
+  if (body) body.scrollTop = 0;
+}
+function closeModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.close === "function") d.close(); else d.removeAttribute("open");
+  document.body.classList.remove("modal-open");
+}
+function switchModal(fromId, toId) { closeModal(fromId); openModal(toId); }
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("dialog.ks-modal").forEach(function (d) {
+    d.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
+    d.addEventListener("click", function (e) { if (e.target === d) closeModal(d.id); });
+  });
+});
+
+/* ===== Dữ liệu mô phỏng của lesson (phần duy nhất thay đổi giữa các lesson) =====
+   nodes: các ô hiển thị theo hàng ngang; label là dòng chính, sub là dòng phụ.
+   frames: mỗi bước gồm
+     cur  - chỉ số ô đang xử lý (-1 nếu không có)
+     done - các ô đã qua
+     fail - các ô gặp sự cố (tô đỏ)
+     ok   - các ô hoàn thành (tô xanh)
+     rows - các dòng [tên, giá trị] của bảng trạng thái
+     msg  - câu giải thích của bước */
+var SIM_TITLES = {"nodes": "Số ban đầu và từng lần tính (ướm số: một phép trừ; chia 2: một phép chia)", "table": "Trạng thái sau bước này"};
+var SIM_NODES = [
+  {"label": "Số ban đầu", "sub": "số hệ 10"},
+  {"label": "Lần 1", "sub": ""},
+  {"label": "Lần 2", "sub": ""},
+  {"label": "Lần 3", "sub": ""},
+  {"label": "Lần 4", "sub": ""},
+  {"label": "Lần 5", "sub": ""}
+];
+var SIM_DATA = {
+  uom10501: {
+    name: "Ướm số: 10501",
+    frames: [
+      {"cur": 0, "done": [], "rows": [["Số cần đổi", "10501"], ["Bước 1", "chọn 2ⁿ lớn nhất không vượt quá số đang xét"], ["Lũy thừa đã dùng", "chưa có"]], "msg": "Số 10501 là ví dụ của tài liệu gốc. Bắt đầu cách ướm số với 10501."},
+      {"cur": 1, "done": [0], "ok": [], "rows": [["Số đang xét", "10501"], ["Lũy thừa chọn", "2¹³ = 8192; 2¹⁴ = 16384 vượt quá 10501"], ["Phép trừ", "10501 - 8192 = 2309"], ["Lũy thừa đã dùng", "2¹³"]], "msg": "Lần 1: lũy thừa lớn nhất không vượt quá 10501 là 8192. Trừ đi, còn lại 2309."},
+      {"cur": 2, "done": [0, 1], "ok": [], "rows": [["Số đang xét", "2309"], ["Lũy thừa chọn", "2¹¹ = 2048; 2¹² = 4096 vượt quá 2309"], ["Phép trừ", "2309 - 2048 = 261"], ["Lũy thừa đã dùng", "2¹³, 2¹¹"]], "msg": "Lần 2: lũy thừa lớn nhất không vượt quá 2309 là 2048. Trừ đi, còn lại 261."},
+      {"cur": 3, "done": [0, 1, 2], "ok": [], "rows": [["Số đang xét", "261"], ["Lũy thừa chọn", "2⁸ = 256; 2⁹ = 512 vượt quá 261"], ["Phép trừ", "261 - 256 = 5"], ["Lũy thừa đã dùng", "2¹³, 2¹¹, 2⁸"]], "msg": "Lần 3: lũy thừa lớn nhất không vượt quá 261 là 256. Trừ đi, còn lại 5."},
+      {"cur": 4, "done": [0, 1, 2, 3], "ok": [], "rows": [["Số đang xét", "5"], ["Lũy thừa chọn", "2² = 4; 2³ = 8 vượt quá 5"], ["Phép trừ", "5 - 4 = 1"], ["Lũy thừa đã dùng", "2¹³, 2¹¹, 2⁸, 2²"]], "msg": "Lần 4: lũy thừa lớn nhất không vượt quá 5 là 4. Trừ đi, còn lại 1."},
+      {"cur": -1, "done": [0, 1, 2, 3, 4], "ok": [0, 1, 2, 3, 4, 5], "rows": [["Số đang xét", "1"], ["Lũy thừa chọn", "2⁰ = 1; 2¹ = 2 vượt quá 1"], ["Phép trừ", "1 - 1 = 0"], ["Lũy thừa đã dùng", "2¹³, 2¹¹, 2⁸, 2², 2⁰"], ["Bước 3: ghi kết quả", "bit 1 ở vị trí 13, 11, 8, 2, 0; còn lại bit 0: 10 1001 0000 0101₂"]], "msg": "Lần 5: lũy thừa lớn nhất không vượt quá 1 là 1. Trừ đi, còn lại 0. Phần còn lại bằng 0 nên dừng sau 5 phép trừ. Ghi bit 1 ở các vị trí đã dùng, bit 0 ở các vị trí khác: 10501 = 10 1001 0000 0101₂."}
+    ]
+  },
+  uom168: {
+    name: "Ướm số: 168 trong 192.168.10.x",
+    frames: [
+      {"cur": 0, "done": [], "rows": [["Số cần đổi", "168"], ["Bước 1", "chọn 2ⁿ lớn nhất không vượt quá số đang xét"], ["Lũy thừa đã dùng", "chưa có"]], "msg": "168 là số thứ hai trong địa chỉ 192.168.10.x của văn phòng Sao Biển. Bắt đầu cách ướm số với 168."},
+      {"cur": 1, "done": [0], "ok": [], "rows": [["Số đang xét", "168"], ["Lũy thừa chọn", "2⁷ = 128; 2⁸ = 256 vượt quá 168"], ["Phép trừ", "168 - 128 = 40"], ["Lũy thừa đã dùng", "2⁷"]], "msg": "Lần 1: lũy thừa lớn nhất không vượt quá 168 là 128. Trừ đi, còn lại 40."},
+      {"cur": 2, "done": [0, 1], "ok": [], "rows": [["Số đang xét", "40"], ["Lũy thừa chọn", "2⁵ = 32; 2⁶ = 64 vượt quá 40"], ["Phép trừ", "40 - 32 = 8"], ["Lũy thừa đã dùng", "2⁷, 2⁵"]], "msg": "Lần 2: lũy thừa lớn nhất không vượt quá 40 là 32. Trừ đi, còn lại 8."},
+      {"cur": -1, "done": [0, 1, 2], "ok": [0, 1, 2, 3], "rows": [["Số đang xét", "8"], ["Lũy thừa chọn", "2³ = 8; 2⁴ = 16 vượt quá 8"], ["Phép trừ", "8 - 8 = 0"], ["Lũy thừa đã dùng", "2⁷, 2⁵, 2³"], ["Bước 3: ghi kết quả", "bit 1 ở vị trí 7, 5, 3; còn lại bit 0: 1010 1000₂"]], "msg": "Lần 3: lũy thừa lớn nhất không vượt quá 8 là 8. Trừ đi, còn lại 0. Phần còn lại bằng 0 nên dừng sau 3 phép trừ. Ghi bit 1 ở các vị trí đã dùng, bit 0 ở các vị trí khác: 168 = 1010 1000₂."}
+    ]
+  },
+  chia21: {
+    name: "Chia 2 lấy dư: 21 của PC-01",
+    frames: [
+      {"cur": 0, "done": [], "rows": [["Số cần đổi", "21"], ["Cách làm", "chia 2, ghi số dư, lấy thương chia tiếp tới khi thương bằng 0"], ["Các số dư", "chưa có"]], "msg": "21 là số cuối trong địa chỉ 192.168.10.21 của PC-01. Bắt đầu cách chia 2 lấy dư với 21."},
+      {"cur": 1, "done": [0], "ok": [], "rows": [["Phép chia", "21 : 2 = 10 dư 1"], ["Bit vừa có", "vị trí 0"], ["Các số dư theo thứ tự chia", "1"]], "msg": "Lần 1: 21 chia 2 được 10, dư 1. Số dư này là bit ở vị trí 0."},
+      {"cur": 2, "done": [0, 1], "ok": [], "rows": [["Phép chia", "10 : 2 = 5 dư 0"], ["Bit vừa có", "vị trí 1"], ["Các số dư theo thứ tự chia", "1, 0"]], "msg": "Lần 2: 10 chia 2 được 5, dư 0. Số dư này là bit ở vị trí 1."},
+      {"cur": 3, "done": [0, 1, 2], "ok": [], "rows": [["Phép chia", "5 : 2 = 2 dư 1"], ["Bit vừa có", "vị trí 2"], ["Các số dư theo thứ tự chia", "1, 0, 1"]], "msg": "Lần 3: 5 chia 2 được 2, dư 1. Số dư này là bit ở vị trí 2."},
+      {"cur": 4, "done": [0, 1, 2, 3], "ok": [], "rows": [["Phép chia", "2 : 2 = 1 dư 0"], ["Bit vừa có", "vị trí 3"], ["Các số dư theo thứ tự chia", "1, 0, 1, 0"]], "msg": "Lần 4: 2 chia 2 được 1, dư 0. Số dư này là bit ở vị trí 3."},
+      {"cur": -1, "done": [0, 1, 2, 3, 4], "ok": [0, 1, 2, 3, 4, 5], "rows": [["Phép chia", "1 : 2 = 0 dư 1"], ["Bit vừa có", "vị trí 4"], ["Các số dư theo thứ tự chia", "1, 0, 1, 0, 1"], ["Đọc dư từ dưới lên", "1 0101₂"]], "msg": "Lần 5: 1 chia 2 được 0, dư 1. Số dư này là bit ở vị trí 4. Thương bằng 0 nên dừng sau 5 phép chia. Đọc các số dư từ lần cuối lên lần đầu: 21 = 1 0101₂."}
+    ]
+  }
+};
+
+/* ===== Bộ máy mô phỏng dùng chung (không sửa khi làm lesson khác) ===== */
+var simFrames = [];
+var simIndex = 0;
+var simTimer = null;
+
+function simEsc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function simRender() {
+  var fr = simFrames[simIndex];
+  var done = fr.done || [], fail = fr.fail || [], ok = fr.ok || [];
+  var h = "";
+  for (var i = 0; i < SIM_NODES.length; i++) {
+    var cls = "sim-cell";
+    if (fail.indexOf(i) >= 0) cls += " fail";
+    else if (ok.indexOf(i) >= 0) cls += " found";
+    else if (i === fr.cur) cls += " current";
+    else if (done.indexOf(i) >= 0) cls += " visited";
+    h += '<div class="' + cls + '">' + simEsc(SIM_NODES[i].label) + '<span class="sim-node-label">' + simEsc(SIM_NODES[i].sub || "") + "</span></div>";
+  }
+  document.getElementById("sim-nodes").innerHTML = h;
+  var r = "";
+  for (var k = 0; k < fr.rows.length; k++) {
+    r += '<tr><td class="px-3 py-2 font-semibold text-slate-700 w-2/5">' + simEsc(fr.rows[k][0]) + '</td><td class="px-3 py-2 text-slate-800">' + simEsc(fr.rows[k][1]) + "</td></tr>";
+  }
+  document.getElementById("sim-rows").innerHTML = r;
+  document.getElementById("sim-console").textContent = fr.msg;
+  document.getElementById("sim-badge").textContent = "Bước " + simIndex + "/" + (simFrames.length - 1);
+}
+
+function simStep(delta) {
+  var next = simIndex + delta;
+  if (next < 0 || next >= simFrames.length) { simStop(); return; }
+  simIndex = next;
+  simRender();
+  if (simIndex === simFrames.length - 1) simStop();
+}
+
+function simStop() {
+  if (simTimer) { clearInterval(simTimer); simTimer = null; }
+  var btn = document.getElementById("sim-btn-auto");
+  if (btn) btn.innerHTML = '<i class="ph-bold ph-play"></i> Tự động chạy';
+}
+
+function simToggleAuto() {
+  if (simTimer) { simStop(); return; }
+  if (simIndex >= simFrames.length - 1) { simIndex = 0; simRender(); }
+  var ms = parseInt(document.getElementById("sim-speed").value, 10);
+  simTimer = setInterval(function () { simStep(1); }, ms);
+  document.getElementById("sim-btn-auto").innerHTML = '<i class="ph-bold ph-pause"></i> Tạm dừng';
+}
+
+function simSetSpeed() { if (simTimer) { simStop(); simToggleAuto(); } }
+
+var simReady = false;
+
+function simInit() {
+  if (simReady) return;
+  var sel = document.getElementById("sim-op");
+  var o = "";
+  for (var key in SIM_DATA) o += '<option value="' + key + '">' + simEsc(SIM_DATA[key].name) + "</option>";
+  sel.innerHTML = o;
+  document.getElementById("sim-nodes-title").textContent = SIM_TITLES.nodes;
+  document.getElementById("sim-table-title").textContent = SIM_TITLES.table;
+  simReady = true;
+}
+
+/* Trang gọi simReset() khi tải xong (ks26_page.js). */
+function simReset() {
+  simInit();
+  simStop();
+  simFrames = SIM_DATA[document.getElementById("sim-op").value].frames;
+  simIndex = 0;
+  simRender();
+}
+</script>
+</body>
+</html>

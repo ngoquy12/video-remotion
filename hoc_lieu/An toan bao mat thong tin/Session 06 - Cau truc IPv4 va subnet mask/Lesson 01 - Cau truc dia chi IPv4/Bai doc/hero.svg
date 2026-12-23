@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Địa chỉ 192.168.10.21 trong dải 192.168.10.0/24: 24 bit đầu là phần mạng, 8 bit cuối là phần host, dải có 254 host" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <rect x="290" y="44" width="220" height="40" rx="10" fill="#171719"/>
+  <text x="400" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">PC-01: 192.168.10.21/24</text>
+
+  <!-- Ngoặc phần mạng và phần host -->
+  <path d="M52 124 L52 112 L570 112 L570 124" fill="none" stroke="#be111c" stroke-width="3"/>
+  <text x="311" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">Phần mạng: 24 bit đầu (prefix /24)</text>
+  <path d="M586 124 L586 112 L748 112 L748 124" fill="none" stroke="#15803d" stroke-width="3"/>
+  <text x="667" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Phần host: 8 bit</text>
+
+  <!-- Bốn octet -->
+  <g font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle">
+    <rect x="52" y="132" width="162" height="112" rx="12" fill="#ffffff" stroke="#be111c" stroke-width="3"/>
+    <text x="133" y="178" font-size="28" font-weight="700" fill="#171719">192</text>
+    <text x="133" y="220" font-size="18" font-weight="700" fill="#be111c">11000000</text>
+    <rect x="230" y="132" width="162" height="112" rx="12" fill="#ffffff" stroke="#be111c" stroke-width="3"/>
+    <text x="311" y="178" font-size="28" font-weight="700" fill="#171719">168</text>
+    <text x="311" y="220" font-size="18" font-weight="700" fill="#be111c">10101000</text>
+    <rect x="408" y="132" width="162" height="112" rx="12" fill="#ffffff" stroke="#be111c" stroke-width="3"/>
+    <text x="489" y="178" font-size="28" font-weight="700" fill="#171719">10</text>
+    <text x="489" y="220" font-size="18" font-weight="700" fill="#be111c">00001010</text>
+    <rect x="586" y="132" width="162" height="112" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+    <text x="667" y="178" font-size="28" font-weight="700" fill="#171719">21</text>
+    <text x="667" y="220" font-size="18" font-weight="700" fill="#15803d">00010101</text>
+  </g>
+  <g font-size="12" fill="#57534e" text-anchor="middle">
+    <text x="133" y="264">Octet 1</text>
+    <text x="311" y="264">Octet 2</text>
+    <text x="489" y="264">Octet 3</text>
+    <text x="667" y="264">Octet 4</text>
+  </g>
+
+  <!-- Ô dưới: tính số host -->
+  <rect x="52" y="290" width="340" height="112" rx="12" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="222" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">Phần host 8 bit tạo được</text>
+  <text x="222" y="358" text-anchor="middle" font-size="24" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">2^8 - 2 = 254</text>
+  <text x="222" y="388" text-anchor="middle" font-size="13" fill="#57534e">địa chỉ gán được cho host</text>
+
+  <rect x="408" y="290" width="340" height="112" rx="12" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="578" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">Hai địa chỉ không gán cho host</text>
+  <text x="578" y="354" text-anchor="middle" font-size="14" fill="#be111c" font-weight="600">Host toàn 0: 192.168.10.0 (mạng)</text>
+  <text x="578" y="382" text-anchor="middle" font-size="14" fill="#be111c" font-weight="600">Host toàn 1: 192.168.10.255 (broadcast)</text>
+</svg>

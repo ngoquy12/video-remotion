@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "D",
+    "explanation": "PC-01 chưa biết MAC của 10.20.0.22 nên ARP request phải là broadcast, MAC đích FF:FF:FF:FF:FF:FF, để mọi máy trong LAN đều nhận. Trường MAC cần tìm bên trong bản tin ARP mới để toàn số 0."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "10.20.2.200 không thuộc mạng 10.20.0.0/23 của PC-01, nên PC-01 hỏi MAC của default gateway 10.20.0.1 (cổng LAN của R-01). 10.20.2.193 là cổng của R-01 phía HN-SRV, PC-01 không hỏi tới."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Hướng System lo máy chủ và các dịch vụ chạy trên đó. Nginx là dịch vụ trên máy chủ SRV-01 nên việc cập nhật thuộc System, dù máy có nối vào SW-01."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Lộ trình tham khảo cho Security/Pentest là CCNA kết hợp Linux, Python và kiến thức an ninh mạng. CCNA rồi CCNP là lộ trình của hướng quản trị và thiết kế mạng; Security+ và CEH chỉ là lựa chọn bổ sung."
+  }
+}

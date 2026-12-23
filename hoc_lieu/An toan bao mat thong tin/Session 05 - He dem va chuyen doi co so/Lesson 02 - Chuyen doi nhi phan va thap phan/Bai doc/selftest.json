@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "A",
+    "explanation": "Ướm số: 37 - 32 = 5, 5 - 4 = 1, 1 - 1 = 0. Bit 1 ở vị trí 5, 2, 0 nên 37 = 10 0101₂. Kiểm tra ngược: 32 + 4 + 1 = 37."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Số dư đầu tiên là bit ở vị trí 0, nên đọc các số dư từ dưới lên: 1, 1, 0, 1, được 1101₂. Kiểm tra ngược: 8 + 4 + 1 = 13."
+  }
+}

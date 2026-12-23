@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Nguyên tắc tối thiểu là mỗi phòng ban có ít nhất một LAN riêng, dù nhiều hay ít nhân viên. Số máy chỉ quyết định kích thước mạng con, không quyết định có tách LAN hay không."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Số máy của từng phòng, kể cả máy in, camera, điện thoại IP và cộng thêm gateway, là đầu vào để chọn prefix theo VLSM. Số phòng ban quyết định số LAN, còn dịch vụ dùng chung và khách quyết định thêm LAN Máy chủ và LAN Khách."
+  }
+}

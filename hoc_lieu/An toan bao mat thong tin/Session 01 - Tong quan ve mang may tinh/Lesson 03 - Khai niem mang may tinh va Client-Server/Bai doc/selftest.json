@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Vai trò do phần mềm đang gửi hay đang trả lời quyết định. Trình duyệt trên SRV-01 gửi request nên trong lần trao đổi này SRV-01 là client, dù máy có cài Nginx."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Bước 1 đã đạt vì DNS trả về 192.168.10.10. Kết nối tới cổng 443 bị từ chối nên yêu cầu dừng ở bước 2; các bước 3 đến 5 không diễn ra."
+  }
+}

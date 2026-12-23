@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="PC-01 cần MAC đích của PC-02 để đóng frame, ARP cache lưu cặp IP và MAC" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- PC-01 -->
+  <rect x="56" y="70" width="150" height="70" rx="10" fill="#fde8e8" stroke="#171719" stroke-width="3"/>
+  <text x="131" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">PC-01</text>
+  <text x="131" y="122" text-anchor="middle" font-size="13" fill="#57534e">10.20.0.21</text>
+
+  <!-- PC-02 -->
+  <rect x="594" y="70" width="150" height="70" rx="10" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+  <text x="669" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">PC-02</text>
+  <text x="669" y="122" text-anchor="middle" font-size="13" fill="#57534e">10.20.0.22</text>
+
+  <!-- Frame being built -->
+  <rect x="236" y="62" width="328" height="86" rx="10" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="400" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">Frame PC-01 đang đóng</text>
+  <rect x="250" y="94" width="96" height="40" rx="6" fill="#ffe4e6" stroke="#be111c" stroke-width="2"/>
+  <text x="298" y="112" text-anchor="middle" font-size="11" fill="#9f1239">MAC đích</text>
+  <text x="298" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#be111c">?</text>
+  <rect x="352" y="94" width="96" height="40" rx="6" fill="#f7f4f3" stroke="#c9c2bd" stroke-width="2"/>
+  <text x="400" y="112" text-anchor="middle" font-size="11" fill="#57534e">MAC nguồn</text>
+  <text x="400" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#171719">...:01</text>
+  <rect x="454" y="94" width="96" height="40" rx="6" fill="#f7f4f3" stroke="#c9c2bd" stroke-width="2"/>
+  <text x="502" y="112" text-anchor="middle" font-size="11" fill="#57534e">IP đích</text>
+  <text x="502" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#171719">10.20.0.22</text>
+
+  <!-- ARP link -->
+  <path d="M131 140 L131 196" stroke="#be111c" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7" fill="none"/>
+  <rect x="66" y="196" width="130" height="40" rx="8" fill="#171719"/>
+  <text x="131" y="221" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">ARP</text>
+  <text x="214" y="214" font-size="12" fill="#57534e">Tìm MAC</text>
+  <text x="214" y="230" font-size="12" fill="#57534e">từ IPv4</text>
+  <path d="M131 236 L131 270" stroke="#15803d" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- ARP cache table -->
+  <rect x="56" y="270" width="520" height="138" rx="12" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+  <text x="76" y="294" font-size="13" font-weight="700" fill="#171719">ARP cache của PC-01 (trên RAM)</text>
+  <rect x="68" y="304" width="496" height="28" fill="#f7f4f3"/>
+  <g font-size="12" font-weight="700" fill="#171719">
+    <text x="80" y="323">IP</text>
+    <text x="230" y="323">MAC</text>
+    <text x="430" y="323">Kiểu</text>
+  </g>
+  <g font-size="12" fill="#171719">
+    <text x="80" y="353">10.20.0.1</text>
+    <text x="230" y="353">AA:00:00:00:00:F1</text>
+    <text x="430" y="353">dynamic</text>
+    <rect x="68" y="364" width="496" height="28" rx="4" fill="#dcfce7"/>
+    <text x="80" y="383">10.20.0.22</text>
+    <text x="230" y="383">AA:00:00:00:00:02</text>
+    <text x="430" y="383" font-weight="700" fill="#15803d">dynamic, vừa học</text>
+  </g>
+
+  <!-- Notes on the right -->
+  <rect x="598" y="270" width="150" height="138" rx="12" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <g font-size="12" fill="#171719">
+    <text x="612" y="296" font-weight="700">Ghi nhớ</text>
+    <text x="612" y="322">Khởi động lại:</text>
+    <text x="612" y="340" fill="#be111c">bảng trống</text>
+    <text x="612" y="366">Mục dynamic:</text>
+    <text x="612" y="384" fill="#be111c">có thời gian sống</text>
+  </g>
+</svg>

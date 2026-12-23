@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Ba cách IPv4 và IPv6 cùng tồn tại: dual stack, tunnel và NAT64" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="40" y="44" width="232" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="284" y="44" width="232" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="528" y="44" width="232" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- ===== Dual stack ===== -->
+  <text x="156" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">Dual stack</text>
+  <rect x="96" y="100" width="120" height="76" rx="10" fill="#171719"/>
+  <text x="156" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">PC-01</text>
+  <rect x="106" y="138" width="46" height="24" rx="6" fill="#f7f4f3"/>
+  <text x="129" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#171719">IPv4</text>
+  <rect x="160" y="138" width="46" height="24" rx="6" fill="#dcfce7"/>
+  <text x="183" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">IPv6</text>
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M129 176 L100 262" stroke="#171719"/>
+    <path d="M183 176 L212 262" stroke="#15803d"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="56" y="264" width="92" height="46" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="102" y="292">PRN-01</text>
+    <rect x="164" y="264" width="92" height="46" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+    <text x="210" y="292">Máy chủ</text>
+  </g>
+  <text x="102" y="330" text-anchor="middle" font-size="12" fill="#57534e">chỉ IPv4</text>
+  <text x="210" y="330" text-anchor="middle" font-size="12" fill="#57534e">có IPv6</text>
+  <text x="156" y="376" text-anchor="middle" font-size="13" fill="#57534e">Một NIC, hai phiên bản song song</text>
+
+  <!-- ===== Tunnel ===== -->
+  <text x="400" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#be111c">Tunnel</text>
+  <rect x="300" y="104" width="76" height="44" rx="8" fill="#171719"/>
+  <text x="338" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">R-01</text>
+  <rect x="424" y="104" width="76" height="44" rx="8" fill="#171719"/>
+  <text x="462" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">R-02</text>
+  <path d="M376 126 L424 126" stroke="#be111c" stroke-width="4" stroke-dasharray="8 6"/>
+  <text x="400" y="170" text-anchor="middle" font-size="12" fill="#57534e">WAN chỉ có IPv4</text>
+  <rect x="312" y="196" width="176" height="104" rx="10" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+  <text x="400" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#be111c">Header IPv4 bên ngoài</text>
+  <rect x="332" y="234" width="136" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="400" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Gói IPv6 gốc</text>
+  <text x="400" y="330" text-anchor="middle" font-size="12" fill="#57534e">R-01 bọc, R-02 bóc</text>
+  <text x="400" y="376" text-anchor="middle" font-size="13" fill="#57534e">Bọc IPv6 trong IPv4</text>
+
+  <!-- ===== NAT64 ===== -->
+  <text x="644" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">NAT64</text>
+  <rect x="580" y="100" width="128" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="644" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Gói IPv6</text>
+  <path d="M644 144 L644 180" stroke="#171719" stroke-width="4"/>
+  <rect x="584" y="182" width="120" height="52" rx="10" fill="#171719"/>
+  <text x="644" y="213" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">NAT64</text>
+  <path d="M644 234 L644 270" stroke="#171719" stroke-width="4"/>
+  <rect x="580" y="272" width="128" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+  <text x="644" y="299" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">Gói IPv4</text>
+  <text x="644" y="340" text-anchor="middle" font-size="12" fill="#57534e">tới 192.0.2.80</text>
+  <text x="644" y="376" text-anchor="middle" font-size="13" fill="#57534e">Dịch header qua lại</text>
+</svg>

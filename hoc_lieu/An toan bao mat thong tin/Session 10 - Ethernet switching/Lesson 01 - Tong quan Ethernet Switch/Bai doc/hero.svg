@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Mặt trước SW-01, Cisco Catalyst 2960, với các thiết bị của Sao Biển cắm vào từng cổng" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <g stroke="#171719" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M130 120 L116 180"/>
+    <path d="M300 120 L204 180"/>
+    <path d="M255 318 L270 234"/>
+    <path d="M385 318 L314 234"/>
+    <path d="M555 318 L578 234"/>
+  </g>
+  <path d="M687 318 L640 222" stroke="#15803d" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <rect x="60" y="146" width="696" height="126" rx="12" fill="#171719"/>
+  <text x="340" y="170" font-size="13" font-weight="700" fill="#ffffff">SW-01, Cisco Catalyst 2960</text>
+  <text x="620" y="182" font-size="11" font-weight="600" fill="#bbf7d0">Uplink 1000 Mbps</text>
+  <rect x="78" y="180" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="94" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">1</text>
+  <rect x="78" y="210" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="94" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">2</text>
+  <rect x="122" y="180" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="138" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">3</text>
+  <rect x="122" y="210" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="138" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">4</text>
+  <rect x="166" y="180" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="182" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">5</text>
+  <rect x="166" y="210" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="182" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">6</text>
+  <rect x="210" y="180" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="226" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">7</text>
+  <rect x="210" y="210" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="226" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">8</text>
+  <rect x="254" y="180" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="270" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">9</text>
+  <rect x="254" y="210" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="270" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">10</text>
+  <rect x="298" y="180" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="314" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">11</text>
+  <rect x="298" y="210" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="314" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">12</text>
+  <rect x="342" y="180" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="358" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">13</text>
+  <rect x="342" y="210" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="358" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">14</text>
+  <rect x="386" y="180" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="402" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">15</text>
+  <rect x="386" y="210" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="402" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">16</text>
+  <rect x="430" y="180" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="446" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">17</text>
+  <rect x="430" y="210" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="446" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">18</text>
+  <rect x="474" y="180" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="490" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">19</text>
+  <rect x="474" y="210" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="490" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">20</text>
+  <rect x="518" y="180" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="534" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">21</text>
+  <rect x="518" y="210" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="534" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">22</text>
+  <rect x="562" y="180" width="32" height="24" rx="4" fill="#3f3f46"/>
+  <text x="578" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">23</text>
+  <rect x="562" y="210" width="32" height="24" rx="4" fill="#ffffff"/>
+  <text x="578" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#171719">24</text>
+  <rect x="620" y="192" width="40" height="30" rx="4" fill="#15803d"/>
+  <text x="640" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Gi0/1</text>
+  <rect x="672" y="192" width="40" height="30" rx="4" fill="#3f3f46"/>
+  <text x="692" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="#a8a29e">Gi0/2</text>
+  <text x="80" y="258" font-size="12" fill="#f7f4f3">Fa0/1 đến Fa0/24: 100 Mbps</text>
+  <rect x="60" y="70" width="140" height="50" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="130" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">PC-01 đến PC-03</text>
+  <text x="130" y="110" text-anchor="middle" font-size="11" fill="#57534e">Fa0/1 đến Fa0/3</text>
+  <rect x="225" y="70" width="150" height="50" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+  <text x="300" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">PC-05 đến PC-08</text>
+  <text x="300" y="110" text-anchor="middle" font-size="11" fill="#57534e">Fa0/5 đến Fa0/8</text>
+  <rect x="200" y="318" width="110" height="50" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="255" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">SRV-01</text>
+  <text x="255" y="358" text-anchor="middle" font-size="11" fill="#57534e">Fa0/10</text>
+  <rect x="330" y="318" width="110" height="50" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="385" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">PRN-01</text>
+  <text x="385" y="358" text-anchor="middle" font-size="11" fill="#57534e">Fa0/12</text>
+  <rect x="510" y="318" width="90" height="50" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="555" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">R-01</text>
+  <text x="555" y="358" text-anchor="middle" font-size="11" fill="#57534e">Fa0/24</text>
+  <rect x="612" y="318" width="150" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="687" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">Switch phòng họp</text>
+  <text x="687" y="358" text-anchor="middle" font-size="11" fill="#57534e">Gi0/1</text>
+  <text x="400" y="404" text-anchor="middle" font-size="13" fill="#57534e">Cổng trắng: đã nối thiết bị. Cổng xám: còn trống. Cổng xanh: uplink đang dùng.</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="PC-01 hỏi MAC của PC-02 khi gửi cùng mạng và hỏi MAC của R-01 khi gửi tới SRV-01 ở mạng khác" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <!-- vùng mạng HN-NV -->
+  <rect x="40" y="44" width="560" height="356" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="56" y="70" font-size="13" font-weight="600" fill="#57534e">Mạng HN-NV 10.20.0.0/23</text>
+  <!-- đường nối -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M180 222 L290 222" stroke="#171719"/>
+    <path d="M420 206 L520 132" stroke="#15803d"/>
+    <path d="M420 240 L500 312" stroke="#be111c"/>
+    <path d="M580 342 L636 342" stroke="#be111c" stroke-dasharray="8 7"/>
+  </g>
+  <!-- thiết bị -->
+  <g text-anchor="middle">
+    <rect x="50" y="190" width="130" height="64" rx="10" fill="#fde8e8" stroke="#171719" stroke-width="3"/>
+    <text x="115" y="218" font-size="15" font-weight="700" fill="#171719">PC-01</text>
+    <text x="115" y="240" font-size="12" fill="#57534e">10.20.0.21</text>
+
+    <rect x="290" y="190" width="130" height="64" rx="10" fill="#171719"/>
+    <text x="355" y="218" font-size="15" font-weight="700" fill="#ffffff">SW-01</text>
+    <text x="355" y="240" font-size="12" fill="#f7f4f3">switch LAN</text>
+
+    <rect x="460" y="70" width="130" height="64" rx="10" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+    <text x="525" y="98" font-size="15" font-weight="700" fill="#171719">PC-02</text>
+    <text x="525" y="120" font-size="12" fill="#57534e">10.20.0.22</text>
+
+    <rect x="460" y="310" width="120" height="64" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="520" y="338" font-size="15" font-weight="700" fill="#171719">R-01</text>
+    <text x="520" y="360" font-size="12" fill="#57534e">10.20.0.1, ...:F1</text>
+
+    <rect x="636" y="310" width="120" height="64" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="696" y="338" font-size="15" font-weight="700" fill="#171719">SRV-01</text>
+    <text x="696" y="360" font-size="12" fill="#57534e">10.20.2.200</text>
+  </g>
+  <text x="696" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">Mạng HN-SRV</text>
+  <!-- nhãn hai trường hợp -->
+  <text x="200" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Cùng mạng: hỏi MAC của 10.20.0.22</text>
+  <text x="200" y="138" text-anchor="middle" font-size="12" fill="#57534e">rồi gửi frame thẳng cho PC-02</text>
+  <text x="230" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#be111c">Khác mạng: hỏi MAC của 10.20.0.1</text>
+  <text x="230" y="338" text-anchor="middle" font-size="12" fill="#57534e">rồi gửi frame cho R-01 chuyển tiếp</text>
+  <text x="300" y="386" text-anchor="middle" font-size="12" fill="#57534e">Frame tới SRV-01: IP đích 10.20.2.200, MAC đích ...:F1</text>
+</svg>

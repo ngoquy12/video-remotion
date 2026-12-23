@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bảng MAC và quá trình học địa chỉ - Rikkei Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { colors: { rikkei: { red: "#be111c", darkred: "#90000a" }, slate: { 50: "#fbf8f7", 100: "#f7f4f3", 200: "#e7dfde", 300: "#d6cccb", 400: "#a49b9c", 500: "#706b70", 600: "#4d484c", 700: "#3a363a", 800: "#262428", 900: "#171719" }, sky: { 50: "#fdf3f2", 100: "#fbe9e8", 200: "#f3c9c6", 300: "#e9a29d", 400: "#d9625b", 500: "#be111c", 600: "#a50f18", 700: "#8a0e16", 800: "#700b12", 900: "#5a0a0f" } }, fontFamily: { sans: ["Inter", "system-ui", "sans-serif"], montserrat: ["Space Grotesk", "Inter", "sans-serif"], display: ["Space Grotesk", "Inter", "sans-serif"], mono: ["JetBrains Mono", "monospace"] } } } };</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+.rikkei-diagram { max-width: 100%; height: auto; display: block; }
+.rikkei-diagram text { font-family: "Inter", system-ui, sans-serif; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; vertical-align: top; }
+th { background-color: #f1f5f9; font-weight: 600; color: #0f172a; }
+h1, h2, h3, h4 { color: #0f172a; }
+p, li, td { color: #334155; }
+.toc-link, .mobile-toc-link { color: #475569; }
+.toc-link:hover, .mobile-toc-link:hover { color: #0f172a; }
+.toc-link.active { color: #be111c; border-left-color: #be111c; }
+pre code.hljs { padding: 1rem 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; }
+pre { white-space: pre; overflow-x: auto; }
+code[contenteditable] { font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; color: #0f172a; }
+.tracker-line { color: #334155; font-weight: 500; padding: 2px 6px; border-radius: 4px; border-left: 3px solid transparent; white-space: pre; }
+.tracker-line.active-step { background: rgba(190, 17, 28, .10); border-left-color: #be111c; color: #0f172a; font-weight: 700; }
+.sim-cell { padding: 6px 4px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; background: #fff; color: #334155; }
+.sim-cell.current { border-color: #be111c; background: #fff1f2; color: #0f172a; font-weight: 700; }
+.sim-cell.visited { background: #f1f5f9; color: #64748b; }
+.sim-cell.found { border-color: #10b981; background: #d1fae5; color: #065f46; font-weight: 700; }
+.selftest-question { justify-content: flex-start !important; gap: 8px !important; text-align: left !important; }
+.selftest-answer, .selftest-answer * { text-align: left !important; }
+.ks-card { transition: border-color .15s, box-shadow .15s; }
+.ks-card:focus-visible { outline: 2px solid #be111c; outline-offset: 2px; }
+dialog.ks-modal { width: min(880px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: none; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, .35); overflow: hidden; background: #fff; color: #1e293b; }
+dialog.ks-modal[open] { display: flex; flex-direction: column; }
+dialog.ks-modal::backdrop { background: rgba(15, 23, 42, .55); }
+.ks-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+.ks-modal-body { padding: 1.25rem 1.5rem 1.5rem; overflow-y: auto; flex: 1; }
+.ks-modal-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem 1.5rem; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+body.modal-open { overflow: hidden; }
+@media (max-width: 640px) { .ks-modal-head, .ks-modal-body, .ks-modal-foot { padding-left: 1rem; padding-right: 1rem; } }
+</style>
+<style id="ks26-design">
+/* ===== KS26 DESIGN · lớp giao diện chung cho bài đọc (cùng hệ thiết kế với slide bài giảng) =====
+   Phông: Space Grotesk (tiêu đề) · Inter (chữ) · JetBrains Mono (mã, nhãn)
+   Màu: nền #fffdfc · panel #f7f4f3 · đường kẻ #e7dfde · chữ phụ #706b70 · mực #171719 · đỏ #be111c */
+:root {
+  --ks-bg: #fffdfc; --ks-panel: #f7f4f3; --ks-panel-2: #fbe9e8; --ks-line: #e7dfde;
+  --ks-sub: #706b70; --ks-text: #202024; --ks-ink: #171719; --ks-red: #be111c; --ks-green: #19704a;
+  --ks-shadow: 0 18px 50px rgba(35, 21, 20, .08);
+}
+body { background: var(--ks-bg) !important; color: var(--ks-text); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+p, li, td { color: #4d484c; }
+h1, h2, h3, h4 { color: var(--ks-ink); font-family: 'Space Grotesk', Inter, sans-serif !important; }
+h1 { letter-spacing: -0.035em; line-height: 1.08 !important; }
+h2 { letter-spacing: -0.025em; display: flex; align-items: center; gap: 14px; }
+h2::before { content: ''; flex: 0 0 28px; height: 2px; background: var(--ks-red); }
+h3 { letter-spacing: -0.015em; }
+::selection { background: var(--ks-panel-2); }
+
+/* Thanh đầu trang */
+header.fixed { background: rgba(255, 253, 252, .9) !important; backdrop-filter: blur(10px); border-color: var(--ks-line) !important; }
+header.fixed::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 140px; height: 2px; background: var(--ks-red); }
+
+/* Khung bài đọc và mục lục */
+main .bg-white, article.bg-white, .rounded-2xl.bg-white { background: #fff; }
+.toc-link { font-size: 13px; }
+.toc-link.active { color: var(--ks-red) !important; border-left-color: var(--ks-red) !important; font-weight: 600; }
+
+/* Bảng: kiểu bảng gọn của slide */
+table { border-collapse: collapse; }
+th, td { border: 0 !important; border-bottom: 1px solid var(--ks-line) !important; }
+th { background: transparent !important; color: var(--ks-sub) !important; font: 600 11px/1.3 'JetBrains Mono', monospace !important; letter-spacing: .08em; text-transform: uppercase; }
+thead tr { border-bottom: 1px solid var(--ks-line); }
+tbody tr:hover td { background: #fdf8f7; }
+
+/* Mã trong dòng */
+code:not(.hljs):not([contenteditable]) { background: var(--ks-panel-2) !important; color: var(--ks-red) !important; border-radius: 6px; }
+
+/* Khung mã tĩnh: cửa sổ tối như slide */
+div:has(> pre > code.hljs) { background: var(--ks-ink) !important; border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+div:has(> pre > code.hljs) > div:first-child { background: #232227 !important; border-color: #2f2d33 !important; color: #b9b3b6 !important; font-family: 'JetBrains Mono', monospace; }
+div:has(> pre > code.hljs) > div:first-child span { color: #d8d3d5 !important; }
+div:has(> pre > code.hljs) > div:first-child button { background: #2f2d33 !important; border-color: #3b3940 !important; color: #d8d3d5 !important; }
+pre code.hljs { display: block !important; overflow-x: auto; background: var(--ks-ink) !important; color: #f1edee !important; font-family: 'JetBrains Mono', monospace; }
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta { color: #ff8c8c !important; }
+.hljs-string, .hljs-number { color: #a9d6b9 !important; }
+.hljs-comment { color: #8d8d95 !important; font-style: normal !important; }
+.hljs-title, .hljs-title.function_, .hljs-params { color: #f6e3c8 !important; }
+
+/* Khung chạy mã (sandbox): vùng soạn mã tối, kết quả sáng */
+div.relative:has(code[contenteditable]) { background: var(--ks-ink) !important; color: #f1edee !important; border-color: #2f2d33 !important; }
+div:has(> div.relative > pre > code[contenteditable]) { border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+code[contenteditable] { background: var(--ks-ink) !important; color: #f1edee !important; caret-color: #ff8c8c; }
+div.relative:has(code[contenteditable]) > div.absolute { background: #2f2d33 !important; border-color: #3b3940 !important; box-shadow: none !important; }
+div.relative:has(code[contenteditable]) > div.absolute button { color: #d8d3d5 !important; }
+div.relative:has(code[contenteditable]) > div.absolute button:hover { background: #3b3940 !important; color: #ff8c8c !important; }
+[id^="container-sb-"] { background: var(--ks-panel) !important; border-color: var(--ks-line) !important; }
+[id^="output-sb-"], [id^="expected-sb-"] { border-color: var(--ks-line) !important; }
+
+/* Thẻ, hộp thoại, nút */
+.ks-card { border-color: var(--ks-line) !important; border-radius: 16px !important; background: #fff; }
+.ks-card:hover { border-color: rgba(190, 17, 28, .45) !important; box-shadow: 0 22px 54px rgba(73, 19, 18, .12), 0 0 0 3px rgba(190, 17, 28, .08) !important; transform: translateY(-2px); }
+.ks-card { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s, border-color .25s !important; }
+dialog.ks-modal { border-radius: 18px !important; background: var(--ks-bg) !important; color: var(--ks-text) !important; box-shadow: 0 30px 80px rgba(35, 21, 20, .28) !important; }
+dialog.ks-modal::backdrop { background: rgba(23, 23, 25, .55) !important; backdrop-filter: blur(2px); }
+.ks-modal-head { border-color: var(--ks-line) !important; border-top: 3px solid var(--ks-red); }
+.ks-modal-foot { border-color: var(--ks-line) !important; background: var(--ks-panel) !important; }
+button.bg-rikkei-red, a.bg-rikkei-red { border-radius: 999px !important; }
+
+/* Hình minh họa SVG */
+.rikkei-diagram text { font-family: Inter, system-ui, sans-serif; }
+figure, .rikkei-figure { border-radius: 18px; }
+
+/* Thẻ tự kiểm tra và hộp thông tin */
+.selftest-question { border-radius: 12px !important; }
+[class*="border-sky-"] { border-color: #f3c9c6 !important; }
+
+/* Nhãn đầu bài (eyebrow) như slide */
+.ks-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--ks-red); font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.ks-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--ks-red); }
+</style>
+</head>
+<body class="bg-slate-50 text-base text-slate-800 font-sans leading-relaxed min-h-screen">
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 z-40">
+<div class="max-w-[1680px] mx-auto h-full px-6 flex items-center gap-4"><img src="https://rikkei.edu.vn/wp-content/uploads/2025/09/Logo.png" alt="Rikkei Education" class="h-9 object-contain" /><span class="text-sm font-semibold text-slate-500 border-l border-slate-300 pl-4 truncate">Bảng MAC và quá trình học địa chỉ</span></div>
+<div class="w-full h-1 bg-slate-100"><div id="scroll-progress" class="h-full w-0 bg-rikkei-red"></div></div>
+</header>
+<main class="max-w-[1680px] mx-auto px-4 sm:px-6 pt-24 pb-16 flex gap-8">
+<aside class="w-80 shrink-0 hidden lg:block sticky top-24 h-[calc(100vh-120px)] overflow-y-auto pr-2">
+<p class="font-montserrat font-bold text-sm text-slate-700 flex items-center gap-2 mb-4"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p>
+<nav class="flex flex-col border-l border-slate-200 space-y-1 text-sm"><a href="#section-1" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">1. Bài toán: PC-08 đổi chỗ ngồi</a><a href="#section-2" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">2. Khái niệm và cơ chế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-2-1" class="block py-1 text-slate-500 hover:text-rikkei-red">2.1. Bảng MAC (bảng CAM) và cách đọc</a><a href="#sec-2-2" class="block py-1 text-slate-500 hover:text-rikkei-red">2.2. Học từ MAC nguồn và cổng vào</a><a href="#sec-2-3" class="block py-1 text-slate-500 hover:text-rikkei-red">2.3. Thời gian lưu (aging time)</a><a href="#sec-2-4" class="block py-1 text-slate-500 hover:text-rikkei-red">2.4. Mô phỏng bảng MAC theo chuỗi frame</a></div><a href="#section-3" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">3. Ví dụ thực tế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-3-1" class="block py-1 text-slate-500 hover:text-rikkei-red">3.1. Đọc bảng sau khi PC-08 đổi cổng</a><a href="#sec-3-2" class="block py-1 text-slate-500 hover:text-rikkei-red">3.2. Lần theo ba frame</a><a href="#sec-3-3" class="block py-1 text-slate-500 hover:text-rikkei-red">3.3. Dòng nào còn lúc 09:01:00</a></div><a href="#section-4" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">5. Tự kiểm tra</a></nav>
+</aside>
+<button type="button" id="mobile-toc-toggle" onclick="toggleMobileToc()" class="lg:hidden fixed bottom-6 right-6 z-50 bg-rikkei-red text-white p-3.5 rounded-full shadow-xl flex items-center justify-center" title="Mở mục lục bài đọc"><i class="ph-bold ph-list text-xl"></i></button>
+<div id="mobile-toc-drawer" class="lg:hidden fixed inset-0 z-50 bg-slate-900/40 hidden"><div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white p-6 shadow-2xl overflow-y-auto">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200"><p class="font-montserrat font-bold text-base text-slate-900 flex items-center gap-2"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p><button type="button" onclick="toggleMobileToc()" class="p-1 rounded text-slate-500" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div>
+<nav class="flex flex-col space-y-2 text-sm"><a href="#section-1" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">1. Bài toán: PC-08 đổi chỗ ngồi</a><a href="#section-2" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">2. Khái niệm và cơ chế</a><a href="#section-3" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">3. Ví dụ thực tế</a><a href="#section-4" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">5. Tự kiểm tra</a></nav></div></div>
+<article class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-sm">
+<div class="border-b border-slate-200 pb-6 mb-8"><div class="ks-eyebrow">Session 10 · Lesson 02 · Bài đọc</div><h1 class="font-montserrat font-bold text-3xl text-slate-900 leading-tight">Bảng MAC và quá trình học địa chỉ</h1></div>
+<section id="section-1" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">1. Bài toán: PC-08 đổi chỗ ngồi</h2><div class="space-y-4"><figure class="my-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bảng MAC của SW-01 thay đổi theo ba cách: thêm dòng, cập nhật cổng, xóa dòng hết hạn" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="224" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="44" y="44" width="224" height="8" rx="4" fill="#be111c"/>
+  <text x="156" y="84" text-anchor="middle" font-size="17" font-weight="700" fill="#be111c">Thêm dòng mới</text>
+  <rect x="60" y="104" width="192" height="56" rx="8" fill="#f7f4f3"/>
+  <text x="156" y="137" text-anchor="middle" font-size="12" fill="#171719">PC-05 gửi frame vào Fa0/5</text>
+  <text x="68" y="184" font-size="11" font-weight="700" fill="#57534e">MAC</text>
+  <text x="244" y="184" text-anchor="end" font-size="11" font-weight="700" fill="#57534e">Cổng</text>
+  <rect x="60" y="196" width="192" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="70" y="221" font-size="13" font-weight="700" font-family="Consolas, monospace" fill="#171719">aa00.0000.0005</text>
+  <text x="242" y="221" text-anchor="end" font-size="13" font-weight="700" fill="#171719">Fa0/5</text>
+  <rect x="60" y="248" width="192" height="40" rx="6" fill="#ffffff" stroke="#c9c2bd" stroke-width="2"/>
+  <text x="70" y="273" font-size="13" font-weight="700" font-family="Consolas, monospace" fill="#171719">aa00.0000.0050</text>
+  <text x="242" y="273" text-anchor="end" font-size="13" font-weight="700" fill="#171719">Fa0/12</text>
+  <text x="156" y="336" text-anchor="middle" font-size="12" fill="#57534e">MAC nguồn chưa có: ghi thêm</text>
+  <rect x="288" y="44" width="224" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="288" y="44" width="224" height="8" rx="4" fill="#171719"/>
+  <text x="400" y="84" text-anchor="middle" font-size="17" font-weight="700" fill="#171719">Cập nhật cổng</text>
+  <rect x="304" y="104" width="192" height="56" rx="8" fill="#f7f4f3"/>
+  <text x="400" y="128" text-anchor="middle" font-size="12" fill="#171719">PC-08 dời sang Fa0/15 rồi</text>
+  <text x="400" y="146" text-anchor="middle" font-size="12" fill="#171719">gửi frame</text>
+  <text x="312" y="184" font-size="11" font-weight="700" fill="#57534e">MAC</text>
+  <text x="488" y="184" text-anchor="end" font-size="11" font-weight="700" fill="#57534e">Cổng</text>
+  <rect x="304" y="196" width="192" height="40" rx="6" fill="#ffffff" stroke="#c9c2bd" stroke-width="2"/>
+  <text x="314" y="221" font-size="13" font-weight="700" font-family="Consolas, monospace" fill="#a8a29e">aa00.0000.0008</text>
+  <text x="486" y="221" text-anchor="end" font-size="13" font-weight="700" fill="#a8a29e">Fa0/8</text>
+  <line x1="312" y1="216" x2="488" y2="216" stroke="#be111c" stroke-width="2"/>
+  <rect x="304" y="248" width="192" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="314" y="273" font-size="13" font-weight="700" font-family="Consolas, monospace" fill="#171719">aa00.0000.0008</text>
+  <text x="486" y="273" text-anchor="end" font-size="13" font-weight="700" fill="#171719">Fa0/15</text>
+  <text x="400" y="336" text-anchor="middle" font-size="12" fill="#57534e">Một MAC chỉ ở một cổng</text>
+  <rect x="532" y="44" width="224" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="532" y="44" width="224" height="8" rx="4" fill="#15803d"/>
+  <text x="644" y="84" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">Xóa khi hết hạn</text>
+  <rect x="548" y="104" width="192" height="56" rx="8" fill="#f7f4f3"/>
+  <text x="644" y="137" text-anchor="middle" font-size="12" fill="#171719">PC-06 im lặng đủ 300 giây</text>
+  <text x="556" y="184" font-size="11" font-weight="700" fill="#57534e">MAC</text>
+  <text x="732" y="184" text-anchor="end" font-size="11" font-weight="700" fill="#57534e">Cổng</text>
+  <rect x="548" y="196" width="192" height="40" rx="6" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <text x="558" y="221" font-size="13" font-weight="700" font-family="Consolas, monospace" fill="#a8a29e">aa00.0000.0006</text>
+  <text x="730" y="221" text-anchor="end" font-size="13" font-weight="700" fill="#a8a29e">Fa0/6</text>
+  <line x1="556" y1="216" x2="732" y2="216" stroke="#be111c" stroke-width="2"/>
+  <rect x="548" y="248" width="192" height="40" rx="6" fill="#ffffff" stroke="#c9c2bd" stroke-width="2"/>
+  <text x="558" y="273" font-size="13" font-weight="700" font-family="Consolas, monospace" fill="#171719">aa00.0000.0005</text>
+  <text x="730" y="273" text-anchor="end" font-size="13" font-weight="700" fill="#171719">Fa0/5</text>
+  <text x="644" y="336" text-anchor="middle" font-size="12" fill="#57534e">Aging time mặc định 300 giây</text>
+  <text x="156" y="378" text-anchor="middle" font-size="11" fill="#78716c">Dòng xanh: vừa thêm</text>
+  <text x="400" y="378" text-anchor="middle" font-size="11" fill="#78716c">Dòng gạch: bị thay</text>
+  <text x="644" y="378" text-anchor="middle" font-size="11" fill="#78716c">Dòng gạch: bị xóa</text>
+</svg>
+<figcaption class="text-center text-sm text-slate-500 italic mt-3">Hình 1.1: Ba cách bảng MAC của SW-01 thay đổi: thêm dòng mới, cập nhật cổng khi máy đổi cổng, xóa dòng khi hết thời gian lưu</figcaption></figure>
+<p class="text-slate-600 leading-relaxed"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code> được dời bàn, cắm vào <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code> thay cho <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/8</code>. Minh lo hai chuyện.</p>
+<p class="text-slate-600 leading-relaxed">Nếu <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SW-01</code> vẫn nhớ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/8</code>, frame gửi cho <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code> đi ra một cổng trống và tài liệu chị Lan gửi bị mất. Còn trong bảng của switch, dòng của <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-07</code> biến mất dù máy vẫn cắm đúng chỗ, Minh mất nửa buổi lần dây.</p></div></section>
+<section id="section-2" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">2. Khái niệm và cơ chế</h2><div class="space-y-4"><h3 id="sec-2-1" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.1. Bảng MAC (bảng CAM) và cách đọc</h3>
+<p class="text-slate-600 leading-relaxed">Bảng MAC ghi mỗi địa chỉ MAC đang nằm ở cổng nào. Switch Cisco lưu bảng trong bộ nhớ CAM (Content Addressable Memory, bộ nhớ tra theo nội dung) nên còn gọi là bảng CAM. Xem bảng bằng lệnh <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">show mac address-table</code>.</p>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Kết quả minh họa theo định dạng Cisco IOS (đã lược các dòng STATIC của chính switch)</span></span>
+<button type="button" onclick="copySandboxCode('static-code-1', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-1" class="hljs language-plaintext">SW-01#show mac address-table
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+   1    aa00.0000.0005    DYNAMIC     Fa0/5
+   1    aa00.0000.0006    DYNAMIC     Fa0/6
+   1    aa00.0000.0050    DYNAMIC     Fa0/12
+   1    aa00.0000.00f1    DYNAMIC     Fa0/24
+Total Mac Addresses for this criterion: 4</code></pre></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Cột</th><th class="px-4 py-3 text-left">Ý nghĩa</th></tr></thead><tbody><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Vlan</code></td><td class="px-4 py-3">Mặc định là 1; bài này không xét</td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Mac Address</code></td><td class="px-4 py-3">3 nhóm 4 chữ số hệ 16: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0050</code> là <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">AA:00:00:00:00:50</code> (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code>)</td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Type</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">DYNAMIC</code>: switch tự học</td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Ports</code></td><td class="px-4 py-3">Cổng của MAC đó</td></tr></tbody></table></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Khởi động lại thì bảng trống</strong>, switch học lại từ đầu.</li><li><strong class="font-semibold text-slate-900">Một MAC chỉ nằm ở một cổng</strong>, nhưng một cổng có thể có nhiều MAC, ví dụ cổng nối sang switch khác (Lesson 04).</li></ul>
+<h3 id="sec-2-2" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.2. Học từ MAC nguồn và cổng vào</h3>
+<p class="text-slate-600 leading-relaxed">Với mỗi frame đi vào, switch so MAC nguồn và cổng vào với bảng. Switch không học MAC đích: frame chỉ cho biết người gửi ở cổng nào.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">MAC nguồn trong bảng</th><th class="px-4 py-3 text-left">Switch làm gì</th></tr></thead><tbody><tr><td class="px-4 py-3">Chưa có</td><td class="px-4 py-3">Thêm dòng mới: MAC nguồn, cổng vào</td></tr><tr><td class="px-4 py-3">Đã có, cùng cổng vào</td><td class="px-4 py-3">Giữ dòng, đếm lại thời gian lưu từ 0</td></tr><tr><td class="px-4 py-3">Đã có, khác cổng vào</td><td class="px-4 py-3">Cập nhật: sửa cổng thành cổng vào mới</td></tr></tbody></table></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Cập nhật cổng</strong>: frame đầu tiên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code> gửi từ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code> làm dòng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0008</code> đổi từ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/8</code> sang <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code>.</li><li><strong class="font-semibold text-slate-900">Máy chưa gửi frame nào</strong> thì chưa có dòng trong bảng, dù cáp đã cắm.</li><li><strong class="font-semibold text-slate-900">Rút cáp khỏi một cổng</strong>: switch Cisco xóa ngay các dòng học ở cổng đó; dòng cũ chỉ còn khi cổng cũ vẫn có kết nối.</li></ul>
+<h3 id="sec-2-3" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.3. Thời gian lưu (aging time)</h3>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Aging time</strong> (thời gian lưu): thời gian giữ một dòng khi không có frame mới mang MAC nguồn đó, mặc định 300 giây trên switch Cisco.</li><li><strong class="font-semibold text-slate-900">Đếm lại từ 0</strong> mỗi khi có frame mang MAC nguồn đó.</li><li><strong class="font-semibold text-slate-900">Hết hạn thì xóa</strong>: máy đã tắt hay đã chuyển đi không để lại dòng cũ chỉ sai cổng.</li></ul>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Kết quả minh họa theo định dạng Cisco IOS</span></span>
+<button type="button" onclick="copySandboxCode('static-code-2', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-2" class="hljs language-plaintext">SW-01#show mac address-table aging-time
+Global Aging Time:  300
+Vlan    Aging Time
+----    ----------</code></pre></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Dòng</th><th class="px-4 py-3 text-left">Frame cuối</th><th class="px-4 py-3 text-left">Bị xóa lúc nếu im lặng</th></tr></thead><tbody><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.00f1</code> (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">R-01</code>)</td><td class="px-4 py-3">08:59:00</td><td class="px-4 py-3">09:04:00</td></tr></tbody></table></div>
+<h3 id="sec-2-4" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.4. Mô phỏng bảng MAC theo chuỗi frame</h3>
+<p class="text-slate-600 leading-relaxed">Chọn tình huống rồi bấm Tiếp theo: mỗi bước là một frame hoặc mốc thời gian, bảng cho thấy <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SW-01</code> thêm, cập nhật hay xóa dòng.</p>
+<style>
+.sim-cell.fail { border-color: #e11d48; background: #ffe4e6; color: #9f1239; font-weight: 700; }
+.sim-node-label { display: block; font-size: 11px; font-weight: 500; color: #64748b; margin-top: 2px; }
+</style>
+<div class="w-full my-8 rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm" id="viz-flow">
+  <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 bg-slate-50 text-sm">
+    <label for="sim-op" class="font-semibold text-slate-700">Tình huống</label>
+    <select id="sim-op" onchange="simReset()" class="px-2 py-1 rounded-md border border-slate-300 bg-white"></select>
+    <button type="button" id="sim-btn-auto" onclick="simToggleAuto()" class="px-3 py-1.5 rounded-md bg-rikkei-red text-white font-semibold flex items-center gap-1"><i class="ph-bold ph-play"></i> Tự động chạy</button>
+    <button type="button" onclick="simStep(-1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-back"></i> Lùi lại</button>
+    <button type="button" onclick="simStep(1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-forward"></i> Tiếp theo</button>
+    <button type="button" onclick="simReset()" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-arrow-counter-clockwise"></i> Thử lại</button>
+    <label for="sim-speed" class="text-slate-700">Tốc độ</label>
+    <select id="sim-speed" onchange="simSetSpeed()" class="px-2 py-1 rounded-md border border-slate-300 bg-white">
+      <option value="2500">2.5s</option><option value="1500" selected>1.5s</option><option value="800">0.8s</option>
+    </select>
+    <span id="sim-badge" class="ml-auto text-xs font-semibold text-slate-600">Bước 0</span>
+  </div>
+  <div class="p-4 space-y-4">
+    <div><p id="sim-nodes-title" class="text-xs font-bold text-slate-600 mb-2"></p><div id="sim-nodes" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm"></div></div>
+    <div><p id="sim-table-title" class="text-xs font-bold text-slate-600 mb-2"></p>
+      <div class="overflow-x-auto"><table class="w-full text-sm"><tbody id="sim-rows"></tbody></table></div></div>
+  </div>
+  <div class="p-3 border-t border-slate-200 bg-slate-50 text-sm text-slate-800" id="sim-console">Chọn tình huống rồi bấm Tiếp theo.</div>
+</div>
+</div></section>
+<section id="section-3" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">3. Ví dụ thực tế</h2><div class="space-y-4"><p class="text-slate-600 leading-relaxed">Ba ví dụ áp dụng lần lượt ba ý của Mục 2: đọc kết quả <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">show mac address-table</code> (2.1), lần theo chuỗi frame để cập nhật bảng (2.2), tính dòng nào hết hạn (2.3).</p><p class="text-sm text-slate-500 flex items-center gap-1.5"><i class="ph-bold ph-cursor-click"></i> Bấm vào từng ví dụ để xem chi tiết.</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4"><button type="button" id="sec-3-1" onclick="openModal('modal-sec-3-1')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 1</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Đọc bảng sau khi PC-08 đổi cổng</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.1: đọc cột Mac Address và Ports để tìm cổng của từng máy.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-2" onclick="openModal('modal-sec-3-2')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 2</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Lần theo ba frame</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.2: mỗi frame thêm dòng, đếm lại thời gian hoặc cập nhật cổng.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-3" onclick="openModal('modal-sec-3-3')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 3</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Dòng nào còn lúc 09:01:00</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.3: lấy giờ frame cuối cộng 300 giây để biết lúc dòng bị xóa.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button></div><dialog id="modal-sec-3-1" class="ks-modal" aria-labelledby="modal-sec-3-1-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 1</p><h3 id="modal-sec-3-1-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Đọc bảng sau khi PC-08 đổi cổng</h3></div><button type="button" onclick="closeModal('modal-sec-3-1')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Từ kết quả dưới đây, tìm cổng của <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code> (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">AA:00:00:00:00:50</code>), <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code> (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">AA:00:00:00:00:08</code>) và giải thích vì sao thiếu <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-07</code>.</p></div>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Kết quả minh họa theo định dạng Cisco IOS</span></span>
+<button type="button" onclick="copySandboxCode('static-code-3', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-3" class="hljs language-plaintext">Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+   1    aa00.0000.0005    DYNAMIC     Fa0/5
+   1    aa00.0000.0008    DYNAMIC     Fa0/15
+   1    aa00.0000.0050    DYNAMIC     Fa0/12</code></pre></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Hỏi</th><th class="px-4 py-3 text-left">Trả lời</th></tr></thead><tbody><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/12</code></td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code>, cổng mới</td></tr><tr><td class="px-4 py-3">Thiếu <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-07</code></td><td class="px-4 py-3">Chưa gửi frame, hoặc im lặng quá 300 giây</td></tr></tbody></table></div></div><div class="ks-modal-foot"><span></span><button type="button" onclick="switchModal('modal-sec-3-1', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Lần theo ba frame <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-2" class="ks-modal" aria-labelledby="modal-sec-3-2-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 2</p><h3 id="modal-sec-3-2-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Lần theo ba frame</h3></div><button type="button" onclick="closeModal('modal-sec-3-2')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Bảng đang có <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0005</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/5</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0008</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/8</code>; <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code> đã dời sang <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code>. Ghi thay đổi của bảng sau từng frame.</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Frame</th><th class="px-4 py-3 text-left">Cổng vào</th><th class="px-4 py-3 text-left">Thay đổi bảng MAC</th></tr></thead><tbody><tr><td class="px-4 py-3">1. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-06</code> gửi <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/6</code></td><td class="px-4 py-3">Thêm <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0006</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/6</code></td></tr><tr><td class="px-4 py-3">2. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-05</code> gửi <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-06</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/5</code></td><td class="px-4 py-3">Đã có, cùng cổng: đếm lại thời gian lưu</td></tr><tr><td class="px-4 py-3">3. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code> gửi <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code></td><td class="px-4 py-3">Đã có ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/8</code>: cập nhật sang <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code></td></tr></tbody></table></div></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-1')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Đọc bảng sau khi PC-08 đổi cổng</button><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Dòng nào còn lúc 09:01:00 <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-3" class="ks-modal" aria-labelledby="modal-sec-3-3-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 3</p><h3 id="modal-sec-3-3-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Dòng nào còn lúc 09:01:00</h3></div><button type="button" onclick="closeModal('modal-sec-3-3')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Aging time 300 giây, không có frame nào khác ngoài các frame cuối ghi dưới đây. Lúc 09:01:00 bảng còn dòng nào?</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Dòng</th><th class="px-4 py-3 text-left">Frame cuối lúc</th><th class="px-4 py-3 text-left">Bị xóa lúc</th><th class="px-4 py-3 text-left">Lúc 09:01:00</th></tr></thead><tbody><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-05</code></td><td class="px-4 py-3">09:00:30</td><td class="px-4 py-3">09:05:30</td><td class="px-4 py-3">Còn</td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-06</code></td><td class="px-4 py-3">08:55:50</td><td class="px-4 py-3">09:00:50</td><td class="px-4 py-3">Đã xóa</td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-07</code></td><td class="px-4 py-3">08:56:30</td><td class="px-4 py-3">09:01:30</td><td class="px-4 py-3">Còn, sắp xóa</td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code></td><td class="px-4 py-3">08:57:10</td><td class="px-4 py-3">09:02:10</td><td class="px-4 py-3">Còn</td></tr></tbody></table></div></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-3', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Lần theo ba frame</button><button type="button" onclick="closeModal('modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold">Đóng và đọc tiếp</button></div></dialog></div></section>
+<section id="section-4" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">4. Lỗi thường gặp và bảng quyết định</h2><div class="space-y-4"><h3 id="sub-0" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Lỗi thường gặp 1: nghĩ rằng switch học cả MAC đích</h3>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Tình huống:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code> đang tắt; <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-05</code> gửi ba lệnh in tới nó, bảng không có <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0050</code> nên Minh báo "switch không học".</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Chạy thử:</strong> bảng ban đầu trống.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Frame</th><th class="px-4 py-3 text-left">Bảng MAC sau frame</th></tr></thead><tbody><tr><td class="px-4 py-3">1. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-05</code> gửi <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0005</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/5</code></td></tr><tr><td class="px-4 py-3">2, 3. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-05</code> gửi tiếp</td><td class="px-4 py-3">Không thêm dòng, chỉ đếm lại thời gian của <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-05</code></td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Vì sao:</strong> theo mục 2.2, switch chỉ học MAC nguồn. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code> chưa gửi frame nào nên không có dòng của nó.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Cách sửa:</strong> bật <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code> và in một trang thử; khi <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code> gửi frame, bảng thêm <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0050</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/12</code>.</p>
+<h3 id="sub-6" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Lỗi thường gặp 2: thấy dòng biến mất thì kết luận cáp hỏng</h3>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Tình huống:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-07</code> không dùng mạng một lúc; Minh không thấy dòng của nó và định thay cáp.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Chạy thử:</strong> aging time 300 giây.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Thời điểm</th><th class="px-4 py-3 text-left">Sự việc</th><th class="px-4 py-3 text-left">Dòng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0007</code></th></tr></thead><tbody><tr><td class="px-4 py-3">10:00:00</td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-07</code> gửi frame cuối</td><td class="px-4 py-3">Có, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/7</code>, đếm từ 0</td></tr><tr><td class="px-4 py-3">10:03:00</td><td class="px-4 py-3">Không có frame</td><td class="px-4 py-3">Có, đã 180 giây</td></tr><tr><td class="px-4 py-3">10:05:00</td><td class="px-4 py-3">Đủ 300 giây</td><td class="px-4 py-3">Bị xóa</td></tr><tr><td class="px-4 py-3">10:05:20</td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-07</code> mở trang đặt tour</td><td class="px-4 py-3">Học lại ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/7</code></td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Vì sao:</strong> theo mục 2.3, dòng hết hạn sau 300 giây không có frame; mất dòng không có nghĩa cáp hỏng.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Cách sửa:</strong> cho máy gửi dữ liệu rồi xem lại bảng; chỉ kiểm tra cáp khi máy đã gửi mà vẫn không có dòng.</p>
+<h3 id="sub-12" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Bảng quyết định</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Thấy trong bảng</th><th class="px-4 py-3 text-left">Kết luận</th></tr></thead><tbody><tr><td class="px-4 py-3">Thiếu dòng của máy đang bật</td><td class="px-4 py-3">Chưa gửi frame hoặc im lặng quá 300 giây</td></tr><tr><td class="px-4 py-3">MAC ở cổng khác trước</td><td class="px-4 py-3">Máy đã đổi cổng; sửa sơ đồ cổng</td></tr><tr><td class="px-4 py-3">Bảng trống sau khởi động lại</td><td class="px-4 py-3">Bình thường, switch học lại</td></tr></tbody></table></div></div></section>
+<section id="section-5" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">5. Tự kiểm tra</h2><div class="space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-2 flex items-center gap-2"><i class="ph-bold ph-sparkle"></i> Học cùng AI (mức AI-1)</p><ul class="list-disc pl-6 space-y-2 text-slate-600"><li>Câu lệnh mẫu: "Cho tôi 4 frame đi vào một switch Cisco kèm thời điểm để tôi tự ghi bảng MAC. Chỉ chấm sau khi tôi nộp, không đưa đáp án trước."</li><li>Kiểm chứng: nếu AI nói switch học MAC đích, đối chiếu bảng chạy thử ở Lỗi thường gặp 1: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PRN-01</code> không có dòng.</li></ul></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 1. Bảng có <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0008</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/8</code>. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code> dời sang <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code> rồi gửi một frame. Bảng sau frame này thế nào?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="A" class="accent-rikkei-red" /><span>A. Hai dòng: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0008</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/8</code> và ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code></span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="B" class="accent-rikkei-red" /><span>B. Một dòng: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0008</code> ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/15</code></span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="C" class="accent-rikkei-red" /><span>C. Một dòng: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">aa00.0000.0008</code> vẫn ở <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Fa0/8</code></span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="D" class="accent-rikkei-red" /><span>D. Không còn dòng nào của <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-08</code></span></label></div><div id="feedback-q1" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: B</strong>. MAC nguồn aa00.0000.0008 đã có nhưng frame đi vào cổng khác, nên switch cập nhật dòng sang Fa0/15. Một MAC chỉ nằm ở một cổng, nên không có hai dòng.</div></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 2. Aging time 300 giây. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-06</code> gửi frame cuối lúc 10:00:00 rồi không gửi gì thêm. Dòng của <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-06</code> bị xóa lúc nào?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="A" class="accent-rikkei-red" /><span>A. 10:00:00</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="B" class="accent-rikkei-red" /><span>B. 10:03:00</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="C" class="accent-rikkei-red" /><span>C. Không bao giờ, vì cáp vẫn cắm</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="D" class="accent-rikkei-red" /><span>D. 10:05:00</span></label></div><div id="feedback-q2" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: D</strong>. Dòng được giữ 300 giây kể từ frame cuối nếu không có frame mới: 10:00:00 cộng 300 giây là 10:05:00. Cáp vẫn cắm không giữ được dòng.</div></div>
+<p class="font-semibold text-slate-900 mb-2">Tài liệu tham khảo</p><ul class="space-y-2 list-none pl-0 mb-4"><li><a href="https://www.netacad.com/courses/networking-basics" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Cisco Networking Academy, Networking Basics</a></li><li><a href="https://learningnetwork.cisco.com/s/ccna-exam-topics" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Cisco CCNA 200-301 Exam Topics</a></li></ul>
+<p class="text-slate-600 leading-relaxed">Tự học thêm: trong Cisco Packet Tracer, cho hai máy ping nhau rồi xem <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">show mac address-table</code>.</p>
+<button type="button" id="btn-check-answers" onclick="checkSelfTest()" class="w-full py-3 bg-rikkei-red text-white font-bold text-sm rounded-xl">Kiểm tra đáp án</button><div id="selftest-result" class="hidden mt-4 p-4 rounded-xl border border-slate-200 text-sm font-semibold text-center"></div></div></section>
+
+</article>
+</main>
+
+<script>
+function toggleMobileToc() {
+  var drawer = document.getElementById("mobile-toc-drawer");
+  if (drawer) drawer.classList.toggle("hidden");
+}
+
+window.addEventListener("scroll", function () {
+  var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var bar = document.getElementById("scroll-progress");
+  if (bar && h > 0) bar.style.width = (document.documentElement.scrollTop / h) * 100 + "%";
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var links = document.querySelectorAll(".toc-link");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.getAttribute("id");
+      links.forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+      });
+    });
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  document.querySelectorAll("article section[id]").forEach(function (s) { observer.observe(s); });
+  document.querySelectorAll("code[data-original]").forEach(function (el) { el._originalText = el.textContent; });
+  if (window.hljs) {
+    document.querySelectorAll("pre code").forEach(function (block) { hljs.highlightElement(block); });
+  }
+  if (typeof simReset === "function") simReset();
+});
+
+/* Sandbox Python chạy bằng Pyodide */
+var pyodideInstance = null;
+async function getPyodide() {
+  if (!pyodideInstance && window.loadPyodide) pyodideInstance = await window.loadPyodide();
+  return pyodideInstance;
+}
+
+async function runPythonCode(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (!editor || !output) return;
+  if (container) container.classList.remove("hidden");
+  var code = editor.innerText || editor.textContent;
+  var preludeIds = (editor.getAttribute("data-prelude") || "").split(",").filter(Boolean);
+  var prelude = preludeIds.map(function (id) {
+    var el = document.getElementById("py-prelude-" + id);
+    return el ? el.textContent : "";
+  }).join("\n");
+  output.innerText = "Đang khởi tạo trình thông dịch Python trong trình duyệt...";
+  try {
+    var pyodide = await getPyodide();
+    if (!pyodide) { output.innerText = "Không tải được trình thông dịch Python. Kiểm tra kết nối mạng."; return; }
+    var buffer = "";
+    pyodide.setStdout({ batched: function (s) { buffer += s + "\n"; } });
+    pyodide.setStderr({ batched: function (s) { buffer += "Lỗi: " + s + "\n"; } });
+    try {
+      await pyodide.runPythonAsync("import sys\nfor _k in [k for k in list(sys.modules['__main__'].__dict__) if not k.startswith('__') and k not in ('sys',)]:\n    del sys.modules['__main__'].__dict__[_k]");
+    } catch (e) {}
+    if (prelude) await pyodide.runPythonAsync(prelude);
+    await pyodide.runPythonAsync(code);
+    output.innerText = buffer.trim() || "Chạy xong, không có dòng in ra.";
+    showMatch(editorId, buffer.trim());
+  } catch (err) {
+    output.innerText = "Lỗi khi chạy:\n" + err;
+  }
+}
+
+function clearSandbox(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (editor) {
+    var orig = editor._originalText || editor.getAttribute("data-original");
+    if (orig) {
+      editor.textContent = orig;
+      editor.removeAttribute("data-highlighted");
+      if (window.hljs) hljs.highlightElement(editor);
+    }
+  }
+  if (output) output.innerText = "";
+  if (container) container.classList.add("hidden");
+}
+
+function copySandboxCode(editorId, btn) {
+  var editor = document.getElementById(editorId);
+  if (!editor || !navigator.clipboard) return;
+  navigator.clipboard.writeText(editor.innerText || editor.textContent).then(function () {
+    var old = btn.innerHTML;
+    btn.innerHTML = '<i class="ph-bold ph-check text-emerald-600 text-xs"></i> Đã chép';
+    setTimeout(function () { btn.innerHTML = old; }, 1500);
+  }).catch(function () {});
+}
+
+/* Tự kiểm tra */
+var SELFTEST_KEYS = {"q1": "B", "q2": "D"};
+function checkSelfTest() {
+  var correct = 0;
+  var total = Object.keys(SELFTEST_KEYS).length;
+  Object.keys(SELFTEST_KEYS).forEach(function (q) {
+    var chosen = document.querySelector('input[name="' + q + '"]:checked');
+    var fb = document.getElementById("feedback-" + q);
+    var ok = chosen && chosen.value === SELFTEST_KEYS[q];
+    if (ok) correct++;
+    fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+    fb.classList.add(ok ? "bg-emerald-50" : "bg-rose-50", ok ? "border-emerald-200" : "border-rose-200");
+  });
+  var res = document.getElementById("selftest-result");
+  res.classList.remove("hidden");
+  res.textContent = "Bạn trả lời đúng " + correct + "/" + total + " câu.";
+}
+
+/* So khớp kết quả chạy với kết quả mong đợi */
+function normOut(t) { return (t || "").replace(/\r/g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").trim(); }
+function showMatch(editorId, actual) {
+  var n = editorId.replace("code-", "");
+  var exp = document.getElementById("expected-" + n);
+  var badge = document.getElementById("match-" + n);
+  if (!exp || !badge) return;
+  var ok = normOut(exp.textContent) === normOut(actual);
+  badge.classList.remove("hidden", "text-emerald-700", "text-amber-700");
+  badge.classList.add(ok ? "text-emerald-700" : "text-amber-700");
+  badge.textContent = ok ? "Khớp với kết quả mong đợi." : "Chưa khớp với kết quả mong đợi. Nếu bạn đã sửa mã, bấm nút khôi phục để chạy lại mã gốc.";
+}
+
+/* Thẻ tóm tắt mở hộp thoại chi tiết */
+function openModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  document.body.classList.add("modal-open");
+  var body = d.querySelector(".ks-modal-body");
+  if (body) body.scrollTop = 0;
+}
+function closeModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.close === "function") d.close(); else d.removeAttribute("open");
+  document.body.classList.remove("modal-open");
+}
+function switchModal(fromId, toId) { closeModal(fromId); openModal(toId); }
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("dialog.ks-modal").forEach(function (d) {
+    d.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
+    d.addEventListener("click", function (e) { if (e.target === d) closeModal(d.id); });
+  });
+});
+
+/* ===== Dữ liệu mô phỏng của lesson (phần duy nhất thay đổi giữa các lesson) =====
+   nodes: các ô hiển thị theo hàng ngang; label là dòng chính, sub là dòng phụ.
+   frames: mỗi bước gồm
+     cur  - chỉ số ô đang xử lý (-1 nếu không có)
+     done - các ô đã qua
+     fail - các ô gặp sự cố (tô đỏ)
+     ok   - các ô hoàn thành (tô xanh)
+     rows - các dòng [tên, giá trị] của bảng trạng thái
+     msg  - câu giải thích của bước */
+var SIM_TITLES = { nodes: "Năm thiết bị nối vào thiết bị trung tâm (số cổng theo SW-01)", table: "Trạng thái sau bước này" };
+var SIM_TITLES = { nodes: "Thiết bị nối vào SW-01 (cổng và đuôi MAC)", table: "Bảng MAC của SW-01 sau bước này (cổng, số giây kể từ frame cuối)" };
+var SIM_NODES = [
+  { label: "PC-05", sub: "Fa0/5, MAC ...:05" },
+  { label: "PC-06", sub: "Fa0/6, MAC ...:06" },
+  { label: "PC-07", sub: "Fa0/7, MAC ...:07" },
+  { label: "PC-08", sub: "Fa0/8, sau dời Fa0/15" },
+  { label: "PRN-01", sub: "Fa0/12, MAC ...:50" }
+];
+var SIM_DATA = {
+  learn: {
+    name: "Học từ bảng trống sau khi khởi động lại",
+    frames: [
+      { cur: -1, done: [], rows: [["Thời điểm", "t = 0 giây, SW-01 vừa khởi động lại"], ["Bảng MAC", "trống"]], msg: "Bảng MAC không được giữ khi khởi động lại, nên SW-01 bắt đầu với bảng trống." },
+      { cur: 0, done: [], rows: [["Frame (t = 0)", "PC-05 gửi PRN-01, vào Fa0/5"], ["aa00.0000.0005", "Fa0/5, 0 giây (thêm)"]], msg: "MAC nguồn aa00.0000.0005 chưa có nên switch thêm dòng mới với cổng vào Fa0/5. MAC đích của PRN-01 không được học." },
+      { cur: 4, done: [0], rows: [["Frame (t = 1)", "PRN-01 trả lời PC-05, vào Fa0/12"], ["aa00.0000.0005", "Fa0/5, 1 giây"], ["aa00.0000.0050", "Fa0/12, 0 giây (thêm)"]], msg: "PRN-01 gửi frame trả lời. Lúc này switch mới học được PRN-01 ở Fa0/12." },
+      { cur: 1, done: [0, 4], rows: [["Frame (t = 4)", "PC-06 gửi PRN-01, vào Fa0/6"], ["aa00.0000.0005", "Fa0/5, 4 giây"], ["aa00.0000.0050", "Fa0/12, 3 giây"], ["aa00.0000.0006", "Fa0/6, 0 giây (thêm)"]], msg: "Thêm dòng thứ ba cho PC-06. Mỗi dòng có đồng hồ riêng, tính từ frame cuối của MAC đó." },
+      { cur: 0, done: [1, 4], rows: [["Frame (t = 6)", "PC-05 gửi PC-06, vào Fa0/5"], ["aa00.0000.0005", "Fa0/5, 0 giây (đếm lại)"], ["aa00.0000.0050", "Fa0/12, 5 giây"], ["aa00.0000.0006", "Fa0/6, 2 giây"]], msg: "MAC nguồn của PC-05 đã có, cùng cổng Fa0/5: switch giữ dòng và đếm lại thời gian lưu từ 0." }
+    ]
+  },
+  move: {
+    name: "PC-08 đổi sang cổng Fa0/15",
+    frames: [
+      { cur: -1, done: [], rows: [["aa00.0000.0008", "Fa0/8, 40 giây"], ["aa00.0000.0050", "Fa0/12, 10 giây"]], msg: "Bảng đang ghi PC-08 ở Fa0/8 từ frame gửi cách đây 40 giây." },
+      { cur: 3, done: [], fail: [3], rows: [["Sự việc", "PC-08 rút cáp khỏi Fa0/8, cắm vào Fa0/15"], ["aa00.0000.0008", "Fa0/8, 45 giây (chưa đổi)"], ["aa00.0000.0050", "Fa0/12, 15 giây"]], msg: "Cắm cáp sang cổng khác không tự sửa bảng: PC-08 chưa gửi frame nào từ Fa0/15 nên dòng vẫn ghi Fa0/8." },
+      { cur: 3, done: [], rows: [["Frame", "PC-08 gửi PRN-01, vào Fa0/15"], ["aa00.0000.0008", "Fa0/15, 0 giây (cập nhật)"], ["aa00.0000.0050", "Fa0/12, 20 giây"]], msg: "MAC nguồn aa00.0000.0008 đã có nhưng ở cổng khác. Switch cập nhật cổng thành Fa0/15: một MAC chỉ nằm ở một cổng." },
+      { cur: 4, done: [], ok: [3], rows: [["Frame", "PRN-01 trả lời PC-08, vào Fa0/12"], ["MAC đích aa00.0000.0008", "tra bảng: Fa0/15"], ["aa00.0000.0008", "Fa0/15, 1 giây"], ["aa00.0000.0050", "Fa0/12, 0 giây (đếm lại)"]], msg: "Frame gửi cho PC-08 giờ ra đúng Fa0/15, không còn đi ra Fa0/8 trống." }
+    ]
+  },
+  aging: {
+    name: "Xóa dòng khi hết 300 giây",
+    frames: [
+      { cur: -1, done: [], rows: [["Thời điểm", "t = 0 giây"], ["aa00.0000.0005", "Fa0/5, 0 giây"], ["aa00.0000.0007", "Fa0/7, 0 giây"]], msg: "PC-05 và PC-07 vừa gửi frame. Aging time của SW-01 là 300 giây. Sau đó PC-07 không dùng mạng nữa." },
+      { cur: 0, done: [], rows: [["Frame (t = 120)", "PC-05 gửi PRN-01"], ["aa00.0000.0005", "Fa0/5, 0 giây (đếm lại)"], ["aa00.0000.0007", "Fa0/7, 120 giây"]], msg: "PC-05 gửi thêm frame nên đồng hồ của nó về 0. PC-07 im lặng, đồng hồ tiếp tục tăng." },
+      { cur: -1, done: [0], fail: [2], rows: [["Thời điểm", "t = 300 giây"], ["aa00.0000.0005", "Fa0/5, 180 giây"], ["aa00.0000.0007", "đã xóa (đủ 300 giây)"]], msg: "Dòng của PC-07 đủ 300 giây không có frame nên bị xóa. Cáp và máy PC-07 không hỏng." },
+      { cur: 0, done: [], rows: [["Frame (t = 400)", "PC-05 gửi PRN-01"], ["aa00.0000.0005", "Fa0/5, 0 giây (đếm lại)"]], msg: "PC-05 gửi frame trước khi đủ 300 giây (mới 280 giây), nên dòng của nó vẫn còn và được đếm lại." },
+      { cur: 2, done: [0], ok: [2], rows: [["Frame (t = 410)", "PC-07 mở trang đặt tour, vào Fa0/7"], ["aa00.0000.0005", "Fa0/5, 10 giây"], ["aa00.0000.0007", "Fa0/7, 0 giây (thêm lại)"]], msg: "PC-07 gửi frame mới, switch học lại dòng của nó ở Fa0/7 như một dòng mới." }
+    ]
+  }
+};
+
+/* ===== Bộ máy mô phỏng dùng chung (không sửa khi làm lesson khác) ===== */
+var simFrames = [];
+var simIndex = 0;
+var simTimer = null;
+
+function simEsc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function simRender() {
+  var fr = simFrames[simIndex];
+  var done = fr.done || [], fail = fr.fail || [], ok = fr.ok || [];
+  var h = "";
+  for (var i = 0; i < SIM_NODES.length; i++) {
+    var cls = "sim-cell";
+    if (fail.indexOf(i) >= 0) cls += " fail";
+    else if (ok.indexOf(i) >= 0) cls += " found";
+    else if (i === fr.cur) cls += " current";
+    else if (done.indexOf(i) >= 0) cls += " visited";
+    h += '<div class="' + cls + '">' + simEsc(SIM_NODES[i].label) + '<span class="sim-node-label">' + simEsc(SIM_NODES[i].sub || "") + "</span></div>";
+  }
+  document.getElementById("sim-nodes").innerHTML = h;
+  var r = "";
+  for (var k = 0; k < fr.rows.length; k++) {
+    r += '<tr><td class="px-3 py-2 font-semibold text-slate-700 w-2/5">' + simEsc(fr.rows[k][0]) + '</td><td class="px-3 py-2 text-slate-800">' + simEsc(fr.rows[k][1]) + "</td></tr>";
+  }
+  document.getElementById("sim-rows").innerHTML = r;
+  document.getElementById("sim-console").textContent = fr.msg;
+  document.getElementById("sim-badge").textContent = "Bước " + simIndex + "/" + (simFrames.length - 1);
+}
+
+function simStep(delta) {
+  var next = simIndex + delta;
+  if (next < 0 || next >= simFrames.length) { simStop(); return; }
+  simIndex = next;
+  simRender();
+  if (simIndex === simFrames.length - 1) simStop();
+}
+
+function simStop() {
+  if (simTimer) { clearInterval(simTimer); simTimer = null; }
+  var btn = document.getElementById("sim-btn-auto");
+  if (btn) btn.innerHTML = '<i class="ph-bold ph-play"></i> Tự động chạy';
+}
+
+function simToggleAuto() {
+  if (simTimer) { simStop(); return; }
+  if (simIndex >= simFrames.length - 1) { simIndex = 0; simRender(); }
+  var ms = parseInt(document.getElementById("sim-speed").value, 10);
+  simTimer = setInterval(function () { simStep(1); }, ms);
+  document.getElementById("sim-btn-auto").innerHTML = '<i class="ph-bold ph-pause"></i> Tạm dừng';
+}
+
+function simSetSpeed() { if (simTimer) { simStop(); simToggleAuto(); } }
+
+var simReady = false;
+
+function simInit() {
+  if (simReady) return;
+  var sel = document.getElementById("sim-op");
+  var o = "";
+  for (var key in SIM_DATA) o += '<option value="' + key + '">' + simEsc(SIM_DATA[key].name) + "</option>";
+  sel.innerHTML = o;
+  document.getElementById("sim-nodes-title").textContent = SIM_TITLES.nodes;
+  document.getElementById("sim-table-title").textContent = SIM_TITLES.table;
+  simReady = true;
+}
+
+/* Trang gọi simReset() khi tải xong (ks26_page.js). */
+function simReset() {
+  simInit();
+  simStop();
+  simFrames = SIM_DATA[document.getElementById("sim-op").value].frames;
+  simIndex = 0;
+  simRender();
+}
+</script>
+</body>
+</html>

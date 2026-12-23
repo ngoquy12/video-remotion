@@ -1,0 +1,332 @@
+{
+  "canh01": {
+    "duration": 15.13,
+    "sentences": [
+      {
+        "text": "Chào mừng các em đã quay trở lại với hệ thống E-learning của Rikkei Education.",
+        "start": 0.0,
+        "end": 4.16
+      },
+      {
+        "text": "Trong nội dung bài học này, chúng ta sẽ cùng nhau làm quen với môn Cấu trúc dữ liệu và giải thuật một, rồi đi vào nội dung đầu tiên của môn: thuật toán là gì, và làm sao biết một thuật toán tốt hay chưa tốt.",
+        "start": 4.41,
+        "end": 15.13
+      }
+    ]
+  },
+  "canh02": {
+    "duration": 23.0,
+    "sentences": [
+      {
+        "text": "Môn học của chúng ta có bốn chặng.",
+        "start": 0.0,
+        "end": 1.84
+      },
+      {
+        "text": "Đầu tiên, các em học cách đo xem một thuật toán chạy nhanh hay chậm, và làm quen với đệ quy.",
+        "start": 2.09,
+        "end": 6.97
+      },
+      {
+        "text": "Tiếp theo, chúng ta tự tay xây những cấu trúc dữ liệu quen thuộc như danh sách liên kết, ngăn xếp, hàng đợi.",
+        "start": 7.22,
+        "end": 12.82
+      },
+      {
+        "text": "Chặng thứ ba là tra cứu, sắp xếp và tìm kiếm, những việc mà phần mềm nào cũng làm hằng ngày.",
+        "start": 13.07,
+        "end": 17.79
+      },
+      {
+        "text": "Và chặng cuối là tối ưu lời giải, kiểm thử, và đọc mã do AI viết để xem nó đúng hay sai.",
+        "start": 18.04,
+        "end": 23.0
+      }
+    ]
+  },
+  "canh03": {
+    "duration": 19.71,
+    "sentences": [
+      {
+        "text": "Vậy học xong, các em làm được gì?",
+        "start": 0.0,
+        "end": 1.92
+      },
+      {
+        "text": "Các em nhìn một đoạn mã là ước lượng được nó chạy nhanh hay chậm khi dữ liệu lớn lên, tự cài đặt được các cấu trúc dữ liệu, và khi AI đưa cho một đoạn mã thì đủ sức chỉ ra chỗ sai rồi sửa lại.",
+        "start": 2.17,
+        "end": 12.25
+      },
+      {
+        "text": "Cuối môn, mỗi bạn làm một ứng dụng Python dùng chính thư viện do mình viết.",
+        "start": 12.5,
+        "end": 15.86
+      },
+      {
+        "text": "Và đây cũng là kiến thức gần như chắc chắn gặp lại khi các em đi phỏng vấn.",
+        "start": 16.11,
+        "end": 19.71
+      }
+    ]
+  },
+  "canh04": {
+    "duration": 25.42,
+    "sentences": [
+      {
+        "text": "Bây giờ chúng ta cùng chuyển sang phần tiếp theo.",
+        "start": 0.0,
+        "end": 2.24
+      },
+      {
+        "text": "Các em thử hình dung thế này.",
+        "start": 2.49,
+        "end": 4.01
+      },
+      {
+        "text": "Ở nền tảng học trực tuyến Rikkei Learn, mỗi khi có học viên gọi lên tổng đài, chị Lan nhập mã học viên để xem tên.",
+        "start": 4.26,
+        "end": 9.94
+      },
+      {
+        "text": "Năm đầu chỉ có hai trăm học viên, gõ mã xong là kết quả hiện ra ngay lập tức.",
+        "start": 10.19,
+        "end": 14.43
+      },
+      {
+        "text": "Hai năm sau, số học viên lên tới năm trăm nghìn, và lần nào tra cứu cũng phải chờ, dù mã nguồn không hề thay đổi một dòng nào.",
+        "start": 14.68,
+        "end": 21.08
+      },
+      {
+        "text": "Vậy tại sao lại chậm đi?",
+        "start": 21.33,
+        "end": 22.77
+      },
+      {
+        "text": "Muốn trả lời, chúng ta cần hiểu thuật toán là gì.",
+        "start": 23.02,
+        "end": 25.42
+      }
+    ]
+  },
+  "canh05": {
+    "duration": 25.72,
+    "sentences": [
+      {
+        "text": "Nói đơn giản, thuật toán là một dãy bước rõ ràng, giúp biến đầu vào thành đầu ra.",
+        "start": 0.0,
+        "end": 4.08
+      },
+      {
+        "text": "Với chị Lan, đầu vào là danh sách học viên và mã cần tìm, còn đầu ra là tên học viên, hoặc None nếu không có ai mang mã đó.",
+        "start": 4.33,
+        "end": 11.05
+      },
+      {
+        "text": "Các bước thì rất tự nhiên: xét lần lượt từng học viên, gặp mã trùng thì trả về tên, xét hết mà không thấy thì trả về None.",
+        "start": 11.3,
+        "end": 17.78
+      },
+      {
+        "text": "Viết bằng Python, ba bước này chính là hàm find student với một vòng for.",
+        "start": 18.03,
+        "end": 21.87
+      },
+      {
+        "text": "Cách xét lần lượt từ đầu đến cuối như vậy gọi là tìm kiếm tuần tự.",
+        "start": 22.12,
+        "end": 25.72
+      }
+    ]
+  },
+  "canh06": {
+    "duration": 20.59,
+    "sentences": [
+      {
+        "text": "Nhưng viết ra được thì chưa đủ, thuật toán còn phải có hai tính chất.",
+        "start": 0.0,
+        "end": 3.52
+      },
+      {
+        "text": "Một là tính đúng: đầu vào hợp lệ nào cũng cho kết quả đúng, kể cả khi mã không có trong danh sách.",
+        "start": 3.77,
+        "end": 8.73
+      },
+      {
+        "text": "Hai là tính dừng: thuật toán phải kết thúc, không chạy mãi, cũng không dừng giữa chừng vì lỗi.",
+        "start": 8.98,
+        "end": 13.54
+      },
+      {
+        "text": "Hàm của chúng ta có đủ cả hai: vòng for tự dừng sau học viên cuối cùng, còn dòng return None lo cho trường hợp không tìm thấy.",
+        "start": 13.79,
+        "end": 20.59
+      }
+    ]
+  },
+  "canh07": {
+    "duration": 32.24,
+    "sentences": [
+      {
+        "text": "Bây giờ đến một câu hỏi quan trọng: hai thuật toán cùng đúng, làm sao biết cái nào nhanh hơn?",
+        "start": 0.0,
+        "end": 4.32
+      },
+      {
+        "text": "Chắc nhiều bạn nghĩ ngay đến bấm giờ.",
+        "start": 4.57,
+        "end": 6.41
+      },
+      {
+        "text": "Nhưng số giây lại phụ thuộc vào máy, nên chúng ta đếm số bước, ở đây là số lần so sánh mã.",
+        "start": 6.66,
+        "end": 11.7
+      },
+      {
+        "text": "Với ba học viên: tìm mã đứng đầu chỉ cần một bước, mã đứng cuối mất ba bước.",
+        "start": 11.95,
+        "end": 15.87
+      },
+      {
+        "text": "Còn mã không có thì sao?",
+        "start": 16.12,
+        "end": 17.4
+      },
+      {
+        "text": "Cũng ba bước, vì phải xét hết mới dám nói là không có.",
+        "start": 17.65,
+        "end": 20.69
+      },
+      {
+        "text": "Gọi n là số học viên, thì tìm kiếm tuần tự cần nhiều nhất n bước.",
+        "start": 20.94,
+        "end": 24.3
+      },
+      {
+        "text": "Hai trăm học viên thì nhiều nhất hai trăm bước, còn năm trăm nghìn học viên thì có thể lên tới năm trăm nghìn bước.",
+        "start": 24.55,
+        "end": 29.99
+      },
+      {
+        "text": "Đó chính là lý do chị Lan phải chờ.",
+        "start": 30.24,
+        "end": 32.24
+      }
+    ]
+  },
+  "canh08": {
+    "duration": 13.77,
+    "sentences": [
+      {
+        "text": "Trong bài đọc có ba ví dụ để các em luyện đúng ba ý vừa rồi: mô tả thuật toán kiểm tra học phí, chạy thử hàm với mã có, mã không có và danh sách rỗng, và một ví dụ khá bất ngờ: hai cách tìm cùng đúng, nhưng một cách mất một nghìn bước, cách kia chỉ năm mươi mốt bước.",
+        "start": 0.0,
+        "end": 13.77
+      }
+    ]
+  },
+  "canh09": {
+    "duration": 35.11,
+    "sentences": [
+      {
+        "text": "Các em lưu ý phần quan trọng sau đây.",
+        "start": 0.0,
+        "end": 2.0
+      },
+      {
+        "text": "Có bạn viết hàm tìm học viên bằng vòng while, vòng lặp chỉ dừng khi gặp đúng mã cần tìm.",
+        "start": 2.25,
+        "end": 6.57
+      },
+      {
+        "text": "Thử với mã có thì chạy đúng, thế là yên tâm nộp bài.",
+        "start": 6.82,
+        "end": 9.46
+      },
+      {
+        "text": "Nhưng nếu tìm mã R L hai không không không, một mã không hề có, thì sao?",
+        "start": 9.71,
+        "end": 13.47
+      },
+      {
+        "text": "Mình theo dõi biến i nào: không, một, hai, không lần nào khớp, rồi i tăng lên ba.",
+        "start": 13.72,
+        "end": 17.64
+      },
+      {
+        "text": "Danh sách chỉ có ba phần tử, đánh số từ không đến hai, làm gì có vị trí số ba, thế là Python báo lỗi Index Error.",
+        "start": 17.89,
+        "end": 24.85
+      },
+      {
+        "text": "Thuật toán dừng vì lỗi, tức là vi phạm tính dừng.",
+        "start": 25.1,
+        "end": 27.74
+      },
+      {
+        "text": "Cách sửa là dùng vòng for và return None, và từ nay mỗi khi viết hàm tìm kiếm, các em luôn thử thêm một mã không có và một danh sách rỗng.",
+        "start": 27.99,
+        "end": 35.11
+      }
+    ]
+  },
+  "canh10": {
+    "duration": 17.71,
+    "sentences": [
+      {
+        "text": "Lỗi thứ hai thì khó nhận ra hơn một chút.",
+        "start": 0.0,
+        "end": 2.08
+      },
+      {
+        "text": "Có bạn thử hàm với năm học viên, thấy kết quả hiện ra ngay, liền kết luận hàm đã đủ nhanh.",
+        "start": 2.33,
+        "end": 7.13
+      },
+      {
+        "text": "Năm học viên thì đúng là chỉ mất nhiều nhất năm bước, nhưng dữ liệu thật có tới năm trăm nghìn học viên cơ.",
+        "start": 7.38,
+        "end": 12.58
+      },
+      {
+        "text": "Vì vậy, trước khi kết luận, các em đếm số bước theo n, rồi thay n bằng kích thước dữ liệu thật.",
+        "start": 12.83,
+        "end": 17.71
+      }
+    ]
+  },
+  "canh11": {
+    "duration": 22.93,
+    "sentences": [
+      {
+        "text": "Tóm lại, qua bài học này các em cần nhớ ba ý.",
+        "start": 0.0,
+        "end": 2.48
+      },
+      {
+        "text": "Một, thuật toán là dãy bước biến đầu vào thành đầu ra.",
+        "start": 2.73,
+        "end": 5.53
+      },
+      {
+        "text": "Hai, một thuật toán dùng được phải đúng và phải dừng.",
+        "start": 5.78,
+        "end": 8.26
+      },
+      {
+        "text": "Ba, để so sánh hai thuật toán, chúng ta đếm số bước theo n.",
+        "start": 8.51,
+        "end": 12.03
+      },
+      {
+        "text": "Bây giờ các em mở bài đọc, chạy thử ba ví dụ, bấm vào phần mô phỏng để tận mắt thấy số bước thay đổi, rồi làm phần tự kiểm tra ở cuối bài.",
+        "start": 12.28,
+        "end": 19.4
+      },
+      {
+        "text": "Cảm ơn các em đã theo dõi, hẹn gặp lại trong các bài học tiếp theo.",
+        "start": 19.65,
+        "end": 22.93
+      }
+    ]
+  }
+}

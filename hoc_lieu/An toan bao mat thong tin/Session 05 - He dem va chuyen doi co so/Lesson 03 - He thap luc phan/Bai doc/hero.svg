@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Dãy 24 bit chia thành 6 nhóm 4 bit, mỗi nhóm thành một chữ số hệ 16, ra 2CD275" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <text x="48" y="70" font-size="16" font-weight="700" fill="#be111c">Hệ 2: 24 chữ số, chia nhóm 4 bit từ phải sang</text>
+  <text x="100" y="104" text-anchor="middle" font-size="12" fill="#57534e">8 4 2 1</text>
+  <rect x="48" y="114" width="104" height="56" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="100" y="151" text-anchor="middle" font-size="24" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">0010</text>
+  <path d="M100 172 L100 230" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <rect x="64" y="234" width="72" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="100" y="278" text-anchor="middle" font-size="32" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">2</text>
+  <text x="220" y="104" text-anchor="middle" font-size="12" fill="#57534e">8 4 2 1</text>
+  <rect x="168" y="114" width="104" height="56" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="220" y="151" text-anchor="middle" font-size="24" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">1100</text>
+  <path d="M220 172 L220 230" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <rect x="184" y="234" width="72" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="220" y="278" text-anchor="middle" font-size="32" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">C</text>
+  <text x="340" y="104" text-anchor="middle" font-size="12" fill="#57534e">8 4 2 1</text>
+  <rect x="288" y="114" width="104" height="56" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="340" y="151" text-anchor="middle" font-size="24" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">1101</text>
+  <path d="M340 172 L340 230" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <rect x="304" y="234" width="72" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="340" y="278" text-anchor="middle" font-size="32" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">D</text>
+  <text x="460" y="104" text-anchor="middle" font-size="12" fill="#57534e">8 4 2 1</text>
+  <rect x="408" y="114" width="104" height="56" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="460" y="151" text-anchor="middle" font-size="24" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">0010</text>
+  <path d="M460 172 L460 230" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <rect x="424" y="234" width="72" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="460" y="278" text-anchor="middle" font-size="32" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">2</text>
+  <text x="580" y="104" text-anchor="middle" font-size="12" fill="#57534e">8 4 2 1</text>
+  <rect x="528" y="114" width="104" height="56" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="580" y="151" text-anchor="middle" font-size="24" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">0111</text>
+  <path d="M580 172 L580 230" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <rect x="544" y="234" width="72" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="580" y="278" text-anchor="middle" font-size="32" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">7</text>
+  <text x="700" y="104" text-anchor="middle" font-size="12" fill="#57534e">8 4 2 1</text>
+  <rect x="648" y="114" width="104" height="56" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="700" y="151" text-anchor="middle" font-size="24" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">0101</text>
+  <path d="M700 172 L700 230" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <rect x="664" y="234" width="72" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="700" y="278" text-anchor="middle" font-size="32" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">5</text>
+  <text x="48" y="334" font-size="16" font-weight="700" fill="#15803d">Hệ 16: mỗi nhóm 4 bit thành đúng một chữ số</text>
+  <rect x="48" y="354" width="704" height="52" rx="10" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="400" y="387" text-anchor="middle" font-size="17" fill="#171719">24 chữ số hệ 2 viết gọn thành 6 chữ số hệ 16: <tspan font-weight="700" fill="#be111c">2CD275</tspan></text>
+</svg>

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mô hình tham chiếu OSI - Rikkei Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { colors: { rikkei: { red: "#be111c", darkred: "#90000a" }, slate: { 50: "#fbf8f7", 100: "#f7f4f3", 200: "#e7dfde", 300: "#d6cccb", 400: "#a49b9c", 500: "#706b70", 600: "#4d484c", 700: "#3a363a", 800: "#262428", 900: "#171719" }, sky: { 50: "#fdf3f2", 100: "#fbe9e8", 200: "#f3c9c6", 300: "#e9a29d", 400: "#d9625b", 500: "#be111c", 600: "#a50f18", 700: "#8a0e16", 800: "#700b12", 900: "#5a0a0f" } }, fontFamily: { sans: ["Inter", "system-ui", "sans-serif"], montserrat: ["Space Grotesk", "Inter", "sans-serif"], display: ["Space Grotesk", "Inter", "sans-serif"], mono: ["JetBrains Mono", "monospace"] } } } };</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+.rikkei-diagram { max-width: 100%; height: auto; display: block; }
+.rikkei-diagram text { font-family: "Inter", system-ui, sans-serif; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; vertical-align: top; }
+th { background-color: #f1f5f9; font-weight: 600; color: #0f172a; }
+h1, h2, h3, h4 { color: #0f172a; }
+p, li, td { color: #334155; }
+.toc-link, .mobile-toc-link { color: #475569; }
+.toc-link:hover, .mobile-toc-link:hover { color: #0f172a; }
+.toc-link.active { color: #be111c; border-left-color: #be111c; }
+pre code.hljs { padding: 1rem 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; }
+pre { white-space: pre; overflow-x: auto; }
+code[contenteditable] { font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; color: #0f172a; }
+.tracker-line { color: #334155; font-weight: 500; padding: 2px 6px; border-radius: 4px; border-left: 3px solid transparent; white-space: pre; }
+.tracker-line.active-step { background: rgba(190, 17, 28, .10); border-left-color: #be111c; color: #0f172a; font-weight: 700; }
+.sim-cell { padding: 6px 4px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; background: #fff; color: #334155; }
+.sim-cell.current { border-color: #be111c; background: #fff1f2; color: #0f172a; font-weight: 700; }
+.sim-cell.visited { background: #f1f5f9; color: #64748b; }
+.sim-cell.found { border-color: #10b981; background: #d1fae5; color: #065f46; font-weight: 700; }
+.selftest-question { justify-content: flex-start !important; gap: 8px !important; text-align: left !important; }
+.selftest-answer, .selftest-answer * { text-align: left !important; }
+.ks-card { transition: border-color .15s, box-shadow .15s; }
+.ks-card:focus-visible { outline: 2px solid #be111c; outline-offset: 2px; }
+dialog.ks-modal { width: min(880px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: none; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, .35); overflow: hidden; background: #fff; color: #1e293b; }
+dialog.ks-modal[open] { display: flex; flex-direction: column; }
+dialog.ks-modal::backdrop { background: rgba(15, 23, 42, .55); }
+.ks-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+.ks-modal-body { padding: 1.25rem 1.5rem 1.5rem; overflow-y: auto; flex: 1; }
+.ks-modal-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem 1.5rem; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+body.modal-open { overflow: hidden; }
+@media (max-width: 640px) { .ks-modal-head, .ks-modal-body, .ks-modal-foot { padding-left: 1rem; padding-right: 1rem; } }
+</style>
+<style id="ks26-design">
+/* ===== KS26 DESIGN · lớp giao diện chung cho bài đọc (cùng hệ thiết kế với slide bài giảng) =====
+   Phông: Space Grotesk (tiêu đề) · Inter (chữ) · JetBrains Mono (mã, nhãn)
+   Màu: nền #fffdfc · panel #f7f4f3 · đường kẻ #e7dfde · chữ phụ #706b70 · mực #171719 · đỏ #be111c */
+:root {
+  --ks-bg: #fffdfc; --ks-panel: #f7f4f3; --ks-panel-2: #fbe9e8; --ks-line: #e7dfde;
+  --ks-sub: #706b70; --ks-text: #202024; --ks-ink: #171719; --ks-red: #be111c; --ks-green: #19704a;
+  --ks-shadow: 0 18px 50px rgba(35, 21, 20, .08);
+}
+body { background: var(--ks-bg) !important; color: var(--ks-text); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+p, li, td { color: #4d484c; }
+h1, h2, h3, h4 { color: var(--ks-ink); font-family: 'Space Grotesk', Inter, sans-serif !important; }
+h1 { letter-spacing: -0.035em; line-height: 1.08 !important; }
+h2 { letter-spacing: -0.025em; display: flex; align-items: center; gap: 14px; }
+h2::before { content: ''; flex: 0 0 28px; height: 2px; background: var(--ks-red); }
+h3 { letter-spacing: -0.015em; }
+::selection { background: var(--ks-panel-2); }
+
+/* Thanh đầu trang */
+header.fixed { background: rgba(255, 253, 252, .9) !important; backdrop-filter: blur(10px); border-color: var(--ks-line) !important; }
+header.fixed::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 140px; height: 2px; background: var(--ks-red); }
+
+/* Khung bài đọc và mục lục */
+main .bg-white, article.bg-white, .rounded-2xl.bg-white { background: #fff; }
+.toc-link { font-size: 13px; }
+.toc-link.active { color: var(--ks-red) !important; border-left-color: var(--ks-red) !important; font-weight: 600; }
+
+/* Bảng: kiểu bảng gọn của slide */
+table { border-collapse: collapse; }
+th, td { border: 0 !important; border-bottom: 1px solid var(--ks-line) !important; }
+th { background: transparent !important; color: var(--ks-sub) !important; font: 600 11px/1.3 'JetBrains Mono', monospace !important; letter-spacing: .08em; text-transform: uppercase; }
+thead tr { border-bottom: 1px solid var(--ks-line); }
+tbody tr:hover td { background: #fdf8f7; }
+
+/* Mã trong dòng */
+code:not(.hljs):not([contenteditable]) { background: var(--ks-panel-2) !important; color: var(--ks-red) !important; border-radius: 6px; }
+
+/* Khung mã tĩnh: cửa sổ tối như slide */
+div:has(> pre > code.hljs) { background: var(--ks-ink) !important; border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+div:has(> pre > code.hljs) > div:first-child { background: #232227 !important; border-color: #2f2d33 !important; color: #b9b3b6 !important; font-family: 'JetBrains Mono', monospace; }
+div:has(> pre > code.hljs) > div:first-child span { color: #d8d3d5 !important; }
+div:has(> pre > code.hljs) > div:first-child button { background: #2f2d33 !important; border-color: #3b3940 !important; color: #d8d3d5 !important; }
+pre code.hljs { display: block !important; overflow-x: auto; background: var(--ks-ink) !important; color: #f1edee !important; font-family: 'JetBrains Mono', monospace; }
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta { color: #ff8c8c !important; }
+.hljs-string, .hljs-number { color: #a9d6b9 !important; }
+.hljs-comment { color: #8d8d95 !important; font-style: normal !important; }
+.hljs-title, .hljs-title.function_, .hljs-params { color: #f6e3c8 !important; }
+
+/* Khung chạy mã (sandbox): vùng soạn mã tối, kết quả sáng */
+div.relative:has(code[contenteditable]) { background: var(--ks-ink) !important; color: #f1edee !important; border-color: #2f2d33 !important; }
+div:has(> div.relative > pre > code[contenteditable]) { border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+code[contenteditable] { background: var(--ks-ink) !important; color: #f1edee !important; caret-color: #ff8c8c; }
+div.relative:has(code[contenteditable]) > div.absolute { background: #2f2d33 !important; border-color: #3b3940 !important; box-shadow: none !important; }
+div.relative:has(code[contenteditable]) > div.absolute button { color: #d8d3d5 !important; }
+div.relative:has(code[contenteditable]) > div.absolute button:hover { background: #3b3940 !important; color: #ff8c8c !important; }
+[id^="container-sb-"] { background: var(--ks-panel) !important; border-color: var(--ks-line) !important; }
+[id^="output-sb-"], [id^="expected-sb-"] { border-color: var(--ks-line) !important; }
+
+/* Thẻ, hộp thoại, nút */
+.ks-card { border-color: var(--ks-line) !important; border-radius: 16px !important; background: #fff; }
+.ks-card:hover { border-color: rgba(190, 17, 28, .45) !important; box-shadow: 0 22px 54px rgba(73, 19, 18, .12), 0 0 0 3px rgba(190, 17, 28, .08) !important; transform: translateY(-2px); }
+.ks-card { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s, border-color .25s !important; }
+dialog.ks-modal { border-radius: 18px !important; background: var(--ks-bg) !important; color: var(--ks-text) !important; box-shadow: 0 30px 80px rgba(35, 21, 20, .28) !important; }
+dialog.ks-modal::backdrop { background: rgba(23, 23, 25, .55) !important; backdrop-filter: blur(2px); }
+.ks-modal-head { border-color: var(--ks-line) !important; border-top: 3px solid var(--ks-red); }
+.ks-modal-foot { border-color: var(--ks-line) !important; background: var(--ks-panel) !important; }
+button.bg-rikkei-red, a.bg-rikkei-red { border-radius: 999px !important; }
+
+/* Hình minh họa SVG */
+.rikkei-diagram text { font-family: Inter, system-ui, sans-serif; }
+figure, .rikkei-figure { border-radius: 18px; }
+
+/* Thẻ tự kiểm tra và hộp thông tin */
+.selftest-question { border-radius: 12px !important; }
+[class*="border-sky-"] { border-color: #f3c9c6 !important; }
+
+/* Nhãn đầu bài (eyebrow) như slide */
+.ks-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--ks-red); font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.ks-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--ks-red); }
+</style>
+</head>
+<body class="bg-slate-50 text-base text-slate-800 font-sans leading-relaxed min-h-screen">
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 z-40">
+<div class="max-w-[1680px] mx-auto h-full px-6 flex items-center gap-4"><img src="https://rikkei.edu.vn/wp-content/uploads/2025/09/Logo.png" alt="Rikkei Education" class="h-9 object-contain" /><span class="text-sm font-semibold text-slate-500 border-l border-slate-300 pl-4 truncate">Mô hình tham chiếu OSI</span></div>
+<div class="w-full h-1 bg-slate-100"><div id="scroll-progress" class="h-full w-0 bg-rikkei-red"></div></div>
+</header>
+<main class="max-w-[1680px] mx-auto px-4 sm:px-6 pt-24 pb-16 flex gap-8">
+<aside class="w-80 shrink-0 hidden lg:block sticky top-24 h-[calc(100vh-120px)] overflow-y-auto pr-2">
+<p class="font-montserrat font-bold text-sm text-slate-700 flex items-center gap-2 mb-4"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p>
+<nav class="flex flex-col border-l border-slate-200 space-y-1 text-sm"><a href="#section-1" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">1. Bài toán: trang đặt tour không mở được</a><a href="#section-2" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">2. Khái niệm và cơ chế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-2-1" class="block py-1 text-slate-500 hover:text-rikkei-red">2.1. Bảy tầng OSI và ba tầng trên cùng</a><a href="#sec-2-2" class="block py-1 text-slate-500 hover:text-rikkei-red">2.2. Tầng Transport và tầng Network: cổng và địa chỉ IP</a><a href="#sec-2-3" class="block py-1 text-slate-500 hover:text-rikkei-red">2.3. Tầng Data Link và tầng Physical: địa chỉ MAC và tín hiệu</a><a href="#sec-2-4" class="block py-1 text-slate-500 hover:text-rikkei-red">2.4. Mô phỏng một việc đi qua bảy tầng</a></div><a href="#section-3" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">3. Ví dụ thực tế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-3-1" class="block py-1 text-slate-500 hover:text-rikkei-red">3.1. Xếp các việc khi mở trang đặt tour</a><a href="#sec-3-2" class="block py-1 text-slate-500 hover:text-rikkei-red">3.2. Đọc cổng và địa chỉ IP của một bản tin</a><a href="#sec-3-3" class="block py-1 text-slate-500 hover:text-rikkei-red">3.3. Phân biệt địa chỉ MAC, địa chỉ IP và tín hiệu</a></div><a href="#section-4" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">5. Tự kiểm tra</a></nav>
+</aside>
+<button type="button" id="mobile-toc-toggle" onclick="toggleMobileToc()" class="lg:hidden fixed bottom-6 right-6 z-50 bg-rikkei-red text-white p-3.5 rounded-full shadow-xl flex items-center justify-center" title="Mở mục lục bài đọc"><i class="ph-bold ph-list text-xl"></i></button>
+<div id="mobile-toc-drawer" class="lg:hidden fixed inset-0 z-50 bg-slate-900/40 hidden"><div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white p-6 shadow-2xl overflow-y-auto">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200"><p class="font-montserrat font-bold text-base text-slate-900 flex items-center gap-2"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p><button type="button" onclick="toggleMobileToc()" class="p-1 rounded text-slate-500" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div>
+<nav class="flex flex-col space-y-2 text-sm"><a href="#section-1" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">1. Bài toán: trang đặt tour không mở được</a><a href="#section-2" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">2. Khái niệm và cơ chế</a><a href="#section-3" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">3. Ví dụ thực tế</a><a href="#section-4" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">5. Tự kiểm tra</a></nav></div></div>
+<article class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-sm">
+<div class="border-b border-slate-200 pb-6 mb-8"><div class="ks-eyebrow">Session 03 · Lesson 03 · Bài đọc</div><h1 class="font-montserrat font-bold text-3xl text-slate-900 leading-tight">Mô hình tham chiếu OSI</h1></div>
+<section id="section-1" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">1. Bài toán: trang đặt tour không mở được</h2><div class="space-y-4"><figure class="my-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bảy tầng OSI và việc từng nhóm tầng làm khi PC-01 mở trang đặt tour" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- ===== Bên trái: chồng 7 tầng ===== -->
+  <g font-size="14" fill="#171719">
+    <rect x="48" y="46" width="290" height="46" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+    <text x="64" y="74" font-weight="700">7</text><text x="92" y="74">Application (ứng dụng)</text>
+    <rect x="48" y="98" width="290" height="46" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+    <text x="64" y="126" font-weight="700">6</text><text x="92" y="126">Presentation (trình bày)</text>
+    <rect x="48" y="150" width="290" height="46" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+    <text x="64" y="178" font-weight="700">5</text><text x="92" y="178">Session (phiên)</text>
+
+    <rect x="48" y="202" width="290" height="46" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="64" y="230" font-weight="700">4</text><text x="92" y="230">Transport (vận chuyển)</text>
+    <rect x="48" y="254" width="290" height="46" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="64" y="282" font-weight="700">3</text><text x="92" y="282">Network (mạng)</text>
+
+    <rect x="48" y="306" width="290" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="64" y="334" font-weight="700">2</text><text x="92" y="334">Data Link (liên kết dữ liệu)</text>
+    <rect x="48" y="358" width="290" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="64" y="386" font-weight="700">1</text><text x="92" y="386">Physical (vật lý)</text>
+  </g>
+
+  <!-- ===== Ngoặc nối nhóm tầng với thẻ bên phải ===== -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M350 52 L362 52 L362 190 L350 190" stroke="#be111c"/>
+    <path d="M362 121 L392 121" stroke="#be111c"/>
+    <path d="M350 208 L362 208 L362 294 L350 294" stroke="#171719"/>
+    <path d="M362 251 L392 251" stroke="#171719"/>
+    <path d="M350 312 L362 312 L362 398 L350 398" stroke="#15803d"/>
+    <path d="M362 355 L392 355" stroke="#15803d"/>
+  </g>
+
+  <!-- ===== Bên phải: việc của từng nhóm khi PC-01 mở trang đặt tour ===== -->
+  <rect x="396" y="46" width="356" height="150" rx="12" fill="#ffffff" stroke="#be111c" stroke-width="2"/>
+  <text x="416" y="76" font-size="15" font-weight="700" fill="#be111c">Tầng 7, 6, 5: dữ liệu của ứng dụng</text>
+  <g font-size="14" fill="#171719">
+    <text x="416" y="108">HTTP xin trang danh sách tour</text>
+    <text x="416" y="138">TLS mã hóa nội dung trang</text>
+    <text x="416" y="168">Mở và giữ phiên với SRV-01</text>
+  </g>
+
+  <rect x="396" y="208" width="356" height="86" rx="12" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+  <text x="416" y="236" font-size="15" font-weight="700" fill="#171719">Tầng 4, 3: cổng và địa chỉ IP</text>
+  <g font-size="14" fill="#171719">
+    <text x="416" y="260">TCP, cổng 51001 tới cổng 443</text>
+    <text x="416" y="282">IP 192.168.10.21 tới 192.168.10.10</text>
+  </g>
+
+  <rect x="396" y="312" width="356" height="86" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="416" y="340" font-size="15" font-weight="700" fill="#15803d">Tầng 2, 1: địa chỉ MAC và tín hiệu</text>
+  <g font-size="14" fill="#171719">
+    <text x="416" y="364">MAC AA:...:01 tới AA:...:10</text>
+    <text x="416" y="386">Tín hiệu điện trên cáp tới SW-01</text>
+  </g>
+</svg>
+<figcaption class="text-center text-sm text-slate-500 italic mt-3">Hình 1.1: Bảy tầng OSI và việc từng nhóm tầng làm khi PC-01 mở trang đặt tour trên SRV-01</figcaption></figure>
+<p class="text-slate-600 leading-relaxed">Chị Lan báo <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> không mở được trang đặt tour. Minh định cài lại trình duyệt ngay.</p>
+<p class="text-slate-600 leading-relaxed">Chị Hạnh ngăn lại vì hai rủi ro. Nếu lỗi nằm ở sợi cáp, cài lại trình duyệt chỉ tốn thời gian trong khi khách chờ đặt tour. Đoán sai chỗ còn dễ sửa hỏng phần đang chạy đúng.</p>
+<p class="text-slate-600 leading-relaxed">Muốn biết kiểm tra ở đâu, Minh cần chia quá trình truyền thông thành từng phần việc rõ ràng: đó là mô hình OSI.</p></div></section>
+<section id="section-2" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">2. Khái niệm và cơ chế</h2><div class="space-y-4"><h3 id="sec-2-1" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.1. Bảy tầng OSI và ba tầng trên cùng</h3>
+<p class="text-slate-600 leading-relaxed">Tổ chức ISO (International Organization for Standardization, tổ chức tiêu chuẩn hóa quốc tế) đưa ra mô hình OSI (Open Systems Interconnection): quy ước chung chia việc truyền thông thành 7 tầng (layer), từ tầng 1 dưới cùng tới tầng 7 trên cùng. Đây là mô hình tham chiếu để mô tả, đối chiếu, không phải phần mềm.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Tầng</th><th class="px-4 py-3 text-left">Tên</th><th class="px-4 py-3 text-left">Việc chính</th><th class="px-4 py-3 text-left">Giao thức tiêu biểu</th></tr></thead><tbody><tr><td class="px-4 py-3">7</td><td class="px-4 py-3">Application (ứng dụng)</td><td class="px-4 py-3">Ứng dụng của người dùng trao đổi dữ liệu qua mạng</td><td class="px-4 py-3">HTTP, DNS</td></tr><tr><td class="px-4 py-3">6</td><td class="px-4 py-3">Presentation (trình bày)</td><td class="px-4 py-3">Đưa dữ liệu về dạng hai bên cùng hiểu; mã hóa, nén</td><td class="px-4 py-3">SSL/TLS</td></tr><tr><td class="px-4 py-3">5</td><td class="px-4 py-3">Session (phiên)</td><td class="px-4 py-3">Mở, duy trì, đóng phiên trao đổi giữa hai ứng dụng</td><td class="px-4 py-3">NetBIOS, Sockets</td></tr></tbody></table></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Tầng ứng dụng</strong> gần người dùng nhất: trình duyệt dùng DNS đổi tên ra địa chỉ, dùng HTTP xin trang.</li><li><strong class="font-semibold text-slate-900">Tầng trình bày</strong> đưa các định dạng như <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">.docx</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">.html</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">.png</code> về dạng máy bên kia đọc được. SSL/TLS <strong class="font-semibold text-slate-900">thường được xếp</strong> ở tầng này; có tài liệu xếp khác.</li><li><strong class="font-semibold text-slate-900">Phiên</strong> (session) là một lần trao đổi có mở đầu, kết thúc.</li></ul>
+<h3 id="sec-2-2" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.2. Tầng Transport và tầng Network: cổng và địa chỉ IP</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Tầng</th><th class="px-4 py-3 text-left">Tên</th><th class="px-4 py-3 text-left">Việc chính</th><th class="px-4 py-3 text-left">Giao thức tiêu biểu</th></tr></thead><tbody><tr><td class="px-4 py-3">4</td><td class="px-4 py-3">Transport (vận chuyển)</td><td class="px-4 py-3">Phân biệt ứng dụng bằng cổng</td><td class="px-4 py-3">TCP, UDP</td></tr><tr><td class="px-4 py-3">3</td><td class="px-4 py-3">Network (mạng)</td><td class="px-4 py-3">Định danh máy bằng địa chỉ IP, tìm đường giữa các mạng</td><td class="px-4 py-3">IP, ICMP (báo lỗi), routing</td></tr></tbody></table></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Cổng</strong> (port) là con số cho biết dữ liệu thuộc ứng dụng nào; trang đặt tour trên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> nhận ở cổng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">443</code>. TCP và UDP được so sánh ở Session 04.</li><li><strong class="font-semibold text-slate-900">Địa chỉ IP</strong> là <strong class="font-semibold text-slate-900">địa chỉ logic</strong>: gán theo mạng mà máy đang đứng, đổi được khi máy sang mạng khác.</li><li><strong class="font-semibold text-slate-900">Routing</strong> (định tuyến) là tìm đường sang mạng khác, ví dụ từ Hà Nội <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.10.x</code> tới chi nhánh Đà Nẵng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.20.x</code>. Thiết bị tiêu biểu là router và switch tầng 3.</li></ul>
+<h3 id="sec-2-3" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.3. Tầng Data Link và tầng Physical: địa chỉ MAC và tín hiệu</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Tầng</th><th class="px-4 py-3 text-left">Tên</th><th class="px-4 py-3 text-left">Việc chính</th><th class="px-4 py-3 text-left">Thành phần tiêu biểu</th><th class="px-4 py-3 text-left">Thiết bị</th></tr></thead><tbody><tr><td class="px-4 py-3">2</td><td class="px-4 py-3">Data Link (liên kết dữ liệu)</td><td class="px-4 py-3">Chuyển dữ liệu trong cùng LAN bằng địa chỉ MAC</td><td class="px-4 py-3">MAC, ARP, VLAN</td><td class="px-4 py-3">Switch tầng 2</td></tr><tr><td class="px-4 py-3">1</td><td class="px-4 py-3">Physical (vật lý)</td><td class="px-4 py-3">Biến dữ liệu thành tín hiệu</td><td class="px-4 py-3">Cáp, điện áp, tần số</td><td class="px-4 py-3">Hub, cáp</td></tr></tbody></table></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Địa chỉ MAC</strong> là <strong class="font-semibold text-slate-900">địa chỉ vật lý</strong>, nằm trên card mạng. Card mạng của <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> có MAC <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">AA:00:00:00:00:01</code>.</li><li><strong class="font-semibold text-slate-900">ARP</strong>, <strong class="font-semibold text-slate-900">VLAN</strong> thuộc tầng 2, học ở buổi sau.</li><li><strong class="font-semibold text-slate-900">Tầng 1</strong> tín hiệu hóa thông tin: điện trên cáp đồng, ánh sáng trên cáp quang, sóng điện từ với Wi-Fi. Không có tín hiệu thì tầng trên không gửi được gì.</li></ul>
+<h3 id="sec-2-4" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.4. Mô phỏng một việc đi qua bảy tầng</h3>
+<p class="text-slate-600 leading-relaxed">Chọn một việc ở Sao Biển (mở trang đặt tour, in bảng báo giá, tìm lỗi cáp lỏng), bấm Tiếp theo để xem từng tầng làm gì.</p>
+<style>
+.sim-cell.fail { border-color: #e11d48; background: #ffe4e6; color: #9f1239; font-weight: 700; }
+.sim-node-label { display: block; font-size: 11px; font-weight: 500; color: #64748b; margin-top: 2px; }
+</style>
+<div class="w-full my-8 rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm" id="viz-flow">
+  <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 bg-slate-50 text-sm">
+    <label for="sim-op" class="font-semibold text-slate-700">Tình huống</label>
+    <select id="sim-op" onchange="simReset()" class="px-2 py-1 rounded-md border border-slate-300 bg-white"></select>
+    <button type="button" id="sim-btn-auto" onclick="simToggleAuto()" class="px-3 py-1.5 rounded-md bg-rikkei-red text-white font-semibold flex items-center gap-1"><i class="ph-bold ph-play"></i> Tự động chạy</button>
+    <button type="button" onclick="simStep(-1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-back"></i> Lùi lại</button>
+    <button type="button" onclick="simStep(1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-forward"></i> Tiếp theo</button>
+    <button type="button" onclick="simReset()" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-arrow-counter-clockwise"></i> Thử lại</button>
+    <label for="sim-speed" class="text-slate-700">Tốc độ</label>
+    <select id="sim-speed" onchange="simSetSpeed()" class="px-2 py-1 rounded-md border border-slate-300 bg-white">
+      <option value="2500">2.5s</option><option value="1500" selected>1.5s</option><option value="800">0.8s</option>
+    </select>
+    <span id="sim-badge" class="ml-auto text-xs font-semibold text-slate-600">Bước 0</span>
+  </div>
+  <div class="p-4 space-y-4">
+    <div><p id="sim-nodes-title" class="text-xs font-bold text-slate-600 mb-2"></p><div id="sim-nodes" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm"></div></div>
+    <div><p id="sim-table-title" class="text-xs font-bold text-slate-600 mb-2"></p>
+      <div class="overflow-x-auto"><table class="w-full text-sm"><tbody id="sim-rows"></tbody></table></div></div>
+  </div>
+  <div class="p-3 border-t border-slate-200 bg-slate-50 text-sm text-slate-800" id="sim-console">Chọn tình huống rồi bấm Tiếp theo.</div>
+</div>
+</div></section>
+<section id="section-3" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">3. Ví dụ thực tế</h2><div class="space-y-4"><p class="text-slate-600 leading-relaxed">Ba ví dụ lần lượt áp dụng mục 2.1 (tầng 7, 6, 5), 2.2 (cổng, IP), 2.3 (MAC, tín hiệu).</p><p class="text-sm text-slate-500 flex items-center gap-1.5"><i class="ph-bold ph-cursor-click"></i> Bấm vào từng ví dụ để xem chi tiết.</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4"><button type="button" id="sec-3-1" onclick="openModal('modal-sec-3-1')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 1</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Xếp các việc khi mở trang đặt tour</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.1: mỗi việc của trình duyệt thuộc một trong ba tầng 7, 6, 5.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-2" onclick="openModal('modal-sec-3-2')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 2</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Đọc cổng và địa chỉ IP của một bản tin</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.2: cổng chỉ ra ứng dụng, địa chỉ IP chỉ ra máy và mạng.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-3" onclick="openModal('modal-sec-3-3')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 3</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Phân biệt địa chỉ MAC, địa chỉ IP và tín hiệu</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.3: MAC theo card mạng, IP theo mạng, tín hiệu theo môi trường truyền dẫn.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button></div><dialog id="modal-sec-3-1" class="ks-modal" aria-labelledby="modal-sec-3-1-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 1</p><h3 id="modal-sec-3-1-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Xếp các việc khi mở trang đặt tour</h3></div><button type="button" onclick="closeModal('modal-sec-3-1')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Chị Lan mở trang đặt tour bằng HTTPS trên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code>. Xếp bốn việc sau vào tầng.</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Việc</th><th class="px-4 py-3 text-left">Tầng</th><th class="px-4 py-3 text-left">Lý do</th></tr></thead><tbody><tr><td class="px-4 py-3">Đổi tên trang ra địa chỉ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code></td><td class="px-4 py-3">7</td><td class="px-4 py-3">DNS thuộc tầng ứng dụng</td></tr><tr><td class="px-4 py-3">Xin trang danh sách 8 tour</td><td class="px-4 py-3">7</td><td class="px-4 py-3">HTTP thuộc tầng ứng dụng</td></tr><tr><td class="px-4 py-3">Mã hóa nội dung bằng TLS</td><td class="px-4 py-3">6</td><td class="px-4 py-3">Thường được xếp ở tầng 6</td></tr><tr><td class="px-4 py-3">Mở và giữ phiên với <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code></td><td class="px-4 py-3">5</td><td class="px-4 py-3">Quản lý phiên</td></tr></tbody></table></div></div><div class="ks-modal-foot"><span></span><button type="button" onclick="switchModal('modal-sec-3-1', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Đọc cổng và địa chỉ IP của một bản tin <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-2" class="ks-modal" aria-labelledby="modal-sec-3-2-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 2</p><h3 id="modal-sec-3-2-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Đọc cổng và địa chỉ IP của một bản tin</h3></div><button type="button" onclick="closeModal('modal-sec-3-2')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Minh ghi lại tầng 4 và tầng 3 của bản tin <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> gửi trang đặt tour. Dữ liệu tới máy nào, ứng dụng nào, có cần tìm đường sang mạng khác không?</p></div>
+<div class="my-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+<div class="px-3.5 py-2 bg-slate-100 text-xs text-slate-700 border-b border-slate-200 flex justify-between items-center">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#ff5f56"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#ffbd2e"></span><span class="w-3 h-3 rounded-full inline-block" style="background:#27c93f"></span><span class="ml-2 font-semibold text-slate-800">Thông tin tầng 4 và tầng 3 của bản tin từ PC-01</span></span>
+<button type="button" onclick="copySandboxCode('static-code-1', this)" class="hover:text-rikkei-red px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs flex items-center gap-1" title="Sao chép mã nguồn"><i class="ph-bold ph-copy text-xs"></i> Sao chép</button>
+</div>
+<pre class="m-0 overflow-x-auto"><code id="static-code-1" class="hljs language-plaintext">Tầng 4: TCP, cổng nguồn 51001, cổng đích 443
+Tầng 3: IP nguồn 192.168.10.21, IP đích 192.168.10.10</code></pre></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Câu hỏi</th><th class="px-4 py-3 text-left">Trả lời</th><th class="px-4 py-3 text-left">Dựa vào</th></tr></thead><tbody><tr><td class="px-4 py-3">Máy đích</td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code></td><td class="px-4 py-3">IP đích</td></tr><tr><td class="px-4 py-3">Ứng dụng đích</td><td class="px-4 py-3">Trang đặt tour chạy HTTPS</td><td class="px-4 py-3">Cổng đích <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">443</code></td></tr><tr><td class="px-4 py-3">Cần tìm đường sang mạng khác?</td><td class="px-4 py-3">Không, cùng dải <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.10.x</code></td><td class="px-4 py-3">IP nguồn và IP đích</td></tr></tbody></table></div></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-1')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Xếp các việc khi mở trang đặt tour</button><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Phân biệt địa chỉ MAC, địa chỉ IP và tín hiệu <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-3" class="ks-modal" aria-labelledby="modal-sec-3-3-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 3</p><h3 id="modal-sec-3-3-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Phân biệt địa chỉ MAC, địa chỉ IP và tín hiệu</h3></div><button type="button" onclick="closeModal('modal-sec-3-3')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Chị Hạnh chuyển <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> vào chi nhánh Đà Nẵng, nối cáp vào <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SW-02</code>. Thông tin nào đổi, thông tin nào giữ nguyên?</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Thông tin</th><th class="px-4 py-3 text-left">Ở Hà Nội</th><th class="px-4 py-3 text-left">Ở Đà Nẵng</th><th class="px-4 py-3 text-left">Tầng</th></tr></thead><tbody><tr><td class="px-4 py-3">Địa chỉ IP</td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.10.21</code></td><td class="px-4 py-3">Một địa chỉ dải <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.20.x</code></td><td class="px-4 py-3">3</td></tr><tr><td class="px-4 py-3">Địa chỉ MAC</td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">AA:00:00:00:00:01</code></td><td class="px-4 py-3">Giữ nguyên</td><td class="px-4 py-3">2</td></tr><tr><td class="px-4 py-3">Tín hiệu</td><td class="px-4 py-3">Điện, tới <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SW-01</code></td><td class="px-4 py-3">Điện, tới <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SW-02</code></td><td class="px-4 py-3">1</td></tr></tbody></table></div></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-3', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Đọc cổng và địa chỉ IP của một bản tin</button><button type="button" onclick="closeModal('modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold">Đóng và đọc tiếp</button></div></dialog></div></section>
+<section id="section-4" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">4. Lỗi thường gặp và bảng quyết định</h2><div class="space-y-4"><h3 id="sub-0" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Lỗi thường gặp: ứng dụng báo lỗi thì sửa ngay ở tầng 7</h3>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Tình huống:</strong> trình duyệt trên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> báo không kết nối được trang đặt tour, Minh liền cài lại trình duyệt.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Chạy thử:</strong> các bước Minh làm.</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Bước</th><th class="px-4 py-3 text-left">Việc kiểm tra</th><th class="px-4 py-3 text-left">Tầng</th><th class="px-4 py-3 text-left">Kết quả</th></tr></thead><tbody><tr><td class="px-4 py-3">1</td><td class="px-4 py-3">Cài lại trình duyệt</td><td class="px-4 py-3">7</td><td class="px-4 py-3">Vẫn lỗi</td></tr><tr><td class="px-4 py-3">2</td><td class="px-4 py-3">Xem đèn cổng 1 trên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SW-01</code></td><td class="px-4 py-3">1</td><td class="px-4 py-3">Đèn tắt, cáp lỏng</td></tr><tr><td class="px-4 py-3">3</td><td class="px-4 py-3">Cắm chặt lại cáp</td><td class="px-4 py-3">1</td><td class="px-4 py-3">Đèn sáng</td></tr><tr><td class="px-4 py-3">4</td><td class="px-4 py-3">Mở lại trang</td><td class="px-4 py-3">7</td><td class="px-4 py-3">Hiện đủ 8 tour</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Vì sao:</strong> theo mục 2.3, cáp lỏng thì tầng 1 không có tín hiệu, các tầng trên không gửi được gì; lỗi hiện ở trình duyệt dù nguyên nhân ở tầng 1.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Cách sửa:</strong> khi ứng dụng không kết nối được, kiểm tra từ tầng 1 lên: cáp và đèn cổng, địa chỉ MAC và IP, cổng dịch vụ, cuối cùng mới tới ứng dụng.</p>
+<h3 id="sub-6" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Bảng quyết định</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Thông tin, triệu chứng</th><th class="px-4 py-3 text-left">Tầng</th></tr></thead><tbody><tr><td class="px-4 py-3">Cáp lỏng, đèn cổng tắt, mất sóng Wi-Fi</td><td class="px-4 py-3">1 Physical</td></tr><tr><td class="px-4 py-3">Địa chỉ MAC, chuyển dữ liệu trong LAN</td><td class="px-4 py-3">2 Data Link</td></tr><tr><td class="px-4 py-3">Địa chỉ IP, tìm đường sang mạng khác</td><td class="px-4 py-3">3 Network</td></tr><tr><td class="px-4 py-3">Cổng, TCP hoặc UDP</td><td class="px-4 py-3">4 Transport</td></tr><tr><td class="px-4 py-3">Mở, giữ, đóng phiên trao đổi</td><td class="px-4 py-3">5 Session</td></tr><tr><td class="px-4 py-3">Định dạng dữ liệu, mã hóa TLS</td><td class="px-4 py-3">6 Presentation</td></tr><tr><td class="px-4 py-3">HTTP, DNS</td><td class="px-4 py-3">7 Application</td></tr></tbody></table></div></div></section>
+<section id="section-5" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">5. Tự kiểm tra</h2><div class="space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-2 flex items-center gap-2"><i class="ph-bold ph-sparkle"></i> Học cùng AI (mức AI-1)</p><ul class="list-disc pl-6 space-y-2 text-slate-600"><li>Câu lệnh mẫu: "Đưa tôi 5 việc trong mạng văn phòng và hỏi mỗi việc thuộc tầng OSI nào. Chỉ nhận xét sau khi tôi trả lời, không đưa đáp án trước."</li><li>Kiểm chứng: nếu AI xếp MAC hoặc cổng vào tầng 3, đối chiếu bảng quyết định ở Mục 4: MAC ở tầng 2, cổng ở tầng 4.</li></ul></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 1. Trang đặt tour mã hóa nội dung bằng TLS. Theo cách xếp thường dùng, TLS thuộc tầng nào?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="A" class="accent-rikkei-red" /><span>A. Tầng 7, Application</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="B" class="accent-rikkei-red" /><span>B. Tầng 6, Presentation</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="C" class="accent-rikkei-red" /><span>C. Tầng 4, Transport</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="D" class="accent-rikkei-red" /><span>D. Tầng 3, Network</span></label></div><div id="feedback-q1" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: B</strong>. SSL/TLS thường được xếp ở tầng 6 Presentation, tầng lo định dạng, mã hóa và nén dữ liệu. HTTP mới là giao thức tầng 7; tầng 4 dùng cổng, tầng 3 dùng địa chỉ IP.</div></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 2. Minh thay card mạng mới cho <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> và giữ nguyên cấu hình IP. Địa chỉ nào thay đổi?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="A" class="accent-rikkei-red" /><span>A. Chỉ địa chỉ IP</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="B" class="accent-rikkei-red" /><span>B. Cả IP và MAC</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="C" class="accent-rikkei-red" /><span>C. Chỉ địa chỉ MAC</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="D" class="accent-rikkei-red" /><span>D. Không địa chỉ nào</span></label></div><div id="feedback-q2" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: C</strong>. Địa chỉ MAC là địa chỉ vật lý nằm trên card mạng, nên thay card thì MAC đổi theo. Địa chỉ IP là địa chỉ logic do cấu hình gán, Minh giữ nguyên cấu hình nên IP vẫn là 192.168.10.21.</div></div>
+<p class="font-semibold text-slate-900 mb-2">Tài liệu tham khảo</p><ul class="space-y-2 list-none pl-0 mb-4"><li><a href="https://www.netacad.com/courses/networking-basics" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Cisco Networking Academy, Networking Basics</a></li><li><a href="https://learningnetwork.cisco.com/s/ccna-exam-topics" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Cisco CCNA 200-301 Exam Topics</a></li><li><a href="https://www.iso.org/standard/20269.html" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> ISO/IEC 7498-1, mô hình tham chiếu OSI</a></li></ul>
+<p class="text-slate-600 leading-relaxed">Tự học thêm: xếp các việc của một ứng dụng trên máy mình vào bảy tầng.</p>
+<button type="button" id="btn-check-answers" onclick="checkSelfTest()" class="w-full py-3 bg-rikkei-red text-white font-bold text-sm rounded-xl">Kiểm tra đáp án</button><div id="selftest-result" class="hidden mt-4 p-4 rounded-xl border border-slate-200 text-sm font-semibold text-center"></div></div></section>
+
+</article>
+</main>
+
+<script>
+function toggleMobileToc() {
+  var drawer = document.getElementById("mobile-toc-drawer");
+  if (drawer) drawer.classList.toggle("hidden");
+}
+
+window.addEventListener("scroll", function () {
+  var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var bar = document.getElementById("scroll-progress");
+  if (bar && h > 0) bar.style.width = (document.documentElement.scrollTop / h) * 100 + "%";
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var links = document.querySelectorAll(".toc-link");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.getAttribute("id");
+      links.forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+      });
+    });
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  document.querySelectorAll("article section[id]").forEach(function (s) { observer.observe(s); });
+  document.querySelectorAll("code[data-original]").forEach(function (el) { el._originalText = el.textContent; });
+  if (window.hljs) {
+    document.querySelectorAll("pre code").forEach(function (block) { hljs.highlightElement(block); });
+  }
+  if (typeof simReset === "function") simReset();
+});
+
+/* Sandbox Python chạy bằng Pyodide */
+var pyodideInstance = null;
+async function getPyodide() {
+  if (!pyodideInstance && window.loadPyodide) pyodideInstance = await window.loadPyodide();
+  return pyodideInstance;
+}
+
+async function runPythonCode(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (!editor || !output) return;
+  if (container) container.classList.remove("hidden");
+  var code = editor.innerText || editor.textContent;
+  var preludeIds = (editor.getAttribute("data-prelude") || "").split(",").filter(Boolean);
+  var prelude = preludeIds.map(function (id) {
+    var el = document.getElementById("py-prelude-" + id);
+    return el ? el.textContent : "";
+  }).join("\n");
+  output.innerText = "Đang khởi tạo trình thông dịch Python trong trình duyệt...";
+  try {
+    var pyodide = await getPyodide();
+    if (!pyodide) { output.innerText = "Không tải được trình thông dịch Python. Kiểm tra kết nối mạng."; return; }
+    var buffer = "";
+    pyodide.setStdout({ batched: function (s) { buffer += s + "\n"; } });
+    pyodide.setStderr({ batched: function (s) { buffer += "Lỗi: " + s + "\n"; } });
+    try {
+      await pyodide.runPythonAsync("import sys\nfor _k in [k for k in list(sys.modules['__main__'].__dict__) if not k.startswith('__') and k not in ('sys',)]:\n    del sys.modules['__main__'].__dict__[_k]");
+    } catch (e) {}
+    if (prelude) await pyodide.runPythonAsync(prelude);
+    await pyodide.runPythonAsync(code);
+    output.innerText = buffer.trim() || "Chạy xong, không có dòng in ra.";
+    showMatch(editorId, buffer.trim());
+  } catch (err) {
+    output.innerText = "Lỗi khi chạy:\n" + err;
+  }
+}
+
+function clearSandbox(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (editor) {
+    var orig = editor._originalText || editor.getAttribute("data-original");
+    if (orig) {
+      editor.textContent = orig;
+      editor.removeAttribute("data-highlighted");
+      if (window.hljs) hljs.highlightElement(editor);
+    }
+  }
+  if (output) output.innerText = "";
+  if (container) container.classList.add("hidden");
+}
+
+function copySandboxCode(editorId, btn) {
+  var editor = document.getElementById(editorId);
+  if (!editor || !navigator.clipboard) return;
+  navigator.clipboard.writeText(editor.innerText || editor.textContent).then(function () {
+    var old = btn.innerHTML;
+    btn.innerHTML = '<i class="ph-bold ph-check text-emerald-600 text-xs"></i> Đã chép';
+    setTimeout(function () { btn.innerHTML = old; }, 1500);
+  }).catch(function () {});
+}
+
+/* Tự kiểm tra */
+var SELFTEST_KEYS = {"q1": "B", "q2": "C"};
+function checkSelfTest() {
+  var correct = 0;
+  var total = Object.keys(SELFTEST_KEYS).length;
+  Object.keys(SELFTEST_KEYS).forEach(function (q) {
+    var chosen = document.querySelector('input[name="' + q + '"]:checked');
+    var fb = document.getElementById("feedback-" + q);
+    var ok = chosen && chosen.value === SELFTEST_KEYS[q];
+    if (ok) correct++;
+    fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+    fb.classList.add(ok ? "bg-emerald-50" : "bg-rose-50", ok ? "border-emerald-200" : "border-rose-200");
+  });
+  var res = document.getElementById("selftest-result");
+  res.classList.remove("hidden");
+  res.textContent = "Bạn trả lời đúng " + correct + "/" + total + " câu.";
+}
+
+/* So khớp kết quả chạy với kết quả mong đợi */
+function normOut(t) { return (t || "").replace(/\r/g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").trim(); }
+function showMatch(editorId, actual) {
+  var n = editorId.replace("code-", "");
+  var exp = document.getElementById("expected-" + n);
+  var badge = document.getElementById("match-" + n);
+  if (!exp || !badge) return;
+  var ok = normOut(exp.textContent) === normOut(actual);
+  badge.classList.remove("hidden", "text-emerald-700", "text-amber-700");
+  badge.classList.add(ok ? "text-emerald-700" : "text-amber-700");
+  badge.textContent = ok ? "Khớp với kết quả mong đợi." : "Chưa khớp với kết quả mong đợi. Nếu bạn đã sửa mã, bấm nút khôi phục để chạy lại mã gốc.";
+}
+
+/* Thẻ tóm tắt mở hộp thoại chi tiết */
+function openModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  document.body.classList.add("modal-open");
+  var body = d.querySelector(".ks-modal-body");
+  if (body) body.scrollTop = 0;
+}
+function closeModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.close === "function") d.close(); else d.removeAttribute("open");
+  document.body.classList.remove("modal-open");
+}
+function switchModal(fromId, toId) { closeModal(fromId); openModal(toId); }
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("dialog.ks-modal").forEach(function (d) {
+    d.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
+    d.addEventListener("click", function (e) { if (e.target === d) closeModal(d.id); });
+  });
+});
+
+/* ===== Dữ liệu mô phỏng của lesson (phần duy nhất thay đổi giữa các lesson) =====
+   nodes: các ô hiển thị theo hàng ngang; label là dòng chính, sub là dòng phụ.
+   frames: mỗi bước gồm
+     cur  - chỉ số ô đang xử lý (-1 nếu không có)
+     done - các ô đã qua
+     fail - các ô gặp sự cố (tô đỏ)
+     ok   - các ô hoàn thành (tô xanh)
+     rows - các dòng [tên, giá trị] của bảng trạng thái
+     msg  - câu giải thích của bước */
+var SIM_TITLES = { nodes: "Các tầng OSI trên PC-01 (tầng 2 và tầng 1 gộp chung một ô)", table: "Việc của tầng đang xét" };
+var SIM_NODES = [
+  { label: "Tầng 7", sub: "Application" },
+  { label: "Tầng 6", sub: "Presentation" },
+  { label: "Tầng 5", sub: "Session" },
+  { label: "Tầng 4", sub: "Transport" },
+  { label: "Tầng 3", sub: "Network" },
+  { label: "Tầng 2 và 1", sub: "Data Link, Physical" }
+];
+var SIM_DATA = {
+  web: {
+    name: "Mở trang đặt tour trên SRV-01",
+    frames: [
+      { cur: 0, done: [], rows: [["Việc", "Chị Lan mở tour.saobien.example trên PC-01"], ["Giao thức", "DNS, HTTP"], ["Tầng 7 làm gì", "đổi tên ra 192.168.10.10, tạo yêu cầu xin trang danh sách tour"]], msg: "Ở tầng 7, trình duyệt dùng DNS đổi tên tour.saobien.example ra địa chỉ 192.168.10.10, rồi dùng HTTP tạo yêu cầu xin trang danh sách tour." },
+      { cur: 1, done: [0], rows: [["Giao thức", "TLS (thường được xếp ở tầng 6)"], ["Tầng 6 làm gì", "mã hóa yêu cầu HTTP"], ["Kết quả", "trang được mở bằng HTTPS"]], msg: "Ở tầng 6, TLS mã hóa yêu cầu HTTP để người khác trên đường truyền không đọc được nội dung." },
+      { cur: 2, done: [0, 1], rows: [["Phiên", "giữa trình duyệt trên PC-01 và trang đặt tour trên SRV-01"], ["Tầng 5 làm gì", "mở phiên, giữ phiên trong lúc trao đổi, đóng khi xong"]], msg: "Ở tầng 5, một phiên trao đổi giữa trình duyệt và SRV-01 được mở và giữ cho tới khi việc trao đổi kết thúc." },
+      { cur: 3, done: [0, 1, 2], rows: [["Giao thức", "TCP"], ["Cổng nguồn", "51001 (trình duyệt trên PC-01)"], ["Cổng đích", "443 (trang đặt tour trên SRV-01)"]], msg: "Ở tầng 4, TCP ghi cổng nguồn 51001 và cổng đích 443, để SRV-01 biết dữ liệu dành cho trang đặt tour." },
+      { cur: 4, done: [0, 1, 2, 3], rows: [["IP nguồn", "192.168.10.21 (PC-01)"], ["IP đích", "192.168.10.10 (SRV-01)"], ["Tìm đường sang mạng khác", "không cần, cùng dải 192.168.10.x"]], msg: "Ở tầng 3, IP ghi địa chỉ nguồn và đích. Hai máy cùng dải 192.168.10.x của văn phòng nên không cần R-01 tìm đường." },
+      { cur: -1, done: [0, 1, 2, 3, 4], ok: [5], rows: [["MAC nguồn", "AA:00:00:00:00:01 (PC-01)"], ["MAC đích", "AA:00:00:00:00:10 (SRV-01)"], ["Tín hiệu", "điện, trên cáp đồng tới cổng 1 của SW-01"]], msg: "Ở tầng 2, dữ liệu được ghi MAC nguồn và MAC đích để đi trong LAN. Tầng 1 biến tất cả thành tín hiệu điện trên cáp tới SW-01." }
+    ]
+  },
+  print: {
+    name: "In bảng báo giá lên PRN-01",
+    frames: [
+      { cur: 0, done: [], rows: [["Việc", "Chị Lan in bảng báo giá .docx trên PC-01"], ["Tầng 7 làm gì", "ứng dụng soạn thảo tạo yêu cầu in gửi tới PRN-01 qua mạng"]], msg: "Chị Lan bấm In. Ở tầng 7, ứng dụng tạo yêu cầu in để gửi tới máy in mạng PRN-01." },
+      { cur: 1, done: [0], rows: [["Dữ liệu ban đầu", "tệp .docx"], ["Tầng 6 làm gì", "đổi sang dạng dữ liệu in mà PRN-01 đọc được"]], msg: "Máy in không đọc được định dạng .docx. Ở tầng 6, dữ liệu được đưa về dạng mà PRN-01 hiểu." },
+      { cur: 2, done: [0, 1], rows: [["Phiên", "giữa PC-01 và dịch vụ in trên PRN-01"], ["Tầng 5 làm gì", "mở phiên in, giữ tới khi gửi xong, rồi đóng"]], msg: "Ở tầng 5, một phiên in được mở giữa PC-01 và PRN-01 và đóng lại khi đã gửi xong bảng báo giá." },
+      { cur: 3, done: [0, 1, 2], rows: [["Giao thức", "TCP"], ["Cổng đích", "cổng của dịch vụ in trên PRN-01"]], msg: "Ở tầng 4, cổng đích cho PRN-01 biết dữ liệu dành cho dịch vụ in của nó." },
+      { cur: 4, done: [0, 1, 2, 3], rows: [["IP nguồn", "192.168.10.21 (PC-01)"], ["IP đích", "192.168.10.50 (PRN-01)"], ["Tìm đường sang mạng khác", "không cần, cùng dải 192.168.10.x"]], msg: "Ở tầng 3, IP đích là 192.168.10.50 của PRN-01, cùng mạng văn phòng với PC-01." },
+      { cur: -1, done: [0, 1, 2, 3, 4], ok: [5], rows: [["MAC nguồn", "AA:00:00:00:00:01 (PC-01)"], ["MAC đích", "MAC trên card mạng của PRN-01"], ["Tín hiệu", "điện, trên cáp đồng qua SW-01"]], msg: "Ở tầng 2, MAC đích là MAC trên card mạng của PRN-01. Tầng 1 đưa tín hiệu điện qua SW-01 tới máy in." }
+    ]
+  },
+  fault: {
+    name: "Tìm lỗi: cáp của PC-01 bị lỏng",
+    frames: [
+      { cur: 0, done: [], fail: [0], rows: [["Triệu chứng", "trình duyệt báo không kết nối được tour.saobien.example"], ["Tầng hiện lỗi", "7"], ["Nguyên nhân", "chưa biết"]], msg: "Lỗi hiện ra ở tầng 7 vì người dùng chỉ nhìn thấy trình duyệt. Điều đó chưa cho biết lỗi nằm ở tầng nào." },
+      { cur: 5, done: [], fail: [0], rows: [["Kiểm tra", "đèn cổng 1 trên SW-01"], ["Kết quả", "đèn tắt, cáp của PC-01 bị lỏng"], ["Tầng gây lỗi", "1"]], msg: "Kiểm tra từ tầng 1 lên: đèn cổng 1 trên SW-01 tắt. Không có tín hiệu ở tầng 1." },
+      { cur: -1, done: [1, 2, 3, 4], fail: [5], rows: [["Tầng 7 tới tầng 2", "không thể bù cho tầng 1"], ["Dữ liệu", "không ra được khỏi PC-01"]], msg: "Cài lại trình duyệt hay đổi cấu hình IP đều không giúp được, vì không có tín hiệu thì không có gì tới SW-01." },
+      { cur: -1, done: [], ok: [0, 1, 2, 3, 4, 5], rows: [["Việc làm", "cắm chặt lại cáp"], ["Đèn cổng 1", "sáng"], ["Trang đặt tour", "hiện đủ 8 tour"]], msg: "Cắm chặt lại cáp, đèn cổng sáng và trang đặt tour hiện đủ 8 tour. Lỗi được sửa đúng tầng gây ra nó." }
+    ]
+  }
+};
+
+/* ===== Bộ máy mô phỏng dùng chung (không sửa khi làm lesson khác) ===== */
+var simFrames = [];
+var simIndex = 0;
+var simTimer = null;
+
+function simEsc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function simRender() {
+  var fr = simFrames[simIndex];
+  var done = fr.done || [], fail = fr.fail || [], ok = fr.ok || [];
+  var h = "";
+  for (var i = 0; i < SIM_NODES.length; i++) {
+    var cls = "sim-cell";
+    if (fail.indexOf(i) >= 0) cls += " fail";
+    else if (ok.indexOf(i) >= 0) cls += " found";
+    else if (i === fr.cur) cls += " current";
+    else if (done.indexOf(i) >= 0) cls += " visited";
+    h += '<div class="' + cls + '">' + simEsc(SIM_NODES[i].label) + '<span class="sim-node-label">' + simEsc(SIM_NODES[i].sub || "") + "</span></div>";
+  }
+  document.getElementById("sim-nodes").innerHTML = h;
+  var r = "";
+  for (var k = 0; k < fr.rows.length; k++) {
+    r += '<tr><td class="px-3 py-2 font-semibold text-slate-700 w-2/5">' + simEsc(fr.rows[k][0]) + '</td><td class="px-3 py-2 text-slate-800">' + simEsc(fr.rows[k][1]) + "</td></tr>";
+  }
+  document.getElementById("sim-rows").innerHTML = r;
+  document.getElementById("sim-console").textContent = fr.msg;
+  document.getElementById("sim-badge").textContent = "Bước " + simIndex + "/" + (simFrames.length - 1);
+}
+
+function simStep(delta) {
+  var next = simIndex + delta;
+  if (next < 0 || next >= simFrames.length) { simStop(); return; }
+  simIndex = next;
+  simRender();
+  if (simIndex === simFrames.length - 1) simStop();
+}
+
+function simStop() {
+  if (simTimer) { clearInterval(simTimer); simTimer = null; }
+  var btn = document.getElementById("sim-btn-auto");
+  if (btn) btn.innerHTML = '<i class="ph-bold ph-play"></i> Tự động chạy';
+}
+
+function simToggleAuto() {
+  if (simTimer) { simStop(); return; }
+  if (simIndex >= simFrames.length - 1) { simIndex = 0; simRender(); }
+  var ms = parseInt(document.getElementById("sim-speed").value, 10);
+  simTimer = setInterval(function () { simStep(1); }, ms);
+  document.getElementById("sim-btn-auto").innerHTML = '<i class="ph-bold ph-pause"></i> Tạm dừng';
+}
+
+function simSetSpeed() { if (simTimer) { simStop(); simToggleAuto(); } }
+
+var simReady = false;
+
+function simInit() {
+  if (simReady) return;
+  var sel = document.getElementById("sim-op");
+  var o = "";
+  for (var key in SIM_DATA) o += '<option value="' + key + '">' + simEsc(SIM_DATA[key].name) + "</option>";
+  sel.innerHTML = o;
+  document.getElementById("sim-nodes-title").textContent = SIM_TITLES.nodes;
+  document.getElementById("sim-table-title").textContent = SIM_TITLES.table;
+  simReady = true;
+}
+
+/* Trang gọi simReset() khi tải xong (ks26_page.js). */
+function simReset() {
+  simInit();
+  simStop();
+  simFrames = SIM_DATA[document.getElementById("sim-op").value].frames;
+  simIndex = 0;
+  simRender();
+}
+</script>
+</body>
+</html>

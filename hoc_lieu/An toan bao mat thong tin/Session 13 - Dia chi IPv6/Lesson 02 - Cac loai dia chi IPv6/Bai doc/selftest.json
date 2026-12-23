@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "RS (router solicitation) dùng để tìm router nên gửi tới ff02::2, nhóm multicast mọi router. ff02::1 là nhóm mọi nút, router dùng khi gửi RA cho mọi máy."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Với SLAAC, RA cho prefix /64 để máy tự tạo GUA, nhưng không có máy chủ DHCPv6 nên máy không nhận được thông tin DNS; DNS phải đặt tay hoặc dùng SLAAC + DHCPv6."
+  }
+}

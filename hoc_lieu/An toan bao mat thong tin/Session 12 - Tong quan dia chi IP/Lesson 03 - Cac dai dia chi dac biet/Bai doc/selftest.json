@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Địa chỉ 169.254.80.9 thuộc dải APIPA 169.254.0.0/16. Máy tự gán địa chỉ trong dải này khi không nhận được địa chỉ từ máy chủ DHCP. Loopback là 127.0.0.0/8, multicast là 224.0.0.0/4."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Mỗi router giảm TTL đi 1 trước khi chuyển tiếp: 128 - 3 = 125. Máy đích không chuyển tiếp nên không giảm TTL thêm."
+  }
+}

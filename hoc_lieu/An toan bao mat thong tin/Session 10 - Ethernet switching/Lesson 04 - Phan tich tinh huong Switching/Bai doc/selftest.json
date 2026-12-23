@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Frame 1 đi vào SW-02 qua cổng uplink Gi0/1 nên SW-02 học MAC nguồn AA:00:00:00:00:01 của PC-01 ở Gi0/1. SW-02 chưa học PC-09 vì PC-09 chưa gửi frame."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "PC-11 và PC-09 cùng nằm sau SW-02. SW-02 biết AA:00:00:00:00:09 ở Fa0/1 nên forwarding ra Fa0/1; frame không đi qua Gi0/1 nên SW-01 không thấy."
+  }
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="PC-05 dùng lần lượt DHCP với R-01, DNS với SRV-01 rồi HTTPS tới SRV-01" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="712" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- PC-05 -->
+  <rect x="64" y="70" width="140" height="310" rx="12" fill="#171719"/>
+  <text x="134" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">PC-05</text>
+  <text x="134" y="234" text-anchor="middle" font-size="12" fill="#f7f4f3">vừa cắm mạng</text>
+  <text x="134" y="252" text-anchor="middle" font-size="12" fill="#f7f4f3">chưa có IP</text>
+
+  <!-- Ba đường theo thứ tự -->
+  <g stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M204 105 L548 105" stroke="#be111c"/>
+    <path d="M204 225 L548 225" stroke="#be111c"/>
+    <path d="M204 345 L548 345" stroke="#15803d"/>
+  </g>
+  <polygon points="560,105 544,97 544,113" fill="#be111c"/>
+  <polygon points="560,225 544,217 544,233" fill="#be111c"/>
+  <polygon points="560,345 544,337 544,353" fill="#15803d"/>
+
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <text x="380" y="92" fill="#be111c">1. DHCP, UDP 67/68</text>
+    <text x="380" y="212" fill="#be111c">2. DNS, UDP 53</text>
+    <text x="380" y="332" fill="#15803d">3. HTTPS, TCP 443</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#57534e">
+    <text x="380" y="128">nhận IP 10.20.0.105 và máy chủ DNS</text>
+    <text x="380" y="248">tour.saobien.example là 10.20.2.200</text>
+    <text x="380" y="368">bắt tay ba bước, mở trang đặt tour</text>
+  </g>
+
+  <!-- Ba máy phục vụ -->
+  <g text-anchor="middle">
+    <rect x="564" y="72" width="172" height="66" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="650" y="100" font-size="15" font-weight="700" fill="#171719">R-01</text>
+    <text x="650" y="122" font-size="12" fill="#57534e">máy chủ DHCP</text>
+    <rect x="564" y="192" width="172" height="66" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="650" y="220" font-size="15" font-weight="700" fill="#171719">SRV-01</text>
+    <text x="650" y="242" font-size="12" fill="#57534e">máy chủ DNS nội bộ</text>
+    <rect x="564" y="312" width="172" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+    <text x="650" y="340" font-size="15" font-weight="700" fill="#171719">SRV-01</text>
+    <text x="650" y="362" font-size="12" fill="#15803d">Nginx, trang đặt tour</text>
+  </g>
+</svg>

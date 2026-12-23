@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="R-01 có tuyến đi tới DN-NV, R-02 thiếu tuyến về HN-NV nên ping không thành công" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- dây nối -->
+  <g stroke="#171719" stroke-width="4" fill="none">
+    <path d="M190 225 L250 225"/>
+    <path d="M370 225 L430 225"/>
+    <path d="M550 225 L610 225"/>
+  </g>
+  <text x="400" y="250" text-anchor="middle" font-size="12" fill="#57534e">WAN</text>
+
+  <!-- mạng LAN -->
+  <rect x="44" y="190" width="146" height="70" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="117" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">HN-NV</text>
+  <text x="117" y="242" text-anchor="middle" font-size="12" fill="#57534e">10.20.0.0/23</text>
+  <rect x="610" y="190" width="146" height="70" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="683" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">DN-NV</text>
+  <text x="683" y="242" text-anchor="middle" font-size="12" fill="#57534e">10.20.2.0/25</text>
+
+  <!-- router -->
+  <rect x="250" y="185" width="120" height="80" rx="10" fill="#171719"/>
+  <text x="310" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">R-01</text>
+  <text x="310" y="242" text-anchor="middle" font-size="12" fill="#f7f4f3">g0/0 .225</text>
+  <rect x="430" y="185" width="120" height="80" rx="10" fill="#171719"/>
+  <text x="490" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">R-02</text>
+  <text x="490" y="242" text-anchor="middle" font-size="12" fill="#f7f4f3">g0/0 .226</text>
+
+  <!-- tuyến đi -->
+  <path d="M130 160 L660 160" stroke="#15803d" stroke-width="4" fill="none"/>
+  <path d="M660 150 L676 160 L660 170 Z" fill="#15803d"/>
+  <text x="400" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Tuyến đi trên R-01: có</text>
+  <text x="400" y="134" text-anchor="middle" font-size="13" fill="#171719" font-family="Consolas, monospace">S 10.20.2.0/25 via 10.20.2.226</text>
+
+  <!-- tuyến về -->
+  <path d="M670 290 L140 290" stroke="#be111c" stroke-width="4" fill="none" stroke-dasharray="10 8"/>
+  <path d="M140 280 L124 290 L140 300 Z" fill="#be111c"/>
+  <text x="400" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#be111c">Tuyến về trên R-02: thiếu</text>
+  <text x="400" y="346" text-anchor="middle" font-size="13" fill="#171719">Không có tuyến tới 10.20.0.0/23, gói trả lời bị hủy</text>
+
+  <!-- kết quả ping -->
+  <rect x="250" y="368" width="300" height="38" rx="8" fill="#171719"/>
+  <text x="400" y="393" text-anchor="middle" font-size="14" fill="#ffffff" font-family="Consolas, monospace">Kết quả ping: .....</text>
+</svg>

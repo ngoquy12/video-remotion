@@ -1,0 +1,2154 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bài giảng trên lớp An toàn bảo mật thông tin Session 01: tổng quan về mạng máy tính qua ví dụ nhà sách Trang Vàng" />
+    <title>An toàn bảo mật thông tin · Session 01 · Tổng quan về mạng máy tính</title>
+    <link rel="icon" href="https://qldt.rikkei.edu.vn/re-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+      :root {
+        --bg: #fffdfc;
+        --panel: #f7f4f3;
+        --panel-2: #fbe9e8;
+        --red: #be111c;
+        --red-dim: rgba(189, 21, 21, 0.14);
+        --amber: #a86500;
+        --green: #19704a;
+        --blue: #315b8a;
+        --ink: #171719;
+        --text: #202024;
+        --sub: #706b70;
+        --line: #e7dfde;
+        --white: #ffffff;
+        --shadow: 0 18px 50px rgba(35, 21, 20, 0.08);
+        --hover-shadow: 0 22px 54px rgba(73, 19, 18, 0.16);
+        --hover-ring: 0 0 0 3px rgba(189, 21, 21, 0.1);
+        --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-snap-type: y mandatory;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, sans-serif;
+        overflow-x: hidden;
+      }
+      button,
+      a {
+        font: inherit;
+      }
+      ::selection {
+        background: var(--red);
+        color: #fff;
+      }
+      .display {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      #progress {
+        position: fixed;
+        inset: 0 auto auto 0;
+        width: 0;
+        height: 3px;
+        background: var(--red);
+        z-index: 100;
+      }
+      .brandmark {
+        position: fixed;
+        top: 21px;
+        left: 24px;
+        z-index: 90;
+        color: var(--sub);
+        font:
+          500 11px/1 'JetBrains Mono',
+          monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .brandmark span {
+        color: var(--red);
+      }
+      .counter {
+        position: fixed;
+        left: 24px;
+        bottom: 22px;
+        z-index: 90;
+        color: var(--sub);
+        font:
+          500 12px/1 'JetBrains Mono',
+          monospace;
+      }
+      .counter b {
+        color: var(--red);
+      }
+      .navdots {
+        position: fixed;
+        right: 21px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+      }
+      .navdots button {
+        width: 6px;
+        height: 6px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--line);
+        cursor: pointer;
+        transition: 0.25s ease;
+      }
+      .navdots button:hover {
+        background: var(--red);
+        transform: scale(1.45);
+      }
+      .navdots button.active {
+        width: 9px;
+        height: 9px;
+        background: var(--red);
+        box-shadow: 0 0 0 4px var(--red-dim);
+      }
+      .navbtns {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 90;
+        display: flex;
+        gap: 8px;
+      }
+      .navbtns button {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+      .navbtns button:hover {
+        color: var(--red);
+        border-color: var(--red);
+        transform: translateY(-2px);
+      }
+
+      .slide {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 8vh 9vw;
+        border-bottom: 1px solid var(--line);
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        overflow: hidden;
+      }
+      .slide::after {
+        content: attr(data-chapter);
+        position: absolute;
+        right: 5vw;
+        bottom: 5vh;
+        color: rgba(23, 23, 25, 0.035);
+        font:
+          700 clamp(70px, 11vw, 170px)/0.8 'Space Grotesk',
+          sans-serif;
+        letter-spacing: -0.06em;
+        pointer-events: none;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        color: var(--red);
+        font:
+          600 11px/1.4 'JetBrains Mono',
+          monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .eyebrow .dash {
+        width: 23px;
+        height: 1px;
+        background: var(--red);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .slide-title {
+        max-width: 760px;
+        margin-bottom: 30px;
+        font-size: clamp(30px, 4vw, 54px);
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+      }
+      .lead {
+        max-width: 760px;
+        color: var(--sub);
+        font-size: clamp(15px, 1.5vw, 19px);
+        line-height: 1.65;
+      }
+      .accent {
+        color: var(--red);
+      }
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        align-items: center;
+        gap: clamp(34px, 5vw, 72px);
+        width: 100%;
+      }
+      .diagram-panel {
+        position: relative;
+        min-height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--panel);
+        transition: 0.35s ease;
+      }
+      .diagram-panel:hover {
+        border-color: rgba(189, 21, 21, 0.28);
+        box-shadow: var(--shadow);
+        transform: translateY(-3px);
+      }
+      .diagram-tag {
+        position: absolute;
+        top: 16px;
+        left: 19px;
+        color: var(--sub);
+        font:
+          500 10px/1 'JetBrains Mono',
+          monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .diagram-panel svg {
+        width: 100%;
+        height: 100%;
+        min-height: 280px;
+        overflow: visible;
+      }
+      .topic-list {
+        list-style: none;
+      }
+      .topic-list li {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        align-items: center;
+        gap: 15px;
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--line);
+        border-radius: 9px;
+        transition: 0.25s ease;
+      }
+      .topic-list li:hover {
+        padding-left: 19px;
+        border-bottom-color: transparent;
+        background: var(--panel);
+      }
+      .topic-list .idx,
+      .topic-list .item-icon {
+        width: 42px;
+        height: 42px;
+        display: inline-grid;
+        place-items: center;
+        align-self: center;
+        flex-shrink: 0;
+        border: 1px solid rgba(192, 0, 0, 0.2);
+        border-radius: 50%;
+        color: var(--red);
+        background: var(--panel-2);
+        font:
+          700 14px/1 'JetBrains Mono',
+          monospace;
+        transition: 0.25s ease;
+      }
+      .topic-list li:hover .idx,
+      .topic-list li:hover .item-icon {
+        color: #fff;
+        border-color: var(--red);
+        background: var(--red);
+        transform: scale(1.06);
+      }
+      .topic-list .idx svg,
+      .topic-list .item-icon svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+      }
+      .topic-list h3 {
+        margin-bottom: 4px;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .topic-list p {
+        color: var(--sub);
+        font-size: 13px;
+        line-height: 1.52;
+      }
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 24px;
+      }
+      .chip {
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--sub);
+        background: #fff;
+        font:
+          500 11px/1.2 'JetBrains Mono',
+          monospace;
+        transition: 0.25s ease;
+      }
+      .chip:hover {
+        color: var(--red);
+        border-color: var(--red);
+        background: var(--panel-2);
+        transform: translateY(-2px);
+      }
+
+      #hero {
+        align-items: center;
+        justify-content: center;
+        padding-top: 5vh;
+        padding-bottom: 5vh;
+        text-align: center;
+      }
+      #hero::before {
+        content: '';
+        position: absolute;
+        width: min(620px, 72vw);
+        aspect-ratio: 1;
+        top: 59%;
+        left: 50%;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.5;
+      }
+      .hero-kicker {
+        position: relative;
+      }
+      .hero-title {
+        position: relative;
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto 16px;
+        font-size: clamp(42px, 6.3vw, 80px);
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+      .hero-sub {
+        position: relative;
+        max-width: 700px;
+        margin: 0 auto 18px;
+        color: var(--sub);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      #hero-svg {
+        position: relative;
+        display: block;
+        width: min(820px, 90vw);
+        height: clamp(205px, 25vh, 250px);
+        margin: 0 auto;
+      }
+      .hero-meta {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        gap: 45px;
+        margin-top: 8px;
+        color: var(--sub);
+        font:
+          500 11px/1.4 'JetBrains Mono',
+          monospace;
+        text-transform: uppercase;
+      }
+      .hero-meta b {
+        display: block;
+        color: var(--ink);
+        font:
+          700 21px/1.2 'Space Grotesk',
+          sans-serif;
+      }
+
+      .agenda-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 36px;
+      }
+      .agenda-card {
+        position: relative;
+        min-height: 220px;
+        padding: 24px 22px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+        overflow: hidden;
+        transition: 0.3s ease;
+      }
+      .agenda-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--red);
+        box-shadow: var(--shadow);
+      }
+      .agenda-card .num {
+        color: var(--red);
+        font:
+          600 12px/1 'JetBrains Mono',
+          monospace;
+      }
+      .agenda-card h3 {
+        margin: 50px 0 8px;
+        font-size: 21px;
+        line-height: 1.18;
+      }
+      .agenda-card p {
+        color: var(--sub);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .agenda-card::after {
+        content: '';
+        position: absolute;
+        top: -32px;
+        right: -32px;
+        width: 95px;
+        height: 95px;
+        border: 18px solid var(--red-dim);
+        border-radius: 50%;
+      }
+
+      .quote {
+        margin-bottom: 28px;
+        font:
+          600 clamp(25px, 3vw, 40px)/1.22 'Space Grotesk',
+          sans-serif;
+        letter-spacing: -0.025em;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .compare-card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: #fff;
+      }
+      .compare-card small {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--sub);
+        font:
+          500 10px/1 'JetBrains Mono',
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .compare-card strong {
+        display: block;
+        margin-bottom: 8px;
+        font:
+          600 18px/1.25 'Space Grotesk',
+          sans-serif;
+      }
+      .compare-card p {
+        color: var(--sub);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .compare-card.hot {
+        color: #fff;
+        border-color: var(--red);
+        background: var(--red);
+      }
+      .compare-card.hot small,
+      .compare-card.hot p {
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .benefit {
+        min-height: 165px;
+        padding: 23px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+        transition: 0.3s ease;
+      }
+      .benefit:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+      }
+      .benefit .icon {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 25px;
+        border-radius: 9px;
+        color: var(--red);
+        background: var(--panel-2);
+        font:
+          600 14px/1 'JetBrains Mono',
+          monospace;
+      }
+      .benefit h3 {
+        margin-bottom: 7px;
+        font-size: 17px;
+      }
+      .benefit p {
+        color: var(--sub);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .risk-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 34px;
+      }
+      .risk {
+        position: relative;
+        min-height: 255px;
+        padding: 26px;
+        border-top: 3px solid var(--red);
+        background: var(--panel);
+      }
+      .risk .risk-no {
+        color: var(--red);
+        font:
+          600 12px/1 'JetBrains Mono',
+          monospace;
+      }
+      .risk h3 {
+        margin: 52px 0 10px;
+        font-size: 22px;
+        line-height: 1.15;
+      }
+      .risk p {
+        color: var(--sub);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .mitigation {
+        display: inline-block;
+        margin-top: 15px;
+        color: var(--green);
+        font:
+          600 11px/1.4 'JetBrains Mono',
+          monospace;
+      }
+
+      .route-formula {
+        display: grid;
+        grid-template-columns: repeat(7, auto);
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        margin: 38px 0 24px;
+      }
+      .formula-box {
+        min-width: 150px;
+        padding: 26px 19px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        text-align: center;
+        background: #fff;
+      }
+      .formula-box b {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--red);
+        font:
+          600 18px/1 'Space Grotesk',
+          sans-serif;
+      }
+      .formula-box span {
+        color: var(--sub);
+        font-size: 12px;
+      }
+      .operator {
+        color: var(--red);
+        font:
+          500 25px/1 'JetBrains Mono',
+          monospace;
+      }
+
+      .code-layout {
+        display: grid;
+        grid-template-columns: 0.94fr 1.06fr;
+        align-items: center;
+        gap: clamp(32px, 5vw, 70px);
+      }
+      .code-window {
+        border-radius: 15px;
+        background: var(--ink);
+        box-shadow: 0 24px 55px rgba(23, 23, 25, 0.15);
+        overflow: hidden;
+      }
+      .code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 17px;
+        border-bottom: 1px solid #323238;
+        color: #aaa8ad;
+        font:
+          500 10px/1 'JetBrains Mono',
+          monospace;
+      }
+      .code-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .code-dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #45454b;
+      }
+      pre {
+        padding: 21px 23px 24px;
+        color: #eeeef0;
+        font:
+          500 clamp(11px, 1.1vw, 14px)/1.7 'JetBrains Mono',
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      pre.java-code {
+        tab-size: 4;
+        white-space: pre;
+        overflow-x: auto;
+        overflow-wrap: normal;
+      }
+      .c-key {
+        color: #ff8c8c;
+      }
+      .c-val {
+        color: #a9d6b9;
+      }
+      .c-note {
+        color: #8d8d95;
+      }
+      .callout {
+        margin-top: 20px;
+        padding: 16px 18px;
+        border-left: 3px solid var(--red);
+        color: var(--sub);
+        background: var(--panel);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .callout b {
+        color: var(--text);
+      }
+
+      .pipeline {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        margin-top: 40px;
+      }
+      .pipe-step {
+        min-height: 150px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: #fff;
+      }
+      .pipe-step.core {
+        color: #fff;
+        border-color: var(--red);
+        background: var(--red);
+      }
+      .pipe-step .step {
+        color: var(--red);
+        font:
+          600 11px/1 'JetBrains Mono',
+          monospace;
+      }
+      .pipe-step.core .step {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .pipe-step h3 {
+        font-size: 18px;
+      }
+      .pipe-step p {
+        color: var(--sub);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .pipe-step.core p {
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .arrow {
+        color: var(--red);
+        font:
+          500 23px/1 'JetBrains Mono',
+          monospace;
+      }
+
+      .filter-stack {
+        max-width: 940px;
+        margin-top: 32px;
+      }
+      .filter-row {
+        display: grid;
+        grid-template-columns: 190px 1fr 105px;
+        align-items: center;
+        gap: 22px;
+        padding: 17px 20px;
+        border-bottom: 1px solid var(--line);
+        transition: 0.25s ease;
+      }
+      .filter-row:hover {
+        padding-left: 28px;
+        border-radius: 10px;
+        border-bottom-color: transparent;
+        background: var(--panel);
+      }
+      .filter-row b {
+        font:
+          600 14px/1.3 'JetBrains Mono',
+          monospace;
+      }
+      .filter-row p {
+        color: var(--sub);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .phase {
+        justify-self: end;
+        padding: 5px 8px;
+        border-radius: 5px;
+        color: var(--red);
+        background: var(--panel-2);
+        font:
+          600 10px/1 'JetBrains Mono',
+          monospace;
+        text-transform: uppercase;
+      }
+
+      .dynamic-layout {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        gap: 60px;
+      }
+      .dynamic-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 27px;
+      }
+      .dynamic-item {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 13px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .dynamic-item .check {
+        width: 25px;
+        height: 25px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: var(--green);
+        font-size: 12px;
+      }
+      .dynamic-item h3 {
+        margin-bottom: 4px;
+        font-size: 16px;
+      }
+      .dynamic-item p {
+        color: var(--sub);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin: 36px 0;
+      }
+      .summary-card {
+        padding: 25px 20px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: #fff;
+      }
+      .summary-card .s-num {
+        margin-bottom: 38px;
+        color: var(--red);
+        font:
+          600 12px/1 'JetBrains Mono',
+          monospace;
+      }
+      .summary-card h3 {
+        margin-bottom: 8px;
+        font-size: 18px;
+      }
+      .summary-card p {
+        color: var(--sub);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      #outro {
+        align-items: center;
+        text-align: center;
+      }
+      .outro-mark {
+        width: 72px;
+        height: 72px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 25px;
+        border-radius: 20px;
+        color: #fff;
+        background: var(--red);
+        font:
+          700 26px/1 'JetBrains Mono',
+          monospace;
+        transform: rotate(-4deg);
+      }
+      .outro-title {
+        max-width: 900px;
+        margin-bottom: 18px;
+        font-size: clamp(38px, 5.5vw, 74px);
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+      .source-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .source-links a {
+        color: var(--sub);
+        font:
+          500 11px/1.4 'JetBrains Mono',
+          monospace;
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .source-links a:hover {
+        color: var(--red);
+        border-color: var(--red);
+      }
+      .hint {
+        position: absolute;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        color: var(--sub);
+        font:
+          500 10px/1 'JetBrains Mono',
+          monospace;
+        letter-spacing: 0.08em;
+      }
+
+      /* Hover system: đủ rõ khi trình chiếu, không làm xô lệch bố cục. */
+      .agenda-card,
+      .compare-card,
+      .benefit,
+      .risk,
+      .formula-box,
+      .code-window,
+      .callout,
+      .pipe-step,
+      .filter-row,
+      .dynamic-item,
+      .summary-card {
+        transition:
+          transform 0.32s var(--hover-ease),
+          border-color 0.25s ease,
+          background-color 0.25s ease,
+          box-shadow 0.32s var(--hover-ease);
+      }
+      .agenda-card h3,
+      .compare-card strong,
+      .benefit h3,
+      .risk h3,
+      .formula-box b,
+      .pipe-step h3,
+      .filter-row b,
+      .dynamic-item h3,
+      .summary-card h3,
+      .diagram-tag,
+      .benefit .icon,
+      .phase {
+        transition:
+          color 0.25s ease,
+          background-color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.32s var(--hover-ease),
+          box-shadow 0.25s ease;
+      }
+      .agenda-card::after,
+      .dynamic-item .check,
+      .code-head,
+      .code-dots i,
+      .source-links a {
+        transition: all 0.28s var(--hover-ease);
+      }
+      .compare-card,
+      .risk,
+      .formula-box,
+      .pipe-step,
+      .dynamic-item,
+      .summary-card,
+      .code-window,
+      .callout {
+        cursor: default;
+      }
+      .dynamic-item {
+        padding-right: 12px;
+        padding-left: 12px;
+        border-radius: 11px;
+      }
+      .diagram-panel svg g {
+        cursor: pointer;
+      }
+      .diagram-panel svg g rect,
+      .diagram-panel svg g circle,
+      .diagram-panel svg g path,
+      .diagram-panel svg g text {
+        transition:
+          filter 0.25s ease,
+          stroke-width 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .navdots button:hover {
+          box-shadow: 0 0 0 5px var(--red-dim);
+          transform: scale(1.7);
+        }
+        .navbtns button:hover {
+          color: #fff;
+          border-color: var(--red);
+          background: var(--red);
+          box-shadow: 0 9px 22px rgba(189, 21, 21, 0.24);
+          transform: translateY(-4px) scale(1.06);
+        }
+
+        .topic-list li:hover {
+          padding-left: 12px;
+          border-bottom-color: rgba(189, 21, 21, 0.18);
+          background: linear-gradient(90deg, var(--panel-2), rgba(255, 255, 255, 0.72));
+          box-shadow: 0 10px 28px rgba(73, 19, 18, 0.1);
+          transform: translateX(8px) scale(1.01);
+        }
+        .topic-list li:hover h3 {
+          color: var(--red);
+        }
+        .topic-list li:hover .idx,
+        .topic-list li:hover .item-icon {
+          box-shadow: 0 8px 18px rgba(189, 21, 21, 0.24);
+          transform: scale(1.12) rotate(-4deg);
+        }
+
+        .diagram-panel:hover {
+          border-color: rgba(189, 21, 21, 0.48);
+          background: linear-gradient(
+            145deg,
+            #fff 0%,
+            var(--panel) 58%,
+            var(--panel-2) 145%
+          );
+          box-shadow: var(--hover-shadow), var(--hover-ring);
+          transform: translateY(-6px) scale(1.01);
+        }
+        .diagram-panel:hover .diagram-tag {
+          padding: 6px 9px;
+          border-radius: 999px;
+          color: #fff;
+          background: var(--red);
+          box-shadow: 0 7px 16px rgba(189, 21, 21, 0.2);
+          transform: translate(-4px, -4px);
+        }
+        .diagram-panel svg g:hover rect,
+        .diagram-panel svg g:hover circle,
+        .diagram-panel svg g:hover path {
+          filter: drop-shadow(0 5px 7px rgba(189, 21, 21, 0.24));
+          stroke-width: 2.2;
+        }
+        .diagram-panel svg g:hover text {
+          filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.9));
+        }
+
+        .agenda-card:hover,
+        .benefit:hover,
+        .risk:hover,
+        .formula-box:hover,
+        .pipe-step:hover,
+        .summary-card:hover {
+          border-color: rgba(189, 21, 21, 0.55);
+          background: linear-gradient(145deg, #fff 42%, var(--panel-2) 145%);
+          box-shadow: var(--hover-shadow), var(--hover-ring);
+          transform: translateY(-8px) scale(1.018);
+        }
+        .agenda-card:hover h3,
+        .benefit:hover h3,
+        .risk:hover h3,
+        .formula-box:hover b,
+        .pipe-step:hover h3,
+        .summary-card:hover h3 {
+          color: var(--red);
+        }
+        .pipe-step.core:hover {
+          color: #fff;
+          border-color: #910e0e;
+          background: #a91010;
+          box-shadow:
+            0 22px 54px rgba(104, 8, 8, 0.24),
+            0 0 0 3px rgba(189, 21, 21, 0.13);
+        }
+        .pipe-step.core:hover h3 {
+          color: #fff;
+        }
+        .agenda-card:hover::after {
+          border-color: rgba(189, 21, 21, 0.25);
+          transform: scale(1.18);
+        }
+        .benefit:hover .icon {
+          color: #fff;
+          background: var(--red);
+          box-shadow: 0 10px 22px rgba(189, 21, 21, 0.25);
+          transform: scale(1.16) rotate(-6deg);
+        }
+        .risk:hover .risk-no,
+        .summary-card:hover .s-num {
+          color: var(--red);
+          text-shadow: 0 0 18px rgba(189, 21, 21, 0.35);
+        }
+        .compare-card:hover {
+          border-color: rgba(189, 21, 21, 0.55);
+          background: var(--panel-2);
+          box-shadow: var(--hover-shadow), var(--hover-ring);
+          transform: translateY(-6px) scale(1.015);
+        }
+        .compare-card:hover strong {
+          color: var(--red);
+        }
+        .compare-card.hot:hover {
+          color: #fff;
+          border-color: #910e0e;
+          background: #a91010;
+        }
+        .compare-card.hot:hover strong {
+          color: #fff;
+        }
+
+        .code-window:hover {
+          box-shadow:
+            0 28px 64px rgba(23, 23, 25, 0.24),
+            0 0 0 3px rgba(189, 21, 21, 0.13);
+          transform: translateY(-6px) scale(1.008);
+        }
+        .code-window:hover .code-head {
+          color: #fff;
+          background: #222225;
+        }
+        .code-window:hover .code-dots i:nth-child(1) {
+          background: #ff625c;
+        }
+        .code-window:hover .code-dots i:nth-child(2) {
+          background: #ffbd44;
+        }
+        .code-window:hover .code-dots i:nth-child(3) {
+          background: #00ca4e;
+        }
+        .callout:hover {
+          color: var(--text);
+          background: var(--panel-2);
+          box-shadow: 0 10px 26px rgba(73, 19, 18, 0.1);
+          transform: translateX(7px);
+        }
+        .filter-row:hover,
+        .dynamic-item:hover {
+          padding-left: 20px;
+          border-bottom-color: rgba(189, 21, 21, 0.18);
+          background: linear-gradient(90deg, var(--panel-2), rgba(255, 255, 255, 0.72));
+          box-shadow: 0 10px 26px rgba(73, 19, 18, 0.09);
+          transform: translateX(7px);
+        }
+        .filter-row:hover b,
+        .dynamic-item:hover h3 {
+          color: var(--red);
+        }
+        .filter-row:hover .phase {
+          color: #fff;
+          background: var(--red);
+          box-shadow: 0 7px 16px rgba(189, 21, 21, 0.2);
+          transform: scale(1.08);
+        }
+        .dynamic-item:hover .check {
+          box-shadow: 0 0 0 5px rgba(25, 112, 74, 0.14);
+          transform: scale(1.12);
+        }
+        .chip:hover {
+          color: #fff;
+          border-color: var(--red);
+          background: var(--red);
+          box-shadow: 0 8px 18px rgba(189, 21, 21, 0.2);
+          transform: translateY(-4px) scale(1.05);
+        }
+        .source-links a:hover {
+          color: var(--red);
+          border-color: var(--red);
+          text-shadow: 0 0 16px rgba(189, 21, 21, 0.2);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .content-grid,
+        .code-layout,
+        .dynamic-layout {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .diagram-panel {
+          min-height: 285px;
+        }
+        .agenda-grid,
+        .summary-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .route-formula {
+          grid-template-columns: 1fr;
+        }
+        .operator {
+          transform: rotate(90deg);
+          justify-self: center;
+        }
+        .pipeline {
+          grid-template-columns: 1fr;
+        }
+        .pipeline .arrow {
+          transform: rotate(90deg);
+          justify-self: center;
+        }
+        .slide {
+          height: auto;
+          min-height: 100vh;
+          padding: 10vh 8vw;
+        }
+        html {
+          scroll-snap-type: none;
+        }
+      }
+      @media (max-width: 620px) {
+        .brandmark,
+        .counter,
+        .navdots,
+        .navbtns {
+          display: none;
+        }
+        .agenda-grid,
+        .benefit-grid,
+        .risk-grid,
+        .compare,
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+        .filter-row {
+          grid-template-columns: 1fr;
+          gap: 7px;
+        }
+        .phase {
+          justify-self: start;
+        }
+        .hero-meta {
+          gap: 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+    <style>
+      /* ===== Bổ sung cho IT-301 Session 01 (giữ hệ thiết kế của mẫu) ===== */
+      :root {
+        --red: #be111c;
+        --red-dim: rgba(190, 17, 28, 0.14);
+      }
+      .brandmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        top: 16px;
+      }
+      .brandmark img {
+        height: 26px;
+        width: auto;
+        display: block;
+      }
+      .brandmark .sep {
+        width: 1px;
+        height: 16px;
+        background: var(--line);
+      }
+      .topic-list h3 { font-size: 17px; }
+      .topic-list p, .compare-card p, .benefit p, .risk p, .agenda-card p, .summary-card p, .filter-row p, .pipe-step p { font-size: 14px; }
+      .lead { font-size: clamp(16px, 1.45vw, 19px); }
+      .callout { font-size: 14px; }
+      .kw {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.92em;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: var(--panel-2);
+        color: var(--red);
+      }
+      .big-num {
+        display: block;
+        margin: 6px 0 4px;
+        font: 700 clamp(28px, 3.2vw, 44px)/1 'Space Grotesk', sans-serif;
+        letter-spacing: -0.03em;
+      }
+      .compare-card.hot .big-num { color: #fff; }
+      .compare-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 30px;
+      }
+      .compare-3 .compare-card { min-height: 190px; }
+      .rule-row {
+        display: grid;
+        grid-template-columns: 220px 60px 1fr;
+        align-items: center;
+        gap: 18px;
+        padding: 11px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .rule-row .expr {
+        font: 600 20px/1.2 'JetBrains Mono', monospace;
+      }
+      .rule-row .expr s { color: var(--sub); opacity: 0.7; }
+      .rule-row .to { color: var(--red); font: 500 22px/1 'JetBrains Mono', monospace; }
+      .rule-row .res { font: 700 20px/1.2 'JetBrains Mono', monospace; color: var(--red); }
+      .rule-row .why { display: block; margin-top: 4px; color: var(--sub); font: 400 13px/1.45 Inter, sans-serif; }
+      .formula-box b.mono-b { font-family: 'JetBrains Mono', monospace; font-size: 17px; }
+      .route-formula.five { grid-template-columns: repeat(7, auto); }
+      .mini-table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; }
+      .mini-table th { text-align: left; padding: 10px 12px; color: var(--sub); font: 600 11px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+      .mini-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; }
+      .mini-table td.up { color: var(--red); font-weight: 700; }
+      .mini-table td.ok { color: var(--green); font-weight: 700; }
+      .diagram-panel { min-height: 330px; }
+      @media (max-width: 980px) {
+        .compare-3 { grid-template-columns: 1fr; }
+        .rule-row { grid-template-columns: 1fr; gap: 6px; }
+      }
+      .def {
+        margin-top: 18px;
+        padding: 16px 20px;
+        border-left: 3px solid var(--red);
+        border-radius: 0 12px 12px 0;
+        background: var(--panel);
+      }
+      .def .lbl {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--red);
+        font: 600 11px/1 'JetBrains Mono', monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .def p { margin: 0; color: var(--ink); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.55; }
+      .def p + p { margin-top: 6px; }
+      .part-tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--panel-2);
+        color: var(--red);
+        font: 600 10px/1.6 'JetBrains Mono', monospace;
+        letter-spacing: 0.08em;
+      }
+      .mini-table td.txt { font-family: Inter, sans-serif; }
+      .mini-table.tight td { padding: 9px 12px; }
+      .pipeline .pipe-step { min-height: 170px; }
+      .pipeline .pipe-step code { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+      .two-code { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+      .two-code .code-window pre { font-size: 12.5px; }
+      .count-note { display: block; margin-top: 10px; font: 600 13px/1.4 'JetBrains Mono', monospace; color: var(--red); }
+      .count-note.ok { color: var(--green); }
+      @media (max-width: 980px) { .two-code { grid-template-columns: 1fr; } }
+      .ex-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--red);
+        color: #fff;
+        font: 600 10.5px/1.4 'JetBrains Mono', monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .ex-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+      .def.ex { background: var(--panel-2); }
+      .def.ex .lbl::before { content: '● '; }
+      .ex-tag { align-self: flex-start; width: fit-content; }
+    </style>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <div class="brandmark">
+      <img src="https://qldt.rikkei.edu.vn/re-logo.png" alt="Rikkei Education" />
+      <span class="sep"></span>
+      <span>An toàn bảo mật thông tin <span>·</span> Session 01</span>
+    </div>
+    <div class="navdots" id="navdots" aria-label="Điều hướng slide"></div>
+    <div class="counter"><b id="curNum">01</b> / <span id="totalNum">00</span></div>
+    <div class="navbtns">
+      <button id="prevBtn" type="button" aria-label="Slide trước">&#8593;</button>
+      <button id="nextBtn" type="button" aria-label="Slide tiếp theo">&#8595;</button>
+    </div>
+
+    <!--
+      KHUNG SLIDE BÀI GIẢNG TRÊN LỚP KS26. Giữ nguyên head, CSS, brandmark, điều hướng và script.
+      Chỉ thay các <section>. Mỗi section dưới đây minh họa một thành phần; nhân bản, đổi nội dung,
+      xóa thành phần không dùng. data-title: tên ngắn trên chấm điều hướng. data-chapter: số phần (00-06,
+      END), hiện mờ ở góc. Ví dụ đầy đủ: vi_du_IT301_S01/slides.html.
+    -->
+    <main class="deck" id="deck">
+      <!-- 01. Mở đầu: câu hỏi thực tế của ví dụ xuyên suốt -->
+      <section class="slide" id="hero" data-title="Mở đầu" data-chapter="00">
+        <div class="eyebrow hero-kicker"><span class="dash"></span>Session 01 · Bài giảng trên lớp</div>
+        <h1 class="hero-title display">Tổng quan về <span class="accent">mạng máy tính</span></h1>
+        <p class="hero-sub">Sáng thứ Hai, quầy thu ngân ở Hà Đông không mở được <span class="kw">banhang.trangvang.example</span>, trong khi Cầu Giấy vẫn bán hàng bình thường. Yêu cầu của máy thu ngân đã dừng ở đâu?</p>
+        <svg id="hero-svg" viewBox="0 0 760 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Đường đi của yêu cầu từ máy thu ngân Hà Đông qua switch, router, nhà mạng, Internet đến máy chủ bán hàng"></svg>
+        <div class="hero-meta">
+          <div><b>06</b>phần kiến thức</div>
+          <div><b>29</b>slide</div>
+          <div><b>01</b>ví dụ xuyên suốt</div>
+        </div>
+        <div class="hint">Cuộn hoặc dùng phím mũi tên</div>
+      </section>
+
+      <!-- 02. Bản đồ kiến thức -->
+      <section class="slide" data-title="Bản đồ kiến thức" data-chapter="00">
+        <div class="eyebrow"><span class="dash"></span>Bản đồ kiến thức</div>
+        <h2 class="slide-title display">Sáu phần, <span class="accent">một đường đi</span></h2>
+        <div class="agenda-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 0">
+          <article class="agenda-card" style="min-height: 0; padding: 18px 22px"><span class="num">Phần I</span><h3 style="margin-top: 14px; font-size: 19px">Định hướng</h3><p>Ba hướng nghề và phạm vi kiến thức CCNA.</p></article>
+          <article class="agenda-card" style="min-height: 0; padding: 18px 22px"><span class="num">Phần II</span><h3 style="margin-top: 14px; font-size: 19px">Mạng và Client–Server</h3><p>Ai hỏi, ai trả lời, qua năm bước nào.</p></article>
+          <article class="agenda-card" style="min-height: 0; padding: 18px 22px"><span class="num">Phần III</span><h3 style="margin-top: 14px; font-size: 19px">Môi trường truyền dẫn</h3><p>Cáp đồng, cáp quang và vô tuyến.</p></article>
+          <article class="agenda-card" style="min-height: 0; padding: 18px 22px"><span class="num">Phần IV</span><h3 style="margin-top: 14px; font-size: 19px">Thiết bị mạng</h3><p>Hub, Switch, Router, Access Point.</p></article>
+          <article class="agenda-card" style="min-height: 0; padding: 18px 22px"><span class="num">Phần V</span><h3 style="margin-top: 14px; font-size: 19px">LAN, WAN, Internet</h3><p>Mạng cửa hàng nối ra bên ngoài.</p></article>
+          <article class="agenda-card" style="min-height: 0; padding: 18px 22px"><span class="num">Phần VI</span><h3 style="margin-top: 14px; font-size: 19px">IP, NAT, Proxy, công cụ</h3><p>Địa chỉ nào được thấy ở mỗi chặng.</p></article>
+        </div>
+        <div class="callout" style="max-width: 1000px">Câu hỏi trung tâm của cả buổi: <b>một yêu cầu từ máy thu ngân đi qua những gì để đến được máy chủ bán hàng?</b></div>
+      </section>
+
+      <!-- 03. Ví dụ xuyên suốt -->
+      <section class="slide" data-title="Ví dụ xuyên suốt" data-chapter="00">
+        <div class="code-layout">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Ví dụ thực tiễn xuyên suốt buổi học</div>
+            <h2 class="slide-title display">Nhà sách <span class="accent">Trang Vàng</span></h2>
+            <p class="lead">Hai cửa hàng Cầu Giấy và Hà Đông dùng chung phần mềm bán hàng trên web <span class="kw">banhang.trangvang.example</span>.</p>
+            <ul class="topic-list" style="margin-top: 14px">
+              <li><span class="idx">A</span><div><h3>Mở trang bán hàng</h3><p>Năm bước từ máy thu ngân đến máy chủ web.</p></div></li>
+              <li><span class="idx">B</span><div><h3>Gửi frame trong cửa hàng</h3><p>Switch tra bảng MAC để chọn cổng.</p></div></li>
+              <li><span class="idx">C</span><div><h3>Đi ra Internet</h3><p>Router đổi địa chỉ bằng PAT.</p></div></li>
+            </ul>
+          </div>
+          <div>
+            <span class="ex-tag">Ví dụ thực tiễn · dữ liệu mẫu</span>
+            <table class="mini-table tight" style="margin-top: 8px">
+              <thead><tr><th>Thiết bị</th><th>Vai trò</th><th>Địa chỉ</th></tr></thead>
+              <tbody>
+                <tr><td>TN-CG1</td><td class="txt">Máy thu ngân 1, Cầu Giấy</td><td>10.10.1.11</td></tr>
+                <tr><td>TN-CG2</td><td class="txt">Máy thu ngân 2, Cầu Giấy</td><td>10.10.1.12</td></tr>
+                <tr><td>QL-CG</td><td class="txt">Máy quản lý cửa hàng</td><td>10.10.1.20</td></tr>
+                <tr><td>SW-CG, WF-CG</td><td class="txt">Switch 8 cổng, Access Point</td><td class="txt">trong LAN</td></tr>
+                <tr><td>RT-CG</td><td class="txt">Router Cầu Giấy</td><td>10.10.1.1<br />203.0.113.10</td></tr>
+                <tr><td>RT-HD</td><td class="txt">Router tích hợp, Hà Đông</td><td>10.10.2.1<br />203.0.113.20</td></tr>
+                <tr><td>Máy chủ web</td><td class="txt">Nginx, thuê ngoài</td><td>198.51.100.80</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Phần I · Định hướng (Lesson 01 + 02) ===== -->
+      <section class="slide" data-title="Ba hướng nghề" data-chapter="01">
+        <div class="eyebrow"><span class="dash"></span>Phần I · Định hướng</div>
+        <h2 class="slide-title display">Ba hướng nghề, <span class="accent">một hạ tầng</span></h2>
+        <div class="compare-3" style="margin-top: 0">
+          <article class="compare-card" style="min-height: 0"><small>Hướng 1</small><strong>Network</strong><p>Kết nối, chuyển mạch, định tuyến.</p></article>
+          <article class="compare-card" style="min-height: 0"><small>Hướng 2</small><strong>System</strong><p>Máy chủ và dịch vụ.</p></article>
+          <article class="compare-card hot" style="min-height: 0"><small>Hướng 3</small><strong>Security</strong><p>Kiểm soát và bảo vệ hệ thống.</p></article>
+        </div>
+        <div class="def" style="max-width: 1000px"><span class="lbl">Quan hệ</span><p>Ba hướng có quan hệ chặt chẽ. Kiến thức lập trình và tự động hóa hỗ trợ cả ba hướng.</p></div>
+        <div class="def ex" style="max-width: 1000px"><span class="lbl">Ví dụ thực tiễn · Trang Vàng</span><p>Network giữ đường kết nối của hai cửa hàng; System giữ máy chủ phần mềm bán hàng; Security kiểm soát ai được truy cập.</p></div>
+      </section>
+
+      <section class="slide" data-title="Lộ trình và tuyển dụng" data-chapter="01">
+        <div class="content-grid">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần I · Định hướng</div>
+            <h2 class="slide-title display">Lộ trình và <span class="accent">tuyển dụng</span></h2>
+            <ul class="topic-list">
+              <li><span class="idx">1</span><div><h3>Quản trị và thiết kế mạng</h3><p>CCNA, sau đó CCNP.</p></div></li>
+              <li><span class="idx">2</span><div><h3>Security / Pentest</h3><p>CCNA kết hợp Linux, Python và kiến thức an ninh mạng. Security+ và CEH là lựa chọn bổ sung.</p></div></li>
+              <li><span class="idx">3</span><div><h3>Vị trí công việc</h3><p>Vận hành, quản trị, triển khai, tư vấn, thiết kế kiến trúc.</p></div></li>
+            </ul>
+          </div>
+          <div>
+            <div class="def" style="margin-top: 0"><span class="lbl">Nhà tuyển dụng hỏi</span><p>Dự án đã tham gia, thiết bị đã vận hành, giao thức sử dụng, cách xác định nguyên nhân và khắc phục sự cố.</p></div>
+            <div class="def ex"><span class="lbl">Ví dụ thực tiễn · kể lại một sự cố</span><p>Quầy Hà Đông không mở được trang bán hàng: tôi lần theo từng bước truy cập, chỉ ra bước bị dừng và cách khắc phục.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Phạm vi CCNA" data-chapter="01">
+        <div class="code-layout">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần I · Định hướng</div>
+            <h2 class="slide-title display">Phạm vi <span class="accent">CCNA 200-301</span></h2>
+            <div class="def" style="margin-top: 0"><span class="lbl">Sáu nhóm năng lực</span>
+              <div class="chip-row" style="margin-top: 8px">
+                <span class="chip">Network Fundamentals</span><span class="chip">Network Access</span><span class="chip">IP Connectivity</span><span class="chip">IP Services</span><span class="chip">Security Fundamentals</span><span class="chip">Automation and Programmability</span>
+              </div>
+            </div>
+            <div class="def"><span class="lbl">Lưu ý</span><p>RIPv2, VTP, ISO/IEC 27001, an toàn hệ thống theo cấp độ là nội dung dạy mở rộng, không đồng nhất với phạm vi bài thi. Buổi 01 chưa cấu hình.</p></div>
+          </div>
+          <table class="mini-table tight" style="margin-top: 0">
+            <thead><tr><th>Nhóm chủ đề</th><th>Chủ đề học tiếp (chỉ nêu tên)</th></tr></thead>
+            <tbody>
+              <tr><td>Nền tảng</td><td class="txt">OSI/TCP-IP, IPv4/IPv6, subnetting, môi trường truyền dẫn, thiết bị mạng</td></tr>
+              <tr><td>Chuyển mạch</td><td class="txt">VLAN, trunk, inter-VLAN routing, EtherChannel, STP</td></tr>
+              <tr><td>Định tuyến</td><td class="txt">Static routing, OSPF, bảng định tuyến và lựa chọn đường đi</td></tr>
+              <tr><td>Dịch vụ IP</td><td class="txt">DHCP, DNS, NAT/PAT, NTP, các dịch vụ ứng dụng</td></tr>
+              <tr><td>Bảo mật</td><td class="txt">ACL, phân đoạn mạng, bảo vệ thiết bị, khái niệm VPN và firewall</td></tr>
+              <tr><td>Mở rộng</td><td class="txt">Wireless, tự động hóa, kiến trúc mạng doanh nghiệp</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Phần II · Mạng máy tính và Client–Server (Lesson 03) ===== -->
+      <section class="slide" data-title="Mạng và Client–Server" data-chapter="02">
+        <div class="content-grid">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần II · Mạng và Client–Server</div>
+            <h2 class="slide-title display">Mạng máy tính và <span class="accent">Client–Server</span></h2>
+            <div class="def" style="margin-top: 0"><span class="lbl">Định nghĩa</span><p><b>Mạng máy tính</b> là tập hợp thiết bị đầu cuối và thiết bị trung gian, kết nối qua môi trường truyền dẫn, dùng giao thức để trao đổi dữ liệu và chia sẻ tài nguyên.</p></div>
+            <div class="def"><span class="lbl">Vai trò</span><p><b>Client</b> gửi yêu cầu dùng dịch vụ. <b>Server</b> tiếp nhận yêu cầu và cung cấp dịch vụ: Apache, Nginx, IIS.</p></div>
+            <div class="def ex"><span class="lbl">Ví dụ thực tiễn</span><p>Trình duyệt trên TN-CG1 là client; Nginx trên máy chủ web là server.</p></div>
+          </div>
+          <div class="diagram-panel"><span class="diagram-tag">Ví dụ thực tiễn · mạng cửa hàng Cầu Giấy</span><svg class="diagram" data-diagram="net" viewBox="0 0 420 300"></svg></div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Năm bước truy cập" data-chapter="02">
+        <div class="content-grid">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần II · Quy trình</div>
+            <h2 class="slide-title display">Năm bước <span class="accent">truy cập website</span></h2>
+            <span class="ex-tag">Ví dụ thực tiễn · TN-CG1 mở trang bán hàng</span>
+            <table class="mini-table tight" style="margin-top: 6px">
+              <thead><tr><th>Bước</th><th>Việc xảy ra</th><th>Ở Trang Vàng</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="txt">Phân giải tên miền qua DNS, nếu bộ nhớ đệm chưa có</td><td>198.51.100.80</td></tr>
+                <tr><td>2</td><td class="txt">Thiết lập kết nối tới IP đích</td><td>TCP/443</td></tr>
+                <tr><td>3</td><td class="txt">Bắt tay TLS, nếu dùng HTTPS</td><td class="txt">Thống nhất cách mã hóa</td></tr>
+                <tr><td>4</td><td class="txt">Gửi HTTP request</td><td class="txt">Xin trang bán hàng</td></tr>
+                <tr><td>5</td><td class="txt">Server trả HTTP response</td><td class="ok txt">Trang hiển thị</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="diagram-panel"><span class="diagram-tag">Sơ đồ năm bước</span><svg class="diagram" data-diagram="fivestep" viewBox="0 0 420 300"></svg></div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="DNS, HTTPS, TLS" data-chapter="02">
+        <div class="code-layout">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần II · Mạng và Client–Server</div>
+            <h2 class="slide-title display">DNS, HTTPS và <span class="accent">TLS</span></h2>
+            <ul class="topic-list">
+              <li><span class="idx">1</span><div><h3>DNS</h3><p>Ánh xạ tên miền tới bản ghi A (IPv4) hoặc AAAA (IPv6). Bộ nhớ đệm giữ kết quả gần đây.</p></div></li>
+              <li><span class="idx">2</span><div><h3>HTTP và HTTPS</h3><p>HTTP là giao thức ứng dụng. HTTPS là HTTP được bảo vệ bằng TLS.</p></div></li>
+              <li><span class="idx">3</span><div><h3>TLS</h3><p>TLS 1.2 và TLS 1.3 là các phiên bản phổ biến. SSL cũ không còn được khuyến nghị.</p></div></li>
+            </ul>
+          </div>
+          <div>
+            <div class="code-window">
+              <div class="code-head"><span>Kết quả lệnh thật · example.com · ghi lại ngày 2026-11-12</span><span class="code-dots"><i></i><i></i><i></i></span></div>
+              <pre><span class="c-key">&gt; nslookup example.com 1.1.1.1</span>
+Name:    example.com
+Addresses:  <span class="c-val">2606:4700:10::ac42:93f3</span>
+          <span class="c-val">2606:4700:10::6814:179a</span>
+          <span class="c-val">104.20.23.154</span>
+          <span class="c-val">172.66.147.243</span>
+
+<span class="c-key">&gt; curl -sI https://example.com</span>
+<span class="c-val">HTTP/1.1 200 OK</span>
+Content-Type: text/html; charset=utf-8
+Server: cloudflare</pre>
+            </div>
+            <div class="callout">Trích từ một lần chạy: hai dòng đầu là bản ghi <b>AAAA</b>, hai dòng sau là bản ghi <b>A</b>. Cùng lần đo, kết nối dùng <b>TLSv1.3</b>. Kết quả có thể khác theo thời điểm và nơi truy vấn.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Triển khai web server" data-chapter="02">
+        <div class="code-layout">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần II · Mạng và Client–Server</div>
+            <h2 class="slide-title display">Triển khai <span class="accent">web server</span></h2>
+            <div class="def" style="margin-top: 0"><span class="lbl">Quy tắc</span><p>Một máy tính thành web server khi cài phần mềm phục vụ HTTP, triển khai nội dung ứng dụng và cấu hình kết nối phù hợp.</p></div>
+            <div class="def"><span class="lbl">Cổng</span><p>HTTP thường dùng <b>TCP/80</b>; HTTPS thường dùng <b>TCP/443</b>.</p></div>
+          </div>
+          <div>
+            <span class="ex-tag">Ví dụ thực tiễn · máy chủ của Trang Vàng</span>
+            <table class="mini-table tight" style="margin-top: 8px">
+              <thead><tr><th>Thành phần</th><th>Giá trị</th></tr></thead>
+              <tbody>
+                <tr><td class="txt">Phần mềm phục vụ HTTP</td><td>Nginx</td></tr>
+                <tr><td class="txt">Nội dung</td><td class="txt">Mã nguồn phần mềm bán hàng</td></tr>
+                <tr><td class="txt">Cổng</td><td>TCP/443</td></tr>
+                <tr><td class="txt">Địa chỉ công cộng</td><td>198.51.100.80</td></tr>
+                <tr><td class="txt">Tên miền</td><td>banhang.trangvang.example</td></tr>
+              </tbody>
+            </table>
+            <div class="callout">Truy cập từ Internet còn phụ thuộc <b>địa chỉ công cộng, NAT, firewall, DNS và chính sách nhà mạng</b>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Lỗi phần II" data-chapter="02">
+        <div class="eyebrow"><span class="dash"></span>Phần II · Lỗi thường gặp trong ví dụ thực tiễn</div>
+        <h2 class="slide-title display">Ba kết luận <span class="accent">vội vàng</span></h2>
+        <div class="risk-grid" style="margin-top: 0">
+          <article class="risk"><span class="risk-no">Lỗi 01</span><h3 style="margin-top: 30px">Máy cấu hình mạnh là server</h3><p>Vai trò do phần mềm quyết định. QL-CG cài Nginx cũng làm được server; máy mạnh chưa cài phần mềm server thì chưa phải server.</p><span class="mitigation">Xét phần mềm đang gửi hay đang trả lời</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 02</span><h3 style="margin-top: 30px">DNS trả lời là web đang chạy</h3><p>DNS trả 198.51.100.80 mới xong bước 1. Nếu Nginx đã dừng, yêu cầu dừng ở bước 2: kết nối cổng 443.</p><span class="mitigation">Kiểm tra tiếp bước 2 đến bước 5</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 03</span><h3 style="margin-top: 30px">Máy chủ chạy là Internet vào được</h3><p>Còn cần địa chỉ công cộng, NAT, firewall, DNS và chính sách nhà mạng cho phép.</p><span class="mitigation">Rà đủ năm điều kiện truy cập</span></article>
+        </div>
+      </section>
+
+      <!-- ===== Phần III · Môi trường truyền dẫn (Lesson 04) ===== -->
+      <section class="slide" data-title="Ba môi trường truyền dẫn" data-chapter="03">
+        <div class="eyebrow"><span class="dash"></span>Phần III · Môi trường truyền dẫn</div>
+        <h2 class="slide-title display">Ba loại <span class="accent">môi trường truyền dẫn</span></h2>
+        <div class="def" style="max-width: 1000px; margin-top: 0"><span class="lbl">Định nghĩa</span><p><b>Môi trường truyền dẫn</b> là đường mang tín hiệu giữa các thiết bị trong mạng.</p></div>
+        <div class="compare-3" style="margin-top: 18px">
+          <article class="compare-card" style="min-height: 0"><small>Tín hiệu điện</small><strong>Cáp đồng</strong><p>Ví dụ: cáp xoắn đôi Ethernet. Chịu ảnh hưởng bởi khoảng cách và nhiễu điện từ.</p></article>
+          <article class="compare-card" style="min-height: 0"><small>Xung ánh sáng</small><strong>Cáp quang</strong><p>Truyền qua sợi quang. Nguồn sáng thường là LED hoặc laser tùy công nghệ.</p></article>
+          <article class="compare-card" style="min-height: 0"><small>Sóng điện từ</small><strong>Vô tuyến</strong><p>Ví dụ: Wi-Fi, Bluetooth, mạng di động, vệ tinh, Zigbee.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Môi trường ở cửa hàng" data-chapter="03">
+        <div class="code-layout">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần III · Môi trường truyền dẫn</div>
+            <h2 class="slide-title display">Phạm vi phủ sóng <span class="accent">không cố định</span></h2>
+            <div class="def" style="margin-top: 0"><span class="lbl">Quy tắc</span><p>Phạm vi Wi-Fi hoặc Bluetooth không có một con số cố định: phụ thuộc chuẩn, công suất, anten, băng tần, vật cản và môi trường triển khai.</p></div>
+          </div>
+          <div>
+            <span class="ex-tag">Ví dụ thực tiễn · cửa hàng Cầu Giấy</span>
+            <table class="mini-table" style="margin-top: 8px">
+              <thead><tr><th>Đoạn kết nối</th><th>Môi trường</th><th>Tín hiệu</th></tr></thead>
+              <tbody>
+                <tr><td class="txt">TN-CG1 đến SW-CG</td><td class="txt">Cáp xoắn đôi Ethernet</td><td class="txt">Điện</td></tr>
+                <tr><td class="txt">RT-CG đến nhà mạng</td><td class="txt">Cáp quang</td><td class="txt">Ánh sáng</td></tr>
+                <tr><td class="txt">Máy kiểm kho đến WF-CG</td><td class="txt">Wi-Fi</td><td class="txt">Sóng điện từ</td></tr>
+                <tr><td class="txt">Máy quét mã vạch đến TN-CG1</td><td class="txt">Bluetooth</td><td class="txt">Sóng điện từ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Lỗi phần III" data-chapter="03">
+        <div class="eyebrow"><span class="dash"></span>Phần III · Lỗi thường gặp trong ví dụ thực tiễn</div>
+        <h2 class="slide-title display">Ba hiểu lầm về <span class="accent">đường truyền</span></h2>
+        <div class="risk-grid" style="margin-top: 0">
+          <article class="risk"><span class="risk-no">Lỗi 01</span><h3 style="margin-top: 30px">Coi vùng phủ Wi-Fi là hằng số</h3><p>Cùng một WF-CG, vùng phủ ở kho sách nhiều kệ khác với ở quầy thu ngân thoáng.</p><span class="mitigation">Xét chuẩn, công suất, anten, băng tần, vật cản</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 02</span><h3 style="margin-top: 30px">Nghĩ cáp quang truyền điện</h3><p>Đoạn RT-CG đến nhà mạng truyền xung ánh sáng qua sợi quang. Cáp đồng mới truyền tín hiệu điện.</p><span class="mitigation">Cáp đồng: điện · cáp quang: ánh sáng</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 03</span><h3 style="margin-top: 30px">Bỏ qua nhiễu với cáp đồng</h3><p>Cáp xoắn đôi của TN-CG2 kéo dài hoặc đi sát nguồn nhiễu điện từ thì tín hiệu bị ảnh hưởng.</p><span class="mitigation">Xét khoảng cách và nguồn nhiễu khi đi dây</span></article>
+        </div>
+      </section>
+
+      <!-- ===== Phần IV · Thiết bị mạng và miền xung đột (Lesson 05) ===== -->
+      <section class="slide" data-title="Hub và Switch" data-chapter="04">
+        <div class="content-grid">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần IV · Thiết bị mạng</div>
+            <h2 class="slide-title display">Hub và <span class="accent">Switch</span></h2>
+            <div class="def" style="margin-top: 0"><span class="lbl">Hub</span><p><b>Hub</b> lặp tín hiệu ở lớp vật lý; các cổng chia sẻ cùng một collision domain.</p></div>
+            <div class="def"><span class="lbl">Switch</span><p><b>Switch</b> học địa chỉ MAC và chuyển tiếp frame theo bảng MAC.</p></div>
+            <div class="def ex"><span class="lbl">Ví dụ thực tiễn</span><p>TN-CG1 gửi frame cho QL-CG: Hub đưa tín hiệu tới cả TN-CG2; SW-CG chỉ chuyển ra cổng 3.</p></div>
+          </div>
+          <div class="diagram-panel"><span class="diagram-tag">Ví dụ thực tiễn · frame từ TN-CG1 đến QL-CG</span><svg class="diagram" data-diagram="hubswitch" viewBox="0 0 420 300"></svg></div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Bảng MAC và bộ đệm" data-chapter="04">
+        <div class="code-layout">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần IV · Thiết bị mạng</div>
+            <h2 class="slide-title display">Bảng MAC và <span class="accent">bộ đệm</span></h2>
+            <div class="def" style="margin-top: 0"><span class="lbl">Bảng MAC</span><p>Switch ghi địa chỉ MAC nguồn của frame cùng cổng nhận, rồi chuyển frame ra cổng ứng với MAC đích.</p></div>
+            <div class="def"><span class="lbl">Bộ đệm (buffer)</span><p>Giúp xử lý lưu lượng khi chênh lệch tốc độ hoặc nghẽn cổng; không đồng nghĩa mọi cổng luôn bật flow control.</p></div>
+          </div>
+          <div>
+            <span class="ex-tag">Ví dụ thực tiễn · bảng MAC của SW-CG</span>
+            <table class="mini-table" style="margin-top: 8px">
+              <thead><tr><th>Cổng</th><th>MAC (rút gọn)</th><th>Thiết bị</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>0A:11</td><td>TN-CG1</td></tr>
+                <tr><td>2</td><td>0A:12</td><td>TN-CG2</td></tr>
+                <tr><td class="ok">3</td><td class="ok">0A:20</td><td class="ok">QL-CG</td></tr>
+                <tr><td>8</td><td>0A:01</td><td>RT-CG</td></tr>
+              </tbody>
+            </table>
+            <div class="callout">Frame có MAC đích <b>0A:20</b>: SW-CG tra bảng và chuyển ra <b>cổng 3</b>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Collision domain" data-chapter="04">
+        <div class="eyebrow"><span class="dash"></span>Phần IV · Miền xung đột</div>
+        <h2 class="slide-title display">Collision domain và <span class="accent">full-duplex</span></h2>
+        <div class="def" style="max-width: 1000px; margin-top: 0"><span class="lbl">Định nghĩa</span><p><b>Collision domain</b> (miền xung đột) là vùng mạng mà tín hiệu của các thiết bị gửi cùng lúc có thể va chạm nhau.</p></div>
+        <div class="compare-3" style="margin-top: 18px">
+          <article class="compare-card" style="min-height: 0"><small>Ví dụ thực tiễn · Hub 8 cổng</small><strong>Chung một miền</strong><span class="big-num">1</span><p>Tám cổng chia sẻ cùng một collision domain.</p></article>
+          <article class="compare-card" style="min-height: 0"><small>Ví dụ thực tiễn · SW-CG 8 cổng</small><strong>Mỗi cổng một miền</strong><span class="big-num">8</span><p>Mỗi cổng switch là một collision domain riêng.</p></article>
+          <article class="compare-card hot" style="min-height: 0"><small>Full-duplex</small><strong>Gửi và nhận đồng thời</strong><span class="big-num">2 chiều</span><p>Không phát sinh va chạm kiểu Ethernet chia sẻ.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Router, AP, gateway" data-chapter="04">
+        <div class="eyebrow"><span class="dash"></span>Phần IV · Thiết bị mạng</div>
+        <h2 class="slide-title display">Router, Access Point, <span class="accent">gateway gia đình</span></h2>
+        <div class="compare-3" style="margin-top: 0">
+          <article class="compare-card" style="min-height: 0"><small>Giữa các mạng IP</small><strong>Router</strong><p>Chuyển tiếp gói tin giữa các mạng IP theo bảng định tuyến.</p></article>
+          <article class="compare-card" style="min-height: 0"><small>Không dây</small><strong>Access Point</strong><p>Cung cấp kết nối Wi-Fi vào mạng.</p></article>
+          <article class="compare-card" style="min-height: 0"><small>Thiết bị tích hợp</small><strong>Gateway gia đình</strong><p>Có thể gồm modem/ONT, router, switch, firewall cơ bản và Wi-Fi AP trong một thiết bị.</p></article>
+        </div>
+        <div class="def ex" style="max-width: 1000px"><span class="lbl">Ví dụ thực tiễn · Cầu Giấy và Hà Đông</span><p>RT-CG chuyển gói từ mạng 10.10.1.x ra mạng của nhà cung cấp. WF-CG nối máy kiểm kho vào mạng cửa hàng. RT-HD là một thiết bị tích hợp.</p></div>
+      </section>
+
+      <section class="slide" data-title="Lỗi phần IV" data-chapter="04">
+        <div class="eyebrow"><span class="dash"></span>Phần IV · Lỗi thường gặp trong ví dụ thực tiễn</div>
+        <h2 class="slide-title display">Ba nhầm lẫn về <span class="accent">thiết bị</span></h2>
+        <div class="risk-grid" style="margin-top: 0">
+          <article class="risk"><span class="risk-no">Lỗi 01</span><h3 style="margin-top: 30px">Coi Hub và Switch như nhau</h3><p>Thay SW-CG bằng Hub: ba máy và RT-CG chung một collision domain, tín hiệu gửi QL-CG tới cả TN-CG2.</p><span class="mitigation">Switch: mỗi cổng một collision domain</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 02</span><h3 style="margin-top: 30px">Có bộ đệm là có flow control</h3><p>Bộ đệm của SW-CG xử lý lúc cổng 8 nghẽn. Flow control có thể chưa được bật trên cổng đó.</p><span class="mitigation">Không suy ra flow control từ bộ đệm</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 03</span><h3 style="margin-top: 30px">Coi RT-HD chỉ là bộ phát Wi-Fi</h3><p>RT-HD gồm cả modem/ONT, router, switch, firewall cơ bản và Wi-Fi AP. Mất Wi-Fi chưa chắc mất định tuyến.</p><span class="mitigation">Tách từng chức năng khi tìm sự cố</span></article>
+        </div>
+      </section>
+
+      <!-- ===== Phần V · LAN, WAN và Internet (Lesson 06) ===== -->
+      <section class="slide" data-title="LAN, WAN, Internet" data-chapter="05">
+        <div class="eyebrow"><span class="dash"></span>Phần V · LAN, WAN, Internet</div>
+        <h2 class="slide-title display">LAN, WAN và <span class="accent">Internet</span></h2>
+        <div class="compare-3" style="margin-top: 0">
+          <article class="compare-card"><small>Local Area Network</small><strong>LAN</strong><p>Mạng trong phạm vi giới hạn như phòng học, văn phòng hoặc tòa nhà.</p></article>
+          <article class="compare-card"><small>Wide Area Network</small><strong>WAN</strong><p>Liên kết các mạng ở phạm vi địa lý rộng.</p></article>
+          <article class="compare-card hot"><small>Liên mạng toàn cầu</small><strong>Internet</strong><p>Dùng bộ giao thức TCP/IP, kết nối nhiều mạng tự trị qua các nhà cung cấp và điểm trao đổi lưu lượng.</p></article>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Hai cửa hàng, một phần mềm" data-chapter="05">
+        <div class="content-grid">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần V · LAN, WAN, Internet</div>
+            <h2 class="slide-title display">Hai cửa hàng, <span class="accent">một phần mềm</span></h2>
+            <div class="def ex" style="margin-top: 0"><span class="lbl">Ví dụ thực tiễn</span><p>Mỗi cửa hàng là một LAN: 10.10.1.x ở Cầu Giấy, 10.10.2.x ở Hà Đông. Cả hai tới máy chủ 198.51.100.80 qua nhà mạng và Internet.</p></div>
+            <div class="def"><span class="lbl">Quy tắc</span><p>Internet không do một nhà cung cấp duy nhất sở hữu. IANA điều phối các chức năng tài nguyên số toàn cầu.</p></div>
+          </div>
+          <div class="diagram-panel"><span class="diagram-tag">Ví dụ thực tiễn · hai LAN và máy chủ</span><svg class="diagram" data-diagram="lanwan" viewBox="0 0 420 300"></svg></div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Lỗi phần V" data-chapter="05">
+        <div class="eyebrow"><span class="dash"></span>Phần V · Lỗi thường gặp trong ví dụ thực tiễn</div>
+        <h2 class="slide-title display">Ba câu nói <span class="accent">chưa đúng</span></h2>
+        <div class="risk-grid" style="margin-top: 0">
+          <article class="risk"><span class="risk-no">Lỗi 01</span><h3 style="margin-top: 30px">Có Wi-Fi là có Internet</h3><p>Ở Hà Đông, các máy trong LAN vẫn thấy nhau; đường từ RT-HD ra nhà mạng hỏng thì không tới được máy chủ.</p><span class="mitigation">Tách lỗi trong LAN với lỗi đường ra</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 02</span><h3 style="margin-top: 30px">Internet là của nhà mạng</h3><p>Nhà mạng của Trang Vàng chỉ là một trong nhiều mạng tự trị được nối với nhau.</p><span class="mitigation">Không một nhà cung cấp nào sở hữu Internet</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 03</span><h3 style="margin-top: 30px">Gọi liên kết hai nơi là LAN</h3><p>Cầu Giấy và Hà Đông là hai LAN riêng. Liên kết các mạng ở phạm vi địa lý rộng thuộc về WAN.</p><span class="mitigation">Xét phạm vi địa lý của kết nối</span></article>
+        </div>
+      </section>
+
+      <!-- ===== Phần VI · IP, NAT, Proxy và công cụ (Lesson 07) ===== -->
+      <section class="slide" data-title="IP, NAT, PAT" data-chapter="06">
+        <div class="content-grid">
+          <div>
+            <div class="eyebrow"><span class="dash"></span>Phần VI · IP, NAT, Proxy</div>
+            <h2 class="slide-title display">Địa chỉ IP, <span class="accent">NAT và PAT</span></h2>
+            <div class="def" style="margin-top: 0"><span class="lbl">Địa chỉ IP</span><p><b>Địa chỉ IP</b> xác định giao diện mạng ở lớp Internet/Network.</p></div>
+            <div class="def"><span class="lbl">NAT và PAT</span><p><b>NAT</b> chuyển đổi địa chỉ IP giữa các miền địa chỉ. <b>PAT</b> có thể phân biệt các phiên bằng cổng.</p></div>
+            <div class="def ex"><span class="lbl">Ví dụ thực tiễn</span><p>RT-CG đổi địa chỉ 10.10.1.x của hai máy thu ngân thành một địa chỉ công cộng 203.0.113.10.</p></div>
+          </div>
+          <div class="diagram-panel"><span class="diagram-tag">Ví dụ thực tiễn · PAT ở RT-CG</span><svg class="diagram" data-diagram="natpat" viewBox="0 0 420 300"></svg></div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Bảng PAT" data-chapter="06">
+        <div class="eyebrow"><span class="dash"></span>Phần VI · IP, NAT, Proxy</div>
+        <h2 class="slide-title display">Một địa chỉ công cộng, <span class="accent">ba phiên</span></h2>
+        <span class="ex-tag">Ví dụ thực tiễn · bảng chuyển đổi ở RT-CG (dữ liệu mẫu)</span>
+        <table class="mini-table" style="max-width: 1060px; margin-top: 8px">
+          <thead><tr><th>Máy</th><th>Bên trong (địa chỉ:cổng)</th><th>Sau PAT (địa chỉ:cổng)</th><th>Đích</th></tr></thead>
+          <tbody>
+            <tr><td>TN-CG1</td><td>10.10.1.11:50001</td><td class="up">203.0.113.10:40001</td><td>198.51.100.80:443</td></tr>
+            <tr><td>TN-CG2</td><td>10.10.1.12:50001</td><td class="up">203.0.113.10:40002</td><td>198.51.100.80:443</td></tr>
+            <tr><td>QL-CG</td><td>10.10.1.20:50007</td><td class="up">203.0.113.10:40003</td><td>198.51.100.80:443</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="max-width: 1060px">Máy chủ chỉ thấy <b>203.0.113.10</b>. Ba phiên được phân biệt bằng cổng <b>40001, 40002, 40003</b>.</div>
+      </section>
+
+      <section class="slide" data-title="Proxy và NAT" data-chapter="06">
+        <div class="eyebrow"><span class="dash"></span>Phần VI · IP, NAT, Proxy</div>
+        <h2 class="slide-title display">Proxy <span class="accent">không phải NAT</span></h2>
+        <div class="compare" style="max-width: 1000px">
+          <article class="compare-card"><small>Chuyển đổi địa chỉ</small><strong>NAT / PAT</strong><p>Đổi địa chỉ IP giữa các miền địa chỉ; PAT phân biệt phiên bằng cổng.</p></article>
+          <article class="compare-card hot"><small>Trung gian theo chính sách</small><strong>Proxy</strong><p>Nhận yêu cầu rồi chuyển tiếp theo một chính sách nhất định.</p></article>
+        </div>
+        <div class="def" style="max-width: 1000px"><span class="lbl">Lưu ý</span><p>Không đồng nhất Proxy với NAT, và không mặc định Proxy luôn che giấu hoàn toàn IP nguồn.</p></div>
+        <div class="def ex" style="max-width: 1000px"><span class="lbl">Ví dụ thực tiễn · giả sử đặt proxy PX-CG</span><p>Trình duyệt trên TN-CG1 gửi request tới PX-CG; PX-CG xét chính sách rồi mới chuyển tiếp tới máy chủ.</p></div>
+      </section>
+
+      <section class="slide" data-title="Công cụ mạng" data-chapter="06">
+        <div class="eyebrow"><span class="dash"></span>Phần VI · Công cụ</div>
+        <h2 class="slide-title display">Ba <span class="accent">công cụ</span> tham khảo</h2>
+        <div class="compare-3" style="margin-top: 0">
+          <article class="compare-card" style="min-height: 0"><small>Mô phỏng</small><strong>Cisco Packet Tracer</strong><p>Mô phỏng topology mạng.</p></article>
+          <article class="compare-card" style="min-height: 0"><small>Phân tích</small><strong>Wireshark</strong><p>Phân tích gói tin.</p></article>
+          <article class="compare-card hot" style="min-height: 0"><small>Khảo sát</small><strong>Angry IP Scanner</strong><p>Khảo sát địa chỉ, chỉ trong phạm vi được phép.</p></article>
+        </div>
+        <div class="def ex" style="max-width: 1000px"><span class="lbl">Ví dụ thực tiễn · Cầu Giấy</span><p>Dựng lại mạng cửa hàng trong Packet Tracer. Chỉ khảo sát dải 10.10.1.x khi nhà sách cho phép.</p></div>
+        <div class="callout" style="max-width: 1000px">Buổi 01 tập trung nhận diện khái niệm, <b>chưa có lab cấu hình Cisco IOS</b>.</div>
+      </section>
+
+      <section class="slide" data-title="Lỗi phần VI" data-chapter="06">
+        <div class="eyebrow"><span class="dash"></span>Phần VI · Lỗi thường gặp trong ví dụ thực tiễn</div>
+        <h2 class="slide-title display">Ba nhầm lẫn về <span class="accent">địa chỉ</span></h2>
+        <div class="risk-grid" style="margin-top: 0">
+          <article class="risk"><span class="risk-no">Lỗi 01</span><h3 style="margin-top: 30px">Gọi PAT ở RT-CG là Proxy</h3><p>RT-CG đổi địa chỉ và cổng. Proxy là thành phần trung gian nhận và chuyển tiếp yêu cầu theo chính sách.</p><span class="mitigation">Hai cơ chế khác nhau, gọi đúng tên</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 02</span><h3 style="margin-top: 30px">Tin Proxy luôn che hết IP nguồn</h3><p>Đặt PX-CG không bảo đảm máy chủ không biết địa chỉ của TN-CG1.</p><span class="mitigation">Không mặc định Proxy che hoàn toàn IP nguồn</span></article>
+          <article class="risk"><span class="risk-no">Lỗi 03</span><h3 style="margin-top: 30px">Khảo sát ngoài phạm vi được phép</h3><p>Angry IP Scanner chỉ dùng cho dải 10.10.1.x của cửa hàng khi được phép, không dùng với 198.51.100.x của nhà cung cấp.</p><span class="mitigation">Xác định phạm vi được phép trước khi khảo sát</span></article>
+        </div>
+      </section>
+
+      <!-- ===== Tổng kết ===== -->
+      <section class="slide" data-title="Bảng tra cứu" data-chapter="END">
+        <div class="eyebrow"><span class="dash"></span>Tổng kết · Bảng tra cứu</div>
+        <h2 class="slide-title display">Một yêu cầu, <span class="accent">sáu chặng</span></h2>
+        <span class="ex-tag">Ví dụ thực tiễn · TN-CG1 mở trang bán hàng</span>
+        <table class="mini-table tight" style="max-width: 1060px; margin-top: 8px">
+          <thead><tr><th>Chặng trong ví dụ</th><th>Khái niệm</th><th>Điều cần nhớ</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">Trình duyệt trên TN-CG1 gọi Nginx</td><td>Client–Server</td><td class="txt">Vai trò do phần mềm quyết định</td></tr>
+            <tr><td class="txt">Hỏi địa chỉ của tên miền bán hàng</td><td>DNS, bản ghi A/AAAA</td><td class="txt">Mới là bước 1 trong năm bước</td></tr>
+            <tr><td class="txt">TN-CG1 đến SW-CG</td><td>Cáp đồng, bảng MAC</td><td class="txt">Mỗi cổng switch một collision domain</td></tr>
+            <tr><td class="txt">RT-CG ra nhà mạng</td><td>Router, NAT/PAT</td><td class="txt">10.10.1.x thành 203.0.113.10</td></tr>
+            <tr><td class="txt">Nhà mạng đến máy chủ</td><td>WAN, Internet</td><td class="txt">Không do một nhà cung cấp sở hữu</td></tr>
+            <tr><td class="txt">Máy chủ 198.51.100.80</td><td>HTTPS, TCP/443</td><td class="txt">HTTP được bảo vệ bằng TLS</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="slide" id="outro" data-title="Tổng kết" data-chapter="END">
+        <div class="outro-mark">01</div>
+        <div class="eyebrow"><span class="dash"></span>Tổng kết Session 01</div>
+        <h2 class="outro-title display">Tìm chỗ dừng bằng cách <span class="accent">lần theo đường đi</span></h2>
+        <div class="summary-grid" style="width: min(1040px, 100%)">
+          <article class="summary-card"><div class="s-num">01</div><h3>Ai hỏi, ai trả lời?</h3><p>Xác định client, server và bước đang dừng trong năm bước.</p></article>
+          <article class="summary-card"><div class="s-num">02</div><h3>Tín hiệu đi trên gì?</h3><p>Cáp đồng, cáp quang hay vô tuyến ở từng đoạn.</p></article>
+          <article class="summary-card"><div class="s-num">03</div><h3>Thiết bị nào xử lý?</h3><p>Switch theo bảng MAC, Router theo bảng định tuyến.</p></article>
+          <article class="summary-card"><div class="s-num">04</div><h3>Địa chỉ nào được thấy?</h3><p>Địa chỉ trong LAN, hay địa chỉ sau NAT/PAT trên Internet.</p></article>
+        </div>
+      </section>
+    </main>
+    <script>
+      const NS = 'http://www.w3.org/2000/svg';
+      const RED = '#be111c';
+      const GREEN = '#19704a';
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+      const motionOK = () => window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const svgEl = (tag, attrs = {}) => {
+        const node = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+        return node;
+      };
+      function line(svg, x1, y1, x2, y2, options = {}) {
+        const node = svgEl('line', {
+          x1, y1, x2, y2,
+          stroke: options.stroke || RED,
+          'stroke-width': options.width || 1.5,
+          opacity: options.opacity ?? 0.55,
+          'stroke-dasharray': options.dash || '',
+          class: options.cls || 'p',
+        });
+        svg.appendChild(node);
+        return node;
+      }
+      function path(svg, d, options = {}) {
+        const node = svgEl('path', {
+          d,
+          fill: 'none',
+          stroke: options.stroke || RED,
+          'stroke-width': options.width || 2,
+          opacity: options.opacity ?? 1,
+          'stroke-linecap': 'round',
+          class: options.cls || 'p',
+        });
+        svg.appendChild(node);
+        return node;
+      }
+      function box(svg, x, y, w, h, text, options = {}) {
+        const g = svgEl('g', { class: options.cls ?? 'svg-box n' });
+        g.appendChild(svgEl('rect', {
+          x, y, width: w, height: h,
+          rx: options.rx ?? 10,
+          fill: options.fill || '#fff',
+          stroke: options.stroke || '#ddd4d3',
+          'stroke-width': options.width || 1.4,
+        }));
+        const t = svgEl('text', {
+          x: x + w / 2,
+          y: y + h / 2 + (options.size || 11) / 3,
+          'text-anchor': 'middle',
+          fill: options.text || '#202024',
+          'font-family': options.mono === false ? 'Inter' : 'JetBrains Mono',
+          'font-size': options.size || 11,
+          'font-weight': options.weight || 500,
+        });
+        t.textContent = text;
+        g.appendChild(t);
+        svg.appendChild(g);
+        return g;
+      }
+      function label(svg, x, y, value, options = {}) {
+        const t = svgEl('text', {
+          x, y,
+          'text-anchor': options.anchor || 'middle',
+          fill: options.fill || '#706b70',
+          'font-family': options.mono === false ? 'Inter' : 'JetBrains Mono',
+          'font-size': options.size || 10,
+          'font-weight': options.weight || 500,
+          class: options.cls ?? 'n',
+        });
+        t.textContent = value;
+        svg.appendChild(t);
+        return t;
+      }
+      function packet(svg, points, color = RED, step = 0.65) {
+        const dot = svgEl('circle', { cx: points[0][0], cy: points[0][1], r: 4.5, fill: color, class: 'pk' });
+        svg.appendChild(dot);
+        if (motionOK()) {
+          const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
+          dot.packetTimeline = tl;
+          points.slice(1).forEach((pt) => tl.to(dot, { attr: { cx: pt[0], cy: pt[1] }, duration: step, ease: 'power1.inOut' }));
+          tl.to(dot, { opacity: 0, duration: 0.15 }).set(dot, { attr: { cx: points[0][0], cy: points[0][1] }, opacity: 1 });
+        }
+        return dot;
+      }
+      // Ô dữ liệu trong một dãy
+      function cells(svg, x, y, labels, options = {}) {
+        const w = options.w || 44, h = options.h || 34, gap = options.gap ?? 6;
+        return labels.map((lb, i) => box(svg, x + i * (w + gap), y, w, h, lb, {
+          size: options.size || 9,
+          fill: options.hit === i ? RED : '#fff',
+          stroke: options.hit === i ? RED : '#ddd4d3',
+          text: options.hit === i ? '#fff' : '#202024',
+          rx: 7,
+        }));
+      }
+
+      // Mỗi sơ đồ là một hàm vẽ vào <svg class="diagram" data-diagram="tên"> (viewBox 0 0 420 300).
+      // Quy ước lớp để hiệu ứng chung tự chạy: .n bật ra, .p vẽ dần, .bar chạy ngang, .col mọc lên,
+      // .cell bật lần lượt, .rise dâng lên, packet() tạo chấm đỏ chạy lặp. Dùng helper box/label/line/path/cells.
+      const diagrams = {
+        hero(svg) {
+          // Đường đi của yêu cầu từ máy thu ngân Hà Đông đến máy chủ bán hàng; chấm đỏ chạy dọc các chặng.
+          const items = ['TN-HD1', 'SW-HD', 'RT-HD', 'Nhà mạng', 'Internet', 'Máy chủ web'];
+          const w = 100, gap = 24, x0 = 20, last = items.length - 1;
+          items.forEach((c, i) => {
+            if (i < last) line(svg, x0 + i * (w + gap) + w, 122, x0 + (i + 1) * (w + gap), 122, { cls: 'n', opacity: 0.6 });
+            box(svg, x0 + i * (w + gap), 96, w, 52, c, { size: 11, weight: 600, fill: i === last ? RED : '#fff', stroke: i === last ? RED : '#ddd4d3', text: i === last ? '#fff' : '#202024' });
+          });
+          label(svg, 20, 70, 'Cửa hàng Hà Đông: từ máy thu ngân đến phần mềm bán hàng', { anchor: 'start', size: 11 });
+          label(svg, 380, 186, 'Yêu cầu dừng ở chặng nào?', { size: 12, weight: 600, fill: RED });
+          packet(svg, items.map((_, i) => [x0 + i * (w + gap) + w / 2, 84]), RED, 0.45);
+        },
+        net(svg) {
+          // Thiết bị đầu cuối, thiết bị trung gian, môi trường truyền dẫn và giao thức trong mạng Cầu Giấy.
+          label(svg, 55, 26, 'Thiết bị đầu cuối', { size: 10, weight: 600, fill: '#202024' });
+          label(svg, 285, 86, 'Thiết bị trung gian', { size: 10, weight: 600, fill: '#202024' });
+          line(svg, 100, 60, 165, 118, { opacity: 0.6 });
+          line(svg, 100, 125, 165, 125, { opacity: 0.6 });
+          line(svg, 100, 190, 165, 132, { opacity: 0.6 });
+          line(svg, 255, 125, 310, 125, { opacity: 0.6 });
+          line(svg, 360, 145, 360, 235, { opacity: 0.6 });
+          box(svg, 10, 40, 90, 40, 'TN-CG1');
+          box(svg, 10, 105, 90, 40, 'TN-CG2');
+          box(svg, 10, 170, 90, 40, 'QL-CG');
+          box(svg, 165, 105, 90, 40, 'SW-CG', { weight: 600 });
+          box(svg, 310, 105, 100, 40, 'RT-CG', { weight: 600 });
+          label(svg, 352, 194, 'Internet', { anchor: 'end', size: 10 });
+          box(svg, 300, 235, 110, 42, 'Máy chủ web', { fill: RED, stroke: RED, text: '#fff', weight: 600 });
+          label(svg, 10, 250, 'Môi trường: cáp, sóng Wi-Fi', { anchor: 'start', size: 10 });
+          label(svg, 10, 270, 'Giao thức: DNS, HTTP, TLS', { anchor: 'start', size: 10 });
+          packet(svg, [[100, 60], [165, 125], [255, 125], [310, 125], [360, 145], [360, 235]]);
+        },
+        fivestep(svg) {
+          // Năm bước: 1 hỏi DNS, 2 kết nối, 3 bắt tay TLS, 4 request, 5 response.
+          path(svg, 'M 65 100 C 65 55, 110 42, 160 42', { width: 1.6, opacity: 0.7 });
+          box(svg, 160, 20, 100, 44, 'DNS', { weight: 600 });
+          label(svg, 270, 46, '1 phân giải tên miền', { anchor: 'start', size: 10, fill: RED, weight: 600 });
+          box(svg, 15, 100, 100, 150, 'Client', { weight: 600, size: 12 });
+          label(svg, 65, 200, 'trình duyệt', { size: 10 });
+          box(svg, 300, 100, 105, 150, 'Server', { fill: RED, stroke: RED, text: '#fff', weight: 700, size: 12 });
+          label(svg, 352, 200, 'Nginx', { size: 10, fill: '#fff' });
+          const steps = ['2 kết nối TCP/443', '3 bắt tay TLS', '4 HTTP request', '5 HTTP response'];
+          steps.forEach((s, i) => {
+            const y = 128 + i * 35;
+            line(svg, 115, y, 300, y, { opacity: 0.6 });
+            label(svg, 207, y - 7, s, { size: 10, fill: '#202024' });
+          });
+          packet(svg, [[65, 100], [160, 42], [65, 100], [115, 198], [300, 198], [300, 233], [115, 233]], RED, 0.6);
+        },
+        hubswitch(svg) {
+          // Bên trái: Hub lặp tín hiệu ra mọi cổng. Bên phải: Switch chỉ chuyển ra cổng của MAC đích.
+          line(svg, 210, 10, 210, 290, { stroke: '#ddd4d3', opacity: 1, cls: 'n' });
+          label(svg, 100, 22, 'Hub: lặp tín hiệu', { size: 11, weight: 600, fill: '#202024' });
+          line(svg, 100, 82, 100, 128, { opacity: 0.8 });
+          line(svg, 85, 164, 45, 222, { opacity: 0.8 });
+          line(svg, 115, 164, 155, 222, { opacity: 0.8 });
+          box(svg, 60, 48, 80, 34, 'TN-CG1', { size: 10 });
+          box(svg, 60, 128, 80, 36, 'Hub', { weight: 600 });
+          box(svg, 5, 222, 80, 34, 'TN-CG2', { size: 10 });
+          box(svg, 115, 222, 80, 34, 'QL-CG', { size: 10 });
+          label(svg, 100, 282, 'tới mọi cổng', { size: 10 });
+          packet(svg, [[100, 82], [100, 128], [85, 164], [45, 222]]);
+          packet(svg, [[100, 82], [100, 128], [115, 164], [155, 222]]);
+
+          label(svg, 320, 22, 'Switch: tra bảng MAC', { size: 11, weight: 600, fill: '#202024' });
+          line(svg, 320, 82, 320, 128, { opacity: 0.8 });
+          line(svg, 305, 164, 265, 222, { stroke: '#b9b0af', opacity: 0.9, dash: '4 4', cls: 'n' });
+          line(svg, 335, 164, 375, 222, { opacity: 0.8 });
+          box(svg, 280, 48, 80, 34, 'TN-CG1', { size: 10 });
+          box(svg, 280, 128, 80, 36, 'SW-CG', { fill: RED, stroke: RED, text: '#fff', weight: 700 });
+          box(svg, 225, 222, 80, 34, 'TN-CG2', { size: 10 });
+          box(svg, 335, 222, 80, 34, 'QL-CG', { size: 10, stroke: RED });
+          label(svg, 320, 282, 'chỉ tới cổng 3', { size: 10 });
+          packet(svg, [[320, 82], [320, 128], [335, 164], [375, 222]]);
+        },
+        lanwan(svg) {
+          // Hai LAN của hai cửa hàng đi qua kết nối WAN của nhà mạng, qua Internet, tới máy chủ.
+          line(svg, 135, 70, 190, 132, { opacity: 0.7 });
+          line(svg, 135, 220, 190, 158, { opacity: 0.7 });
+          line(svg, 280, 145, 310, 145, { opacity: 0.7 });
+          box(svg, 5, 40, 130, 60, 'LAN Cầu Giấy', { weight: 600 });
+          label(svg, 70, 118, '10.10.1.x', { size: 10 });
+          box(svg, 5, 190, 130, 60, 'LAN Hà Đông', { weight: 600 });
+          label(svg, 70, 268, '10.10.2.x', { size: 10 });
+          label(svg, 178, 88, 'WAN', { size: 10, fill: RED, weight: 600 });
+          label(svg, 178, 210, 'WAN', { size: 10, fill: RED, weight: 600 });
+          box(svg, 190, 115, 90, 60, 'Internet', { rx: 30, weight: 600 });
+          box(svg, 310, 115, 105, 60, 'Máy chủ web', { fill: RED, stroke: RED, text: '#fff', weight: 600, size: 10 });
+          label(svg, 362, 193, '198.51.100.80', { size: 10 });
+          packet(svg, [[135, 220], [190, 158], [235, 145], [280, 145], [310, 145]]);
+          packet(svg, [[135, 70], [190, 132], [235, 145], [280, 145], [310, 145]]);
+        },
+        natpat(svg) {
+          // PAT ở RT-CG: hai địa chỉ bên trong dùng chung một địa chỉ công cộng, khác nhau ở số cổng.
+          line(svg, 125, 72, 165, 125, { opacity: 0.7 });
+          line(svg, 125, 192, 165, 145, { opacity: 0.7 });
+          line(svg, 255, 135, 300, 135, { opacity: 0.7 });
+          box(svg, 5, 50, 120, 44, 'TN-CG1', { weight: 600 });
+          label(svg, 65, 110, '10.10.1.11:50001', { size: 10 });
+          box(svg, 5, 170, 120, 44, 'TN-CG2', { weight: 600 });
+          label(svg, 65, 230, '10.10.1.12:50001', { size: 10 });
+          box(svg, 165, 105, 90, 60, 'RT-CG', { fill: RED, stroke: RED, text: '#fff', weight: 700 });
+          label(svg, 210, 183, 'PAT', { size: 10, fill: RED, weight: 600 });
+          box(svg, 300, 105, 115, 60, 'Máy chủ web', { weight: 600, size: 10 });
+          label(svg, 357, 183, '198.51.100.80:443', { size: 10 });
+          label(svg, 300, 30, 'Sau PAT', { size: 10, weight: 600, fill: '#202024' });
+          label(svg, 300, 48, '203.0.113.10:40001', { size: 10, fill: RED });
+          label(svg, 300, 64, '203.0.113.10:40002', { size: 10, fill: RED });
+          label(svg, 210, 280, 'Một địa chỉ công cộng, hai phiên khác cổng', { size: 10 });
+          packet(svg, [[125, 72], [165, 125], [255, 135], [300, 135]]);
+          packet(svg, [[125, 192], [165, 145], [255, 135], [300, 135]]);
+        },
+      };
+
+      diagrams.hero($('#hero-svg'));
+      $$('.diagram').forEach((svg) => diagrams[svg.dataset.diagram]?.(svg));
+
+      const slides = $$('.slide');
+      const dots = $('#navdots');
+      $('#totalNum').textContent = String(slides.length).padStart(2, '0');
+      slides.forEach((slide, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = index;
+        btn.title = slide.dataset.title || `Slide ${index + 1}`;
+        btn.setAttribute('aria-label', `Đến slide ${index + 1}: ${slide.dataset.title || ''}`);
+        btn.addEventListener('click', () => goTo(index));
+        dots.appendChild(btn);
+      });
+
+      let currentIndex = 0;
+      function goTo(index) {
+        currentIndex = Math.max(0, Math.min(slides.length - 1, index));
+        slides[currentIndex].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      function setActive(index) {
+        currentIndex = index;
+        $$('.navdots button').forEach((dot, i) => dot.classList.toggle('active', i === index));
+        $('#curNum').textContent = String(index + 1).padStart(2, '0');
+      }
+      setActive(0);
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) setActive(slides.indexOf(entry.target)); });
+      }, { threshold: 0.55 });
+      slides.forEach((slide) => observer.observe(slide));
+
+      $('#prevBtn').addEventListener('click', () => goTo(currentIndex - 1));
+      $('#nextBtn').addEventListener('click', () => goTo(currentIndex + 1));
+      window.addEventListener('keydown', (event) => {
+        if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); goTo(currentIndex + 1); }
+        if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); goTo(currentIndex - 1); }
+        if (event.key === 'Home') { event.preventDefault(); goTo(0); }
+        if (event.key === 'End') { event.preventDefault(); goTo(slides.length - 1); }
+      });
+      let wheelLock = false;
+      window.addEventListener('wheel', (event) => {
+        if (innerWidth <= 980 || Math.abs(event.deltaY) < 12 || wheelLock) return;
+        event.preventDefault();
+        wheelLock = true;
+        goTo(currentIndex + (event.deltaY > 0 ? 1 : -1));
+        setTimeout(() => (wheelLock = false), 760);
+      }, { passive: false });
+      window.addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        $('#progress').style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+      }, { passive: true });
+
+      if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.hero-kicker, .hero-title, .hero-sub, .hero-meta', { opacity: 0, y: 22, stagger: 0.12, duration: 0.7, ease: 'power2.out' });
+        gsap.from('#hero-svg .n', { opacity: 0, scale: 0.85, transformOrigin: 'center', stagger: 0.05, duration: 0.55, delay: 0.35, ease: 'back.out(1.4)' });
+
+        // Hiệu ứng chung cho mọi sơ đồ: nút bật lên, đường vẽ dần, thanh chạy ngang, chấm chạy lại khi vào khung
+        $$('.diagram').forEach((svg) => {
+          const nodes = $$('.n', svg), paths = $$('.p', svg), bars = $$('.bar, .col', svg);
+          const cellsEl = $$('.cell', svg), rise = $$('.rise', svg), pks = $$('.pk', svg);
+          paths.forEach((p) => {
+            const len = p.getTotalLength ? p.getTotalLength() : 400;
+            gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+          });
+          gsap.set(nodes, { opacity: 0, scale: 0.86, transformOrigin: 'center' });
+          gsap.set(bars, { scaleX: 0, transformOrigin: 'left center' });
+          $$('.col', svg).forEach((c) => gsap.set(c, { scaleX: 1, scaleY: 0, transformOrigin: 'center bottom' }));
+          gsap.set(cellsEl, { opacity: 0, scale: 0.6, transformOrigin: 'center' });
+          gsap.set(rise, { scaleY: 0, transformOrigin: 'center bottom' });
+          pks.forEach((d) => d.packetTimeline && d.packetTimeline.pause(0));
+          gsap.set(pks, { opacity: 0 });
+          ScrollTrigger.create({
+            trigger: svg.closest('.slide'),
+            start: 'top 62%',
+            once: true,
+            onEnter: () => {
+              const tl = gsap.timeline();
+              tl.to(nodes, { opacity: 1, scale: 1, stagger: 0.06, duration: 0.45, ease: 'back.out(1.6)' })
+                .to(paths, { strokeDashoffset: 0, stagger: 0.15, duration: 0.9, ease: 'power2.out' }, 0.2)
+                .to($$('.bar', svg), { scaleX: 1, stagger: 0.12, duration: 0.8, ease: 'power3.out' }, 0.25)
+                .to($$('.col', svg), { scaleY: 1, stagger: 0.12, duration: 0.5, ease: 'power2.out' }, 0.3)
+                .to(cellsEl, { opacity: 1, scale: 1, stagger: 0.09, duration: 0.3, ease: 'back.out(1.8)' }, 0.2)
+                .to(rise, { scaleY: 1, duration: 1.4, ease: 'power2.inOut' }, 0.5)
+                .to(pks, { opacity: 1, duration: 0.2 }, '-=0.2')
+                .add(() => pks.forEach((d) => d.packetTimeline && d.packetTimeline.restart()));
+            },
+          });
+        });
+
+        $$('.slide').slice(1).forEach((slide) => {
+          const targets = $$(':scope > .eyebrow, :scope > .slide-title, :scope > .lead, :scope > .agenda-grid, :scope > .pipeline, :scope > .two-code, :scope > .mini-table, :scope > .def, :scope > .risk-grid, :scope > .route-formula, :scope > .filter-stack, :scope > .compare-3, :scope > .callout, :scope > .content-grid, :scope > .code-layout, :scope > .outro-mark, :scope > .outro-title, :scope > .hero-sub, :scope > .summary-grid, :scope > .chip-row', slide);
+          if (!targets.length) return;
+          gsap.from(targets, { scrollTrigger: { trigger: slide, start: 'top 68%', once: true }, opacity: 0, y: 24, stagger: 0.1, duration: 0.65, ease: 'power2.out' });
+        });
+        $$('.rule-row').forEach((row, i) => gsap.from(row, { scrollTrigger: { trigger: row.closest('.slide'), start: 'top 60%', once: true }, opacity: 0, x: -24, delay: 0.3 + i * 0.18, duration: 0.55, ease: 'power2.out' }));
+      }
+    </script>
+  </body>
+</html>

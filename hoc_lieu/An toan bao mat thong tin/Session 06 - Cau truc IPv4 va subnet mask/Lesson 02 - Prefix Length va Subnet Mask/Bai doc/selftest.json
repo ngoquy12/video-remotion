@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Prefix /16 cho mask gồm 16 bit 1 rồi 16 bit 0: 11111111.11111111.00000000.00000000. Hai octet toàn bit 1 là 255, hai octet toàn bit 0 là 0, nên mask là 255.255.0.0."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Mask của /16 là 255.255.0.0. AND từng octet: 172 AND 255 = 172, 16 AND 255 = 16, 15 AND 0 = 0, 127 AND 0 = 0. Mạng gốc là 172.16.0.0."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "SRV-01 chỉ phục vụ các máy trong LAN văn phòng chính. Chi nhánh Đà Nẵng là một LAN khác ở thành phố khác, nên cần một liên kết WAN giữa hai LAN. Có Internet không đồng nghĩa với việc đã nối được hai LAN."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "PC-01 và PRN-01 cùng nằm trong LAN do Sao Biển quản lý, nên việc in không đi qua ISP. Ba việc còn lại đều có máy đích nằm ngoài LAN và phải đi qua đường nối tới ISP đang bị đứt."
+  }
+}

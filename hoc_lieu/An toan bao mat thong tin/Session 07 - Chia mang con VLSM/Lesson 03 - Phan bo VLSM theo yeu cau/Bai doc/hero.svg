@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Khối 10.20.0.0/22 chia cho năm mạng của Sao Biển, phần còn lại là dự phòng" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- ===== Hàng 1: toàn khối /22 ===== -->
+  <text x="50" y="52" font-size="13" font-weight="700" fill="#171719">Khối 10.20.0.0/22, 1024 địa chỉ</text>
+  <g font-size="12" fill="#57534e" text-anchor="middle">
+    <text x="50" y="74" text-anchor="start">10.20.0.0</text>
+    <text x="400" y="74">10.20.2.0</text>
+    <text x="575" y="74">10.20.3.0</text>
+    <text x="750" y="74" text-anchor="end">10.20.3.255</text>
+  </g>
+  <rect x="50" y="82" width="350" height="64" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <rect x="400" y="82" width="175" height="64" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+  <rect x="575" y="82" width="175" height="64" fill="#e7e0dd" stroke="#a8a29e" stroke-width="2"/>
+  <text x="225" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">HN-NV</text>
+  <text x="225" y="130" text-anchor="middle" font-size="13" fill="#be111c">10.20.0.0/23, 400 host</text>
+  <text x="487" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">10.20.2.0/24</text>
+  <text x="487" y="130" text-anchor="middle" font-size="12" fill="#57534e">bốn mạng nhỏ, dự phòng</text>
+  <text x="662" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">10.20.3.0/24</text>
+  <text x="662" y="130" text-anchor="middle" font-size="12" fill="#57534e">dự phòng</text>
+
+  <!-- đường phóng to -->
+  <g stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="6 5" fill="none">
+    <path d="M400 146 L50 250"/>
+    <path d="M575 146 L750 250"/>
+  </g>
+
+  <!-- ===== Hàng 2: phóng to 10.20.2.0/24 ===== -->
+  <text x="668" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#be111c">WAN /30</text>
+  <path d="M668 231 L668 250" stroke="#be111c" stroke-width="2"/>
+  <rect x="50" y="250" width="350" height="64" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <rect x="400" y="250" width="175" height="64" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <rect x="575" y="250" width="87.5" height="64" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <rect x="662.5" y="250" width="11" height="64" fill="#be111c"/>
+  <rect x="673.5" y="250" width="76.5" height="64" fill="#e7e0dd" stroke="#a8a29e" stroke-width="2"/>
+  <text x="225" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">DN-NV</text>
+  <text x="225" y="298" text-anchor="middle" font-size="13" fill="#be111c">10.20.2.0/25, 120 host</text>
+  <text x="487" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">DN-WIFI</text>
+  <text x="487" y="298" text-anchor="middle" font-size="13" fill="#be111c">/26, 60 host</text>
+  <text x="618" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">HN-SRV</text>
+  <text x="618" y="298" text-anchor="middle" font-size="12" fill="#be111c">/27</text>
+  <text x="712" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#171719">Dự</text>
+  <text x="712" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#171719">phòng</text>
+  <g font-size="12" fill="#57534e" text-anchor="middle">
+    <text x="50" y="334" text-anchor="start">10.20.2.0</text>
+    <text x="400" y="334">10.20.2.128</text>
+    <text x="566" y="334">10.20.2.192</text>
+    <text x="750" y="334" text-anchor="end">10.20.2.255</text>
+  </g>
+  <text x="50" y="362" font-size="13" fill="#57534e">Phóng to 10.20.2.0/24: mỗi mạng bắt đầu đúng ở địa chỉ trống kế tiếp</text>
+
+  <!-- chú thích -->
+  <rect x="50" y="384" width="22" height="16" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <text x="80" y="397" font-size="13" fill="#171719">Đã cấp, theo thứ tự lớn trước</text>
+  <rect x="320" y="384" width="22" height="16" fill="#e7e0dd" stroke="#a8a29e" stroke-width="2"/>
+  <text x="350" y="397" font-size="13" fill="#171719">Dự phòng: 10.20.2.228 – 10.20.2.255 và 10.20.3.0/24</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Bản ghi của các tên con như ftp.dantri.com. nằm trên máy chủ có thẩm quyền của tên miền dantri.com. Máy chủ gốc và máy chủ TLD com chỉ biết hỏi tiếp ở đâu, còn máy chủ DNS được cấp chỉ đi hỏi giùm máy khách."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Resolver xem bộ nhớ đệm trước khi hỏi máy chủ gốc. Kết quả còn 1200 giây trong TTL nên SRV-01 trả ngay cho PC-03, không gửi câu hỏi nào ra ngoài."
+  }
+}

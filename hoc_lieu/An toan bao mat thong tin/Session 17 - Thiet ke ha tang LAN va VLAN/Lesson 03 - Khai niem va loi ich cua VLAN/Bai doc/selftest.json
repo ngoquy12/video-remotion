@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Mỗi VLAN là một broadcast domain riêng. Frame broadcast đi vào cổng Fa0/1 thuộc VLAN 10 nên SW-01 chỉ gửi ra các cổng VLAN 10 còn lại, tức chỉ PC-02 nhận; PC-KT-01 ở VLAN 20 không nhận."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Máy khác VLAN không gửi frame trực tiếp cho nhau. PC-01 thấy 10.20.2.200 nằm ngoài mạng 10.20.0.0/24 nên gửi cho gateway của chính nó là 10.20.0.1; thiết bị tầng 3 định tuyến gói sang VLAN 40."
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="So sánh cấp mạng /24 theo lớp và cấp mạng /27 theo VLSM cho 20 máy chủ HN-SRV" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="712" height="176" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="44" y="232" width="712" height="176" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- ===== Trên: chia theo lớp ===== -->
+  <text x="64" y="78" font-size="16" font-weight="700" fill="#be111c">Chia theo lớp: HN-SRV nhận cả một mạng /24</text>
+  <text x="736" y="78" text-anchor="end" font-size="13" fill="#57534e">254 địa chỉ khả dụng</text>
+  <rect x="64" y="100" width="672" height="52" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <rect x="64" y="100" width="53" height="52" rx="8" fill="#15803d"/>
+  <text x="90" y="131" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">20</text>
+  <text x="426" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">234 địa chỉ bỏ trống, mạng khác không dùng được</text>
+  <text x="64" y="182" font-size="13" fill="#57534e">Ô xanh: 20 máy chủ đang dùng</text>
+  <text x="736" y="182" text-anchor="end" font-size="13" fill="#57534e">Khối /22 chỉ chứa 4 mạng /24 như vậy</text>
+
+  <!-- ===== Dưới: VLSM ===== -->
+  <text x="64" y="266" font-size="16" font-weight="700" fill="#15803d">VLSM: HN-SRV nhận một mạng /27</text>
+  <text x="736" y="266" text-anchor="end" font-size="13" fill="#57534e">30 địa chỉ khả dụng</text>
+  <rect x="64" y="288" width="672" height="52" rx="8" fill="#ffffff" stroke="#c9c2bd" stroke-width="2" stroke-dasharray="8 7"/>
+  <rect x="64" y="288" width="80" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="64" y="288" width="53" height="52" rx="8" fill="#15803d"/>
+  <text x="90" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">20</text>
+  <text x="440" y="320" text-anchor="middle" font-size="15" font-weight="600" fill="#57534e">Phần còn lại của khối dành cho các mạng khác</text>
+  <text x="64" y="370" font-size="13" fill="#57534e">Ô xanh: 20 máy chủ đang dùng; viền xanh: 10 địa chỉ dự phòng</text>
+  <text x="64" y="392" font-size="13" fill="#57534e">Số host cần 20, chọn 30 = 2^5 - 2, prefix 32 - 5 = /27</text>
+</svg>

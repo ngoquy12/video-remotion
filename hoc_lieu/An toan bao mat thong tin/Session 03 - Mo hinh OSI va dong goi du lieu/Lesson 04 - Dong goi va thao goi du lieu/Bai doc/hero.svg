@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Đóng gói và tháo gói: mỗi tầng thêm hoặc bỏ phần đầu, dữ liệu đổi tên data, segment, packet, frame, bit" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- ===== Hai mũi tên: đóng gói đi xuống, tháo gói đi lên ===== -->
+  <g stroke-width="5" stroke-linecap="round">
+    <path d="M58 66 L58 366" stroke="#be111c"/>
+    <path d="M92 84 L92 384" stroke="#15803d"/>
+  </g>
+  <polygon points="46,362 70,362 58,386" fill="#be111c"/>
+  <polygon points="80,88 104,88 92,64" fill="#15803d"/>
+
+  <!-- ===== Nhãn tầng ===== -->
+  <g font-size="14" font-weight="700" fill="#171719">
+    <text x="118" y="90">Tầng 7-5</text>
+    <text x="118" y="160">Tầng 4</text>
+    <text x="118" y="230">Tầng 3</text>
+    <text x="118" y="300">Tầng 2</text>
+    <text x="118" y="370">Tầng 1</text>
+  </g>
+
+  <!-- ===== Các khối dữ liệu ===== -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <!-- data -->
+    <rect x="430" y="62" width="160" height="44" rx="6" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="510" y="89" fill="#171719">Dữ liệu</text>
+    <!-- segment -->
+    <rect x="360" y="132" width="70" height="44" rx="6" fill="#be111c"/>
+    <text x="395" y="159" fill="#ffffff">H4</text>
+    <rect x="430" y="132" width="160" height="44" rx="6" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="510" y="159" fill="#171719">Dữ liệu</text>
+    <!-- packet -->
+    <rect x="290" y="202" width="70" height="44" rx="6" fill="#171719"/>
+    <text x="325" y="229" fill="#ffffff">H3</text>
+    <rect x="360" y="202" width="70" height="44" rx="6" fill="#be111c"/>
+    <text x="395" y="229" fill="#ffffff">H4</text>
+    <rect x="430" y="202" width="160" height="44" rx="6" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="510" y="229" fill="#171719">Dữ liệu</text>
+    <!-- frame -->
+    <rect x="220" y="272" width="70" height="44" rx="6" fill="#15803d"/>
+    <text x="255" y="299" fill="#ffffff">H2</text>
+    <rect x="290" y="272" width="70" height="44" rx="6" fill="#171719"/>
+    <text x="325" y="299" fill="#ffffff">H3</text>
+    <rect x="360" y="272" width="70" height="44" rx="6" fill="#be111c"/>
+    <text x="395" y="299" fill="#ffffff">H4</text>
+    <rect x="430" y="272" width="160" height="44" rx="6" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="510" y="299" fill="#171719">Dữ liệu</text>
+    <rect x="590" y="272" width="60" height="44" rx="6" fill="#15803d"/>
+    <text x="620" y="299" fill="#ffffff">T2</text>
+    <!-- bit -->
+    <rect x="220" y="342" width="430" height="44" rx="6" fill="#ffffff" stroke="#c9c2bd" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="435" y="369" fill="#57534e" font-weight="600" letter-spacing="3">0 1 1 0 1 0 0 1 1 1 0 1 0 0 1 0</text>
+  </g>
+
+  <!-- ===== Tên đơn vị dữ liệu ===== -->
+  <g font-size="15" font-weight="700" fill="#171719">
+    <text x="672" y="90">data</text>
+    <text x="672" y="160">segment</text>
+    <text x="672" y="230">packet</text>
+    <text x="672" y="300">frame</text>
+    <text x="672" y="370">bit</text>
+  </g>
+
+  <!-- ===== Chú thích ===== -->
+  <g font-size="13" font-weight="600">
+    <rect x="118" y="400" width="14" height="14" rx="3" fill="#be111c"/>
+    <text x="140" y="412" fill="#be111c">Đóng gói ở máy gửi: đi xuống</text>
+    <rect x="370" y="400" width="14" height="14" rx="3" fill="#15803d"/>
+    <text x="392" y="412" fill="#15803d">Tháo gói ở máy nhận: đi lên</text>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Dải 172.16.0.0/12 của RFC 1918 chạy từ 172.16.0.0 tới 172.31.255.255; octet hai 20 nằm trong 16 đến 31 nên 172.20.5.9 là địa chỉ riêng, không được định tuyến trên Internet. Không phải mọi địa chỉ 172.x đều riêng, và lớp không quyết định riêng hay công cộng."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Địa chỉ RFC 1918 không được định tuyến trên Internet. Router của mỗi nhà chạy NAT, đổi địa chỉ nguồn riêng thành địa chỉ công cộng do ISP cấp cho nhà đó, nên trên Internet không có hai nơi dùng cùng một địa chỉ."
+  }
+}

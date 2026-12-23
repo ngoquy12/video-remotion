@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="PC-01 gửi hai segment tới SRV-01, tầng 4 của SRV-01 chuyển cho Nginx hoặc DNS nội bộ theo port đích" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- ===== Bên trái: PC-01 và hai segment ===== -->
+  <rect x="40" y="44" width="310" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="125" y="68" width="140" height="56" rx="10" fill="#171719"/>
+  <text x="195" y="93" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">PC-01</text>
+  <text x="195" y="112" text-anchor="middle" font-size="12" fill="#f7f4f3">192.168.10.21</text>
+
+  <text x="64" y="160" font-size="12" font-weight="600" fill="#57534e">Mở trang đặt tour</text>
+  <rect x="60" y="168" width="270" height="62" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <text x="76" y="194" font-size="14" font-weight="700" fill="#be111c">TCP</text>
+  <text x="76" y="216" font-size="13" fill="#171719">nguồn 51001, đích 443</text>
+
+  <text x="64" y="268" font-size="12" font-weight="600" fill="#57534e">Hỏi DNS nội bộ</text>
+  <rect x="60" y="276" width="270" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="76" y="302" font-size="14" font-weight="700" fill="#15803d">UDP</text>
+  <text x="76" y="324" font-size="13" fill="#171719">nguồn 53210, đích 53</text>
+
+  <text x="195" y="380" text-anchor="middle" font-size="13" fill="#57534e">Port nguồn: dải dynamic</text>
+
+  <!-- ===== Đường tới SRV-01 ===== -->
+  <g stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M330 199 C370 199 380 130 416 128" stroke="#be111c"/>
+    <path d="M330 307 C380 307 380 140 416 138" stroke="#15803d"/>
+  </g>
+
+  <!-- ===== Bên phải: SRV-01 ===== -->
+  <rect x="400" y="44" width="360" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="580" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">SRV-01, 192.168.10.10</text>
+
+  <rect x="416" y="100" width="328" height="58" rx="10" fill="#171719"/>
+  <text x="580" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Tầng 4</text>
+  <text x="580" y="145" text-anchor="middle" font-size="12" fill="#f7f4f3">đọc port đích, chọn dịch vụ</text>
+
+  <g stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M478 160 L478 228" stroke="#be111c"/>
+    <path d="M580 160 L580 228" stroke="#15803d"/>
+    <path d="M682 160 L682 228" stroke="#c9c2bd" stroke-dasharray="8 7"/>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="428" y="230" width="100" height="100" rx="10" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+    <text x="478" y="272" font-size="24" font-weight="700" fill="#be111c">443</text>
+    <text x="478" y="296" font-size="13" font-weight="700" fill="#171719">Nginx</text>
+    <text x="478" y="315" font-size="12" fill="#57534e">TCP</text>
+
+    <rect x="530" y="230" width="100" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+    <text x="580" y="272" font-size="24" font-weight="700" fill="#15803d">53</text>
+    <text x="580" y="296" font-size="13" font-weight="700" fill="#171719">DNS nội bộ</text>
+    <text x="580" y="315" font-size="12" fill="#57534e">UDP</text>
+
+    <rect x="632" y="230" width="100" height="100" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="682" y="272" font-size="24" font-weight="700" fill="#171719">22</text>
+    <text x="682" y="296" font-size="13" font-weight="700" fill="#171719">SSH</text>
+    <text x="682" y="315" font-size="12" fill="#57534e">TCP</text>
+  </g>
+
+  <text x="580" y="380" text-anchor="middle" font-size="13" fill="#57534e">Mỗi port một dịch vụ, như mỗi phòng một chức năng</text>
+</svg>

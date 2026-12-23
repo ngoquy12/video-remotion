@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Năm nhu cầu của Sao Biển đổi ra prefix, xếp từ lớn đến nhỏ, tổng 740 trong khối 1024 địa chỉ" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="420" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="480" y="44" width="276" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- ===== Trái: danh sách đã sắp xếp ===== -->
+  <text x="64" y="76" font-size="15" font-weight="700" fill="#171719">Đã xếp từ lớn đến nhỏ</text>
+  <g font-size="12" font-weight="600" fill="#57534e">
+    <text x="80" y="104">Mạng</text>
+    <text x="210" y="104">Host cần</text>
+    <text x="310" y="104">Prefix</text>
+    <text x="380" y="104">Địa chỉ</text>
+  </g>
+  <g font-size="14" fill="#171719">
+    <rect x="64" y="114" width="384" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="80" y="141" font-weight="700">HN-NV</text><text x="210" y="141">400</text><text x="310" y="141" font-weight="700">/23</text><text x="380" y="141">512</text>
+    <rect x="64" y="166" width="384" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="80" y="193" font-weight="700">DN-NV</text><text x="210" y="193">120</text><text x="310" y="193" font-weight="700">/25</text><text x="380" y="193">128</text>
+    <rect x="64" y="218" width="384" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="80" y="245" font-weight="700">DN-WIFI</text><text x="210" y="245">60</text><text x="310" y="245" font-weight="700">/26</text><text x="380" y="245">64</text>
+    <rect x="64" y="270" width="384" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="80" y="297" font-weight="700">HN-SRV</text><text x="210" y="297">20</text><text x="310" y="297" font-weight="700">/27</text><text x="380" y="297">32</text>
+    <rect x="64" y="322" width="384" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="80" y="349" font-weight="700">WAN</text><text x="210" y="349">2</text><text x="310" y="349" font-weight="700">/30</text><text x="380" y="349">4</text>
+  </g>
+  <text x="64" y="392" font-size="13" fill="#57534e">Prefix = 32 - k, với 2^k - 2 không nhỏ hơn số host cần</text>
+
+  <!-- ===== Phải: khối /22 ===== -->
+  <text x="500" y="76" font-size="15" font-weight="700" fill="#171719">Khối 10.20.0.0/22</text>
+  <rect x="500" y="92" width="80" height="288" rx="6" fill="#ffffff" stroke="#c9c2bd" stroke-width="2" stroke-dasharray="7 6"/>
+  <rect x="500" y="92" width="80" height="144" fill="#15803d"/>
+  <rect x="500" y="236" width="80" height="36" fill="#4ade80"/>
+  <rect x="500" y="272" width="80" height="18" fill="#86efac"/>
+  <rect x="500" y="290" width="80" height="9" fill="#bbf7d0"/>
+  <rect x="500" y="299" width="80" height="2" fill="#171719"/>
+  <g font-size="13" fill="#171719">
+    <text x="596" y="168" font-weight="700">HN-NV 512</text>
+    <text x="596" y="258">DN-NV 128</text>
+    <text x="596" y="284">DN-WIFI 64</text>
+    <text x="596" y="306">HN-SRV 32, WAN 4</text>
+    <text x="596" y="346" fill="#be111c" font-weight="700">Dư 284</text>
+  </g>
+  <text x="500" y="398" font-size="13" font-weight="700" fill="#15803d">Tổng 740, không vượt 1024</text>
+</svg>

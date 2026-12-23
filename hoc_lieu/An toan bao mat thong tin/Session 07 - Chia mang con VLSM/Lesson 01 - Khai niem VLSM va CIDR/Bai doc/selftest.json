@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Trên dòng 2^k - 2, 30 nhỏ hơn 50 còn 62 là số nhỏ nhất không nhỏ hơn 50, ứng với k = 6, prefix 32 - 6 = /26. /27 chỉ có 30 host nên thiếu; /25 và /24 thừa nhiều hơn mức cần."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "VLSM (mặt nạ mạng con có độ dài thay đổi) cho mỗi mạng con trong cùng khối được cấp một prefix riêng, vừa với số host. Dùng chung một prefix là chia đều; chỉ chọn /8, /16, /24 là classful; mọi mạng con phải nằm trong khối được cấp."
+  }
+}

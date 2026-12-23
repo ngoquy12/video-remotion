@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Các lớp bảo vệ quanh SRV-01 và ba lớp bảo vệ của laptop" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- ===== Bên trái: các lớp quanh SRV-01 ===== -->
+  <rect x="44" y="44" width="456" height="362" rx="16" fill="#ffffff" stroke="#be111c" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="64" y="72" font-size="14" font-weight="700" fill="#be111c">Chính sách người dùng, đào tạo nhân sự</text>
+
+  <rect x="74" y="88" width="396" height="300" rx="14" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="94" y="114" font-size="14" font-weight="700" fill="#171719">Phòng kỹ thuật có khóa, camera</text>
+
+  <rect x="104" y="128" width="336" height="244" rx="12" fill="#f7f4f3" stroke="#171719" stroke-width="3"/>
+  <text x="124" y="154" font-size="14" font-weight="700" fill="#171719">Tủ rack khóa</text>
+
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="134" y="168" width="276" height="40" rx="8" fill="#171719"/>
+    <text x="272" y="193" fill="#ffffff">SW-01</text>
+    <rect x="134" y="218" width="276" height="40" rx="8" fill="#171719"/>
+    <text x="272" y="243" fill="#ffffff">R-01</text>
+    <rect x="134" y="268" width="276" height="88" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+    <text x="272" y="292" fill="#171719">SRV-01</text>
+  </g>
+  <g font-size="13" fill="#15803d" font-weight="600" text-anchor="middle">
+    <text x="272" y="316">TLS 1.3 (tầng 6)</text>
+    <text x="272" y="340">Trang đặt tour (tầng 7)</text>
+  </g>
+
+  <!-- ===== Bên phải: thiết bị đầu cuối ===== -->
+  <rect x="520" y="44" width="236" height="362" rx="16" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="638" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">Laptop của chị Lan</text>
+  <rect x="558" y="96" width="160" height="84" rx="6" fill="#f7f4f3" stroke="#171719" stroke-width="3"/>
+  <rect x="553" y="180" width="170" height="14" rx="4" fill="#171719"/>
+  <text x="638" y="136" text-anchor="middle" font-size="12" fill="#57534e">danh sách</text><text x="638" y="154" text-anchor="middle" font-size="12" fill="#57534e">khách hàng</text>
+
+  <g font-size="13" font-weight="600" fill="#171719" text-anchor="middle">
+    <rect x="540" y="222" width="196" height="40" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="638" y="247">Mật khẩu người dùng</text>
+    <rect x="540" y="272" width="196" height="40" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="638" y="297">Mật khẩu BIOS/UEFI</text>
+    <rect x="540" y="322" width="196" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="638" y="347">BitLocker mã hóa ổ đĩa</text>
+  </g>
+  <text x="638" y="388" text-anchor="middle" font-size="12" fill="#57534e">Ba lớp của thiết bị đầu cuối</text>
+</svg>

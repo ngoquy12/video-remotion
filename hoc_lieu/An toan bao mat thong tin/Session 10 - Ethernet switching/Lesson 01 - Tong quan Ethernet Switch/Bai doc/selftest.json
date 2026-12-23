@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Fa là viết tắt của FastEthernet, tốc độ 100 Mbps. Trong Fa0/12, số 0 là khối cổng và số 12 là số thứ tự cổng. Cổng uplink của Catalyst 2960 có tên Gi0/1, Gi0/2."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Ghi MAC nguồn của frame cùng cổng frame đi vào là việc học. Chuyển và lọc là quyết định dựa trên MAC đích; flooding là cách gửi khi chưa biết MAC đích."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "A",
+    "explanation": "Lúc gửi Discover, PC-05 chưa được cấp địa chỉ nào nên dùng 0.0.0.0 làm IP nguồn. Địa chỉ của R-01 là 10.20.0.1; Discover là broadcast trong LAN, không qua router."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Điều kiện thứ nhất là Discover phải đến được máy chủ. Router không chuyển tiếp broadcast nên Discover dừng ở mạng HN-NV; máy chủ ở mạng khác cần router bật DHCP relay."
+  }
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Địa chỉ MAC chia thành OUI và phần hãng gán; bốn văn phòng nối kiểu full mesh" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="410" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="470" y="44" width="286" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- ===== Bên trái: 6 byte của địa chỉ MAC ===== -->
+  <text x="249" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">Địa chỉ MAC: 6 byte, 48 bit</text>
+  <g font-size="20" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">
+    <rect x="66" y="112" width="56" height="52" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+    <text x="94" y="145" fill="#171719">00</text>
+    <rect x="128" y="112" width="56" height="52" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+    <text x="156" y="145" fill="#171719">00</text>
+    <rect x="190" y="112" width="56" height="52" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+    <text x="218" y="145" fill="#171719">0C</text>
+    <rect x="256" y="112" width="56" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+    <text x="284" y="145" fill="#171719">12</text>
+    <rect x="318" y="112" width="56" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+    <text x="346" y="145" fill="#171719">34</text>
+    <rect x="380" y="112" width="56" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+    <text x="408" y="145" fill="#171719">56</text>
+  </g>
+  <g stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M68 180 L68 190 L244 190 L244 180" stroke="#be111c"/>
+    <path d="M258 180 L258 190 L434 190 L434 180" stroke="#15803d"/>
+  </g>
+  <text x="156" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">OUI: 24 bit đầu</text>
+  <text x="156" y="238" text-anchor="middle" font-size="13" fill="#57534e">mã hãng, IEEE cấp</text>
+  <text x="346" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Hãng gán: 24 bit sau</text>
+  <text x="346" y="238" text-anchor="middle" font-size="13" fill="#57534e">mỗi card một số</text>
+  <rect x="66" y="266" width="370" height="44" rx="10" fill="#f7f4f3"/>
+  <text x="251" y="294" text-anchor="middle" font-size="14" fill="#171719">00:00:0C là một OUI của Cisco</text>
+  <rect x="66" y="322" width="370" height="64" rx="10" fill="#f7f4f3"/>
+  <text x="251" y="348" text-anchor="middle" font-size="14" font-family="Consolas, monospace" fill="#171719">AA:00:00:00:00:10</text>
+  <text x="251" y="372" text-anchor="middle" font-size="13" fill="#57534e">cùng địa chỉ với AA-00-00-00-00-10</text>
+
+  <!-- ===== Bên phải: full mesh 4 văn phòng ===== -->
+  <text x="613" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">Full mesh 4 văn phòng</text>
+  <g stroke="#be111c" stroke-width="4" stroke-linecap="round">
+    <path d="M553 136 L673 136"/>
+    <path d="M553 296 L673 296"/>
+    <path d="M533 156 L533 276"/>
+    <path d="M693 156 L693 276"/>
+    <path d="M553 156 L673 276"/>
+    <path d="M673 156 L553 276"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <rect x="493" y="114" width="80" height="44" rx="10" fill="#171719"/>
+    <text x="533" y="141">Hà Nội</text>
+    <rect x="653" y="114" width="80" height="44" rx="10" fill="#171719"/>
+    <text x="693" y="141">Đà Nẵng</text>
+    <rect x="493" y="274" width="80" height="44" rx="10" fill="#171719"/>
+    <text x="533" y="301">Hải Phòng</text>
+    <rect x="653" y="274" width="80" height="44" rx="10" fill="#171719"/>
+    <text x="693" y="301">Cần Thơ</text>
+  </g>
+  <text x="613" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">4 · 3 / 2 = 6 đường</text>
+  <text x="613" y="380" text-anchor="middle" font-size="13" fill="#57534e">mỗi văn phòng nối 3 văn phòng</text>
+</svg>

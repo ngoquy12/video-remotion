@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="SW-01 chia thành VLAN 10 và VLAN 20; broadcast của PC-01 chỉ tới PC-02, dữ liệu sang VLAN 20 phải qua R-01" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- Đường logic VLAN 10 sang VLAN 20 qua R-01 -->
+  <path d="M278 214 C278 130 330 78 400 78 C470 78 522 130 522 214" fill="none" stroke="#be111c" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+
+  <!-- R-01 -->
+  <rect x="330" y="48" width="140" height="58" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="400" y="73" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">R-01</text>
+  <text x="400" y="93" text-anchor="middle" font-size="12" fill="#57534e">thiết bị tầng 3</text>
+  <text x="560" y="74" font-size="13" font-weight="600" fill="#be111c">Khác VLAN: đi qua R-01</text>
+  <text x="560" y="94" font-size="12" fill="#57534e">cổng Fa0/24 là trunk</text>
+
+  <!-- SW-01 -->
+  <rect x="150" y="180" width="500" height="100" rx="12" fill="#171719"/>
+  <text x="400" y="202" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">SW-01</text>
+  <rect x="166" y="214" width="224" height="52" rx="8" fill="#dcfce7"/>
+  <text x="278" y="245" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">VLAN 10 KINH-DOANH</text>
+  <rect x="410" y="214" width="224" height="52" rx="8" fill="#fde8e8"/>
+  <text x="522" y="245" text-anchor="middle" font-size="14" font-weight="700" fill="#be111c">VLAN 20 KE-TOAN</text>
+
+  <!-- Dây nối -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M200 280 L200 336" stroke="#15803d"/>
+    <path d="M340 280 L340 336" stroke="#15803d" stroke-dasharray="8 7"/>
+    <path d="M460 280 L460 336" stroke="#c9c2bd"/>
+    <path d="M600 280 L600 336" stroke="#c9c2bd"/>
+  </g>
+
+  <!-- Máy tính -->
+  <g font-size="14" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="150" y="336" width="100" height="46" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+    <text x="200" y="364">PC-01</text>
+    <rect x="290" y="336" width="100" height="46" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+    <text x="340" y="364">PC-02</text>
+    <rect x="410" y="336" width="100" height="46" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="460" y="364">PC-KT-01</text>
+    <rect x="550" y="336" width="100" height="46" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="600" y="364">PC-KT-02</text>
+  </g>
+  <text x="270" y="406" text-anchor="middle" font-size="13" fill="#15803d">Broadcast của PC-01 chỉ tới PC-02</text>
+  <text x="530" y="406" text-anchor="middle" font-size="13" fill="#57534e">Không nhận broadcast của VLAN 10</text>
+</svg>

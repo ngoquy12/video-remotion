@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "255 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1, nên cả 8 bit đều bằng 1: 11111111. Đây là giá trị lớn nhất của một octet; 100000000 có 9 bit, bằng 256."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Dải 172.16.0.0/12 cố định 12 bit đầu: octet 172 và 4 bit đầu 0001 của octet hai. 20 = 00010100 có 4 bit đầu 0001, nên 172.20.1.5 thuộc dải này (172.16.0.0 đến 172.31.255.255)."
+  }
+}

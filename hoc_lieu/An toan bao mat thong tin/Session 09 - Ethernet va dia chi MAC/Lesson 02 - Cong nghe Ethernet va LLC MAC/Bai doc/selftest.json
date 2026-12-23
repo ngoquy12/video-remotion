@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "A",
+    "explanation": "Tầng Data Link chia thành hai tầng con: LLC ở phía trên, giao tiếp với tầng 3; MAC ở phía dưới, giáp tầng 1, lo đánh địa chỉ và truy cập môi trường. Physical là tầng 1, Network Access là tên tầng của TCP/IP, không phải tầng con."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "USB Wi-Fi là một card mạng (NIC) có tầng con MAC, tầng 1 và địa chỉ MAC riêng. Gắn vào máy là thêm một NIC và một địa chỉ MAC; card Ethernet giữ nguyên MAC, LLC và giao thức tầng 3 không đổi."
+  }
+}

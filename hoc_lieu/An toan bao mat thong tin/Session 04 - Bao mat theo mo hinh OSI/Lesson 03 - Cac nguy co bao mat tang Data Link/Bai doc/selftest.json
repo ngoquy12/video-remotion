@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "PC-01 hỏi MAC của 192.168.10.1 và tin câu trả lời giả của LAPTOP-LA, nên bảng ARP của PC-01 ghi sai CC:00:00:00:00:99. Bảng MAC của SW-01 vẫn đúng: MAC đó thật sự nằm ở cổng 15."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Frame tầng 2 chỉ đi trong một LAN; khi qua router, frame cũ bị bỏ và đoạn sau dùng frame mới. Muốn trả lời ARP cho PC-01, thiết bị phải ở trong LAN Hà Nội."
+  }
+}

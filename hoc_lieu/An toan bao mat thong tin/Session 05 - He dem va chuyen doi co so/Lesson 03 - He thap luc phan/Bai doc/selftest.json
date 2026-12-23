@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Nhóm 4 bit từ phải sang: 0111 = 4 + 2 + 1 = 7 và 1101 = 8 + 4 + 1 = 13, tức D. Ghép theo thứ tự trái sang phải được D7."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "B = 11 ở vị trí 1 (trọng số 16), 5 ở vị trí 0 (trọng số 1): 11·16 + 5 = 176 + 5 = 181."
+  }
+}

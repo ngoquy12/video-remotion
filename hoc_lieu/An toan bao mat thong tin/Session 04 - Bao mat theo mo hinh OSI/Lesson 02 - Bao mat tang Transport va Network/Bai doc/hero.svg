@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="R-01 xét gói từ chi nhánh Đà Nẵng tới SRV-01 theo bảng luật ACL" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- Hai vùng mạng -->
+  <rect x="40" y="44" width="250" height="150" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="165" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">Đà Nẵng, 192.168.20.x</text>
+  <rect x="320" y="44" width="440" height="150" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="540" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">Hà Nội, 192.168.10.x</text>
+
+  <!-- Đường nối -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M150 124 L180 124" stroke="#15803d"/>
+    <path d="M260 124 L350 124" stroke="#15803d"/>
+    <path d="M460 124 L520 124" stroke="#15803d"/>
+    <path d="M600 124 L640 124" stroke="#15803d"/>
+  </g>
+
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="56" y="100" width="94" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="103" y="129" fill="#171719">PC-DN-01</text>
+    <rect x="180" y="100" width="80" height="48" rx="8" fill="#171719"/>
+    <text x="220" y="129" fill="#ffffff">R-02</text>
+    <rect x="350" y="96" width="110" height="56" rx="8" fill="#be111c"/>
+    <text x="405" y="121" fill="#ffffff">R-01</text>
+    <text x="405" y="140" fill="#ffffff" font-size="12" font-weight="600">xét ACL</text>
+    <rect x="520" y="100" width="80" height="48" rx="8" fill="#171719"/>
+    <text x="560" y="129" fill="#ffffff">SW-01</text>
+    <rect x="640" y="100" width="100" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+    <text x="690" y="129" fill="#171719">SRV-01</text>
+  </g>
+  <text x="405" y="178" text-anchor="middle" font-size="12" fill="#57534e">mọi gói từ Đà Nẵng đi qua R-01</text>
+
+  <!-- Bảng luật ACL -->
+  <rect x="40" y="214" width="470" height="196" rx="14" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+  <text x="60" y="242" font-size="14" font-weight="700" fill="#171719">Bảng luật ACL trên R-01 (xét từ trên xuống)</text>
+  <rect x="56" y="256" width="438" height="40" rx="8" fill="#dcfce7"/>
+  <text x="72" y="281" font-size="13" font-weight="600" fill="#15803d">Luật 1: cho phép TCP 443 từ 192.168.20.x tới SRV-01</text>
+  <rect x="56" y="304" width="438" height="40" rx="8" fill="#fde8e8"/>
+  <text x="72" y="329" font-size="13" font-weight="600" fill="#be111c">Luật 2: chặn mọi gói khác từ 192.168.20.x tới SRV-01</text>
+  <text x="72" y="374" font-size="12" fill="#57534e">Gặp luật khớp đầu tiên thì dừng; không khớp luật nào thì chặn.</text>
+
+  <!-- Kết quả hai gói -->
+  <rect x="530" y="214" width="230" height="196" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="645" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">Kết quả</text>
+  <rect x="546" y="256" width="198" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="645" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">TCP 443: cho qua</text>
+  <text x="645" y="299" text-anchor="middle" font-size="12" fill="#57534e">khớp luật 1</text>
+  <rect x="546" y="324" width="198" height="56" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <text x="645" y="347" text-anchor="middle" font-size="13" font-weight="700" fill="#be111c">TCP 22: chặn</text>
+  <text x="645" y="367" text-anchor="middle" font-size="12" fill="#57534e">khớp luật 2</text>
+</svg>

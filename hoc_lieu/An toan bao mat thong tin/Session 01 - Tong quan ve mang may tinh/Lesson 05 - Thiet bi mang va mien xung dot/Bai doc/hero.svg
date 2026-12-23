@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="So sánh Hub và Switch khi PC-01 gửi dữ liệu cho SRV-01" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="410" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- ===== Bên trái: Hub ===== -->
+  <text x="217" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#be111c">Hub: lặp ra mọi cổng</text>
+  <!-- đường nối -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M112 152 L190 210" stroke="#be111c"/>
+    <path d="M244 210 L322 152" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M190 262 L112 318" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M244 262 L322 318" stroke="#be111c" stroke-dasharray="8 7"/>
+  </g>
+  <rect x="157" y="206" width="120" height="60" rx="10" fill="#171719"/>
+  <text x="217" y="242" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Hub</text>
+  <g font-size="14" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="64" y="104" width="96" height="48" rx="8" fill="#fde8e8" stroke="#171719" stroke-width="3"/>
+    <text x="112" y="133">PC-01</text>
+    <rect x="274" y="104" width="96" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="322" y="133">SRV-01</text>
+    <rect x="64" y="318" width="96" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="112" y="347">PC-02</text>
+    <rect x="274" y="318" width="96" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="322" y="347">PC-03</text>
+  </g>
+  <text x="112" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="#be111c">Gửi</text>
+  <text x="322" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">Đích</text>
+  <text x="217" y="392" text-anchor="middle" font-size="13" fill="#57534e">Cả ba máy đều nhận tín hiệu</text>
+
+  <!-- ===== Bên phải: Switch ===== -->
+  <text x="583" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">Switch: chỉ ra cổng đích</text>
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M478 152 L556 210" stroke="#15803d"/>
+    <path d="M610 210 L688 152" stroke="#15803d" stroke-dasharray="8 7"/>
+    <path d="M556 262 L478 318" stroke="#c9c2bd"/>
+    <path d="M610 262 L688 318" stroke="#c9c2bd"/>
+  </g>
+  <rect x="523" y="206" width="120" height="60" rx="10" fill="#171719"/>
+  <text x="583" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SW-01</text>
+  <text x="583" y="252" text-anchor="middle" font-size="12" fill="#f7f4f3">có bảng MAC</text>
+  <g font-size="14" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="430" y="104" width="96" height="48" rx="8" fill="#fde8e8" stroke="#171719" stroke-width="3"/>
+    <text x="478" y="133">PC-01</text>
+    <rect x="640" y="104" width="96" height="48" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+    <text x="688" y="133">SRV-01</text>
+    <rect x="430" y="318" width="96" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="478" y="347">PC-02</text>
+    <rect x="640" y="318" width="96" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="688" y="347">PC-03</text>
+  </g>
+  <text x="478" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="#be111c">Gửi, cổng 1</text>
+  <text x="688" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="#15803d">Đích, cổng 10</text>
+  <text x="583" y="392" text-anchor="middle" font-size="13" fill="#57534e">Chỉ SRV-01 nhận frame</text>
+</svg>

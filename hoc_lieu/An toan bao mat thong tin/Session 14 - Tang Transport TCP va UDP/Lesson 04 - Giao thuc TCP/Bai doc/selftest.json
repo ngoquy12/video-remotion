@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Với segment dữ liệu, ACK = SEQ + số byte = 5000 + 1460 = 6460, là byte tiếp theo bên nhận đang chờ. Không cộng thêm 1."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Theo thứ tự URG, ACK, PSH, RST, SYN, FIN, bit thứ tư là RST: kết nối bị hủy ngay do lỗi."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Kiểu dynamic nghĩa là mục do ARP tự học: khi PC-01 gửi cho PC-02 mà chưa có MAC, ARP hỏi và ghi kết quả vào cache. Mục nhập tay hoặc do hệ điều hành tạo có kiểu static."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "ARP cache nằm trên RAM, không ghi xuống ổ đĩa, nên khởi động lại thì không còn mục dynamic nào. Máy sẽ hỏi lại khi cần gửi."
+  }
+}

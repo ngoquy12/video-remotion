@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Broadcast từ PC-01 khi hai switch nối thẳng và khi router chia hai LAN" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="410" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- ===== Bên trái: switch nối thẳng switch ===== -->
+  <text x="217" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#be111c">SW-KT nối thẳng SW-01</text>
+  <rect x="60" y="94" width="314" height="270" rx="12" fill="#fde8e8" stroke="#be111c" stroke-width="2" stroke-dasharray="9 6"/>
+  <text x="217" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#be111c">1 broadcast domain</text>
+  <g stroke="#be111c" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M122 172 L122 218"/>
+    <path d="M172 240 L262 240" stroke-dasharray="8 7"/>
+    <path d="M312 262 L312 308" stroke-dasharray="8 7"/>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="74" y="128" width="96" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="122" y="155" fill="#171719">PC-01</text>
+    <rect x="74" y="218" width="96" height="44" rx="8" fill="#171719"/>
+    <text x="122" y="245" fill="#ffffff">SW-01</text>
+    <rect x="264" y="218" width="96" height="44" rx="8" fill="#171719"/>
+    <text x="312" y="245" fill="#ffffff">SW-KT</text>
+    <rect x="256" y="308" width="112" height="44" rx="8" fill="#ffffff" stroke="#be111c" stroke-width="3"/>
+    <text x="312" y="335" fill="#171719">PC-KT-01</text>
+  </g>
+  <text x="122" y="294" text-anchor="middle" font-size="12" fill="#57534e">Kinh doanh</text>
+  <text x="217" y="390" text-anchor="middle" font-size="13" fill="#57534e">Broadcast tới cả phòng Kế toán</text>
+
+  <!-- ===== Bên phải: router chia hai LAN ===== -->
+  <text x="583" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">R-01 chia hai LAN</text>
+  <rect x="426" y="94" width="150" height="270" rx="12" fill="#fde8e8" stroke="#be111c" stroke-width="2" stroke-dasharray="9 6"/>
+  <rect x="640" y="94" width="104" height="270" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2" stroke-dasharray="9 6"/>
+  <text x="501" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#be111c">LAN Kinh doanh</text>
+  <text x="692" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">LAN Kế toán</text>
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M488 172 L488 218" stroke="#be111c"/>
+    <path d="M536 240 L560 240" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M630 240 L644 240" stroke="#c9c2bd"/>
+    <path d="M692 262 L692 308" stroke="#c9c2bd"/>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="440" y="128" width="96" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="488" y="155" fill="#171719">PC-01</text>
+    <rect x="440" y="218" width="96" height="44" rx="8" fill="#171719"/>
+    <text x="488" y="245" fill="#ffffff">SW-01</text>
+    <rect x="560" y="214" width="70" height="52" rx="10" fill="#be111c"/>
+    <text x="595" y="245" fill="#ffffff">R-01</text>
+    <rect x="648" y="218" width="88" height="44" rx="8" fill="#171719"/>
+    <text x="692" y="245" fill="#ffffff">SW-KT</text>
+    <rect x="648" y="308" width="88" height="44" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+    <text x="692" y="335" font-size="13" fill="#171719">PC-KT-01</text>
+  </g>
+  <text x="583" y="390" text-anchor="middle" font-size="13" fill="#57534e">Broadcast dừng ở cổng router</text>
+</svg>

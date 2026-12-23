@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "MAC đích AA:00:00:00:00:10 có trong bảng ở Fa0/10, khác cổng vào Fa0/6, nên switch forwarding: chỉ gửi ra Fa0/10."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "FF:FF:FF:FF:FF:FF là broadcast. Switch không tra bảng mà gửi tràn ra mọi cổng đang hoạt động, trừ cổng vào Fa0/12."
+  }
+}

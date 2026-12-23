@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Sao Biển và khách sạn cùng dùng dải riêng 10.x, trên Internet mỗi bên chỉ hiện một địa chỉ công cộng" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- Mạng riêng Sao Biển -->
+  <rect x="44" y="44" width="250" height="170" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="169" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Sao Biển: mạng riêng</text>
+  <g font-size="13" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="64" y="86" width="210" height="34" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="2"/>
+    <text x="169" y="108">Máy HN-NV 10.20.0.21</text>
+    <rect x="64" y="128" width="210" height="34" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="2"/>
+    <text x="169" y="150">R-01 phía LAN 10.20.0.1</text>
+  </g>
+  <text x="169" y="196" text-anchor="middle" font-size="12" fill="#57534e">RFC 1918, không ra Internet</text>
+
+  <!-- Mạng riêng khách sạn -->
+  <rect x="44" y="236" width="250" height="170" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="169" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Khách sạn: mạng riêng</text>
+  <g font-size="13" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="64" y="278" width="210" height="34" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="2"/>
+    <text x="169" y="300">Laptop Minh 10.20.0.35</text>
+    <rect x="64" y="320" width="210" height="34" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+    <text x="169" y="342">Router khách sạn 10.20.0.1</text>
+  </g>
+  <text x="169" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#be111c">trùng 10.20.0.1 với Sao Biển</text>
+
+  <!-- NAT -->
+  <g stroke="#171719" stroke-width="3" fill="none">
+    <path d="M294 145 L360 145"/>
+    <path d="M294 337 L360 337"/>
+    <path d="M460 145 L520 210"/>
+    <path d="M460 337 L520 270"/>
+  </g>
+  <rect x="360" y="120" width="100" height="50" rx="10" fill="#171719"/>
+  <text x="410" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">NAT</text>
+  <text x="410" y="160" text-anchor="middle" font-size="11" fill="#f7f4f3">trên R-01</text>
+  <rect x="360" y="312" width="100" height="50" rx="10" fill="#171719"/>
+  <text x="410" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">NAT</text>
+  <text x="410" y="352" text-anchor="middle" font-size="11" fill="#f7f4f3">router khách sạn</text>
+  <text x="410" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#be111c">203.0.113.25</text>
+  <text x="410" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#be111c">192.0.2.80</text>
+
+  <!-- Internet -->
+  <rect x="520" y="160" width="236" height="160" rx="16" fill="#ffffff" stroke="#be111c" stroke-width="2"/>
+  <text x="638" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">Internet: địa chỉ công cộng</text>
+  <text x="638" y="220" text-anchor="middle" font-size="13" fill="#171719">chỉ thấy 203.0.113.25</text>
+  <text x="638" y="242" text-anchor="middle" font-size="13" fill="#171719">và 192.0.2.80</text>
+  <rect x="558" y="260" width="160" height="40" rx="8" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+  <text x="638" y="285" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">Website 198.51.100.40</text>
+  <text x="638" y="352" text-anchor="middle" font-size="12" fill="#57534e">10.20.x.x không đi trên Internet</text>
+</svg>

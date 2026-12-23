@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Sáu cổng của R-01 và R-02 với địa chỉ theo kế hoạch, và bốn dấu nhắc khi cấu hình một cổng" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="mui" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#be111c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- ===== Sơ đồ hai router ===== -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M200 92 L250 135" stroke="#171719"/>
+    <path d="M200 222 L250 175" stroke="#171719"/>
+    <path d="M350 155 L450 155" stroke="#be111c"/>
+    <path d="M550 135 L600 92" stroke="#171719"/>
+    <path d="M550 175 L600 222" stroke="#171719"/>
+  </g>
+  <rect x="250" y="122" width="100" height="66" rx="10" fill="#171719"/>
+  <text x="300" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">R-01</text>
+  <text x="300" y="172" text-anchor="middle" font-size="12" fill="#f7f4f3">Hà Nội</text>
+  <rect x="450" y="122" width="100" height="66" rx="10" fill="#171719"/>
+  <text x="500" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">R-02</text>
+  <text x="500" y="172" text-anchor="middle" font-size="12" fill="#f7f4f3">Đà Nẵng</text>
+
+  <text x="400" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#be111c">WAN /30</text>
+  <text x="356" y="176" font-size="11" fill="#171719">g0/0</text>
+  <text x="356" y="190" font-size="11" fill="#171719">.225</text>
+  <text x="444" y="176" text-anchor="end" font-size="11" fill="#171719">g0/0</text>
+  <text x="444" y="190" text-anchor="end" font-size="11" fill="#171719">.226</text>
+
+  <g stroke="#171719" stroke-width="2">
+    <rect x="40" y="64" width="160" height="56" rx="8" fill="#ffffff"/>
+    <rect x="40" y="194" width="160" height="56" rx="8" fill="#ffffff"/>
+    <rect x="600" y="64" width="160" height="56" rx="8" fill="#ffffff"/>
+    <rect x="600" y="194" width="160" height="56" rx="8" fill="#ffffff"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#171719" text-anchor="middle">
+    <text x="120" y="86">HN-NV /23</text>
+    <text x="120" y="216">HN-SRV /27</text>
+    <text x="680" y="86">DN-NV /25</text>
+    <text x="680" y="216">DN-WIFI /26</text>
+  </g>
+  <g font-size="12" fill="#57534e" text-anchor="middle">
+    <text x="120" y="106">g0/1: 10.20.0.1</text>
+    <text x="120" y="236">g0/2: 10.20.2.193</text>
+    <text x="680" y="106">g0/1: 10.20.2.1</text>
+    <text x="680" y="236">g0/2: 10.20.2.129</text>
+  </g>
+
+  <!-- ===== Bốn dấu nhắc ===== -->
+  <rect x="40" y="282" width="720" height="128" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="60" y="308" font-size="13" font-weight="700" fill="#171719">Đi qua bốn dấu nhắc để cấu hình cổng g0/1 của R-01</text>
+  <g stroke="#be111c" stroke-width="3" fill="none" marker-end="url(#mui)">
+    <path d="M200 362 L222 362"/>
+    <path d="M382 362 L404 362"/>
+    <path d="M564 362 L586 362"/>
+  </g>
+  <g stroke="#171719" stroke-width="2">
+    <rect x="56" y="326" width="144" height="70" rx="8" fill="#f7f4f3"/>
+    <rect x="236" y="326" width="146" height="70" rx="8" fill="#f7f4f3"/>
+    <rect x="418" y="326" width="146" height="70" rx="8" fill="#f7f4f3"/>
+    <rect x="600" y="326" width="144" height="70" rx="8" fill="#dcfce7" stroke="#15803d"/>
+  </g>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#171719" text-anchor="middle">
+    <text x="128" y="356">R-01&gt;</text>
+    <text x="309" y="356">R-01#</text>
+    <text x="491" y="356">R-01(config)#</text>
+    <text x="672" y="356">R-01(config-if)#</text>
+  </g>
+  <g font-size="11" fill="#57534e" text-anchor="middle">
+    <text x="128" y="380">người dùng</text>
+    <text x="309" y="380">sau enable</text>
+    <text x="491" y="380">sau configure terminal</text>
+    <text x="672" y="380">sau interface g0/1</text>
+  </g>
+</svg>

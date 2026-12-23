@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "D",
+    "explanation": "Cổng nhận địa chỉ khả dụng đầu tiên 10.20.2.193 của mạng 10.20.2.192/27, kèm mask thập phân của /27 là 255.255.255.224. Lệnh ip address không nhận dạng /27, và 10.20.2.192 là địa chỉ mạng."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "administratively down nghĩa là cổng đang tắt bằng lệnh; địa chỉ đã có nên không cần gõ lại. Vào interface g0/1 và gõ no shutdown để bật cổng; kiểm tra cáp chỉ cần khi Status là down."
+  }
+}

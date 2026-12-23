@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "D",
+    "explanation": "Frame gồm MAC đích 6, MAC nguồn 6, Type 2, Data và FCS 4 byte: 6 + 6 + 2 + 200 + 4 = 218 byte. Preamble và SFD không tính vào frame."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "FF:FF:FF:FF:FF:FF là địa chỉ broadcast, 48 bit toàn 1. Mọi máy trong LAN đều nhận frame có MAC đích này."
+  }
+}

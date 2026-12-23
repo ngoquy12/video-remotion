@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Ba hướng Network, System, Security cùng dựa trên lập trình và tự động hóa" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- đường nối giữa ba hướng -->
+  <g stroke="#8b8580" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7">
+    <path d="M262 170 L298 170"/>
+    <path d="M502 170 L538 170"/>
+  </g>
+  <!-- đường nối xuống thanh nền -->
+  <g stroke="#8b8580" stroke-width="3" stroke-linecap="round">
+    <path d="M160 282 L160 332"/>
+    <path d="M400 282 L400 332"/>
+    <path d="M640 282 L640 332"/>
+  </g>
+
+  <!-- Network -->
+  <g>
+    <rect x="58" y="60" width="204" height="222" rx="14" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="160" y="98" text-anchor="middle" font-size="22" font-weight="700" fill="#171719">Network</text>
+    <text x="160" y="124" text-anchor="middle" font-size="12" fill="#57534e">kết nối, chuyển mạch, định tuyến</text>
+    <rect x="100" y="146" width="120" height="50" rx="8" fill="#171719"/>
+    <g fill="#f7f4f3">
+      <rect x="117" y="174" width="14" height="12" rx="2"/><rect x="139" y="174" width="14" height="12" rx="2"/>
+      <rect x="161" y="174" width="14" height="12" rx="2"/><rect x="183" y="174" width="14" height="12" rx="2"/>
+    </g>
+    <text x="160" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">SW-01</text>
+    <text x="160" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#171719">Nối PC-12 vào SW-01</text>
+    <text x="160" y="258" text-anchor="middle" font-size="12" fill="#57534e">việc về kết nối</text>
+  </g>
+
+  <!-- System -->
+  <g>
+    <rect x="298" y="60" width="204" height="222" rx="14" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="400" y="98" text-anchor="middle" font-size="22" font-weight="700" fill="#171719">System</text>
+    <text x="400" y="124" text-anchor="middle" font-size="12" fill="#57534e">máy chủ và dịch vụ</text>
+    <rect x="350" y="140" width="100" height="66" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <rect x="360" y="150" width="80" height="18" rx="4" fill="#ece7e4"/>
+    <rect x="360" y="174" width="80" height="22" rx="4" fill="#be111c"/>
+    <circle cx="370" cy="159" r="4" fill="#15803d"/>
+    <text x="400" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Nginx</text>
+    <text x="400" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#171719">Cập nhật Nginx trên SRV-01</text>
+    <text x="400" y="258" text-anchor="middle" font-size="12" fill="#57534e">việc về máy chủ và dịch vụ</text>
+  </g>
+
+  <!-- Security -->
+  <g>
+    <rect x="538" y="60" width="204" height="222" rx="14" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="640" y="98" text-anchor="middle" font-size="22" font-weight="700" fill="#171719">Security</text>
+    <text x="640" y="124" text-anchor="middle" font-size="12" fill="#57534e">kiểm soát và bảo vệ hệ thống</text>
+    <path d="M640 138 L676 150 L676 178 C676 194 660 204 640 210 C620 204 604 194 604 178 L604 150 Z" fill="#fde8e8" stroke="#be111c" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="628" y="170" width="24" height="20" rx="3" fill="#be111c"/>
+    <path d="M633 170 L633 163 C633 154 647 154 647 163 L647 170" fill="none" stroke="#be111c" stroke-width="3"/>
+    <text x="640" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#171719">Rà soát quyền sửa giá tour</text>
+    <text x="640" y="258" text-anchor="middle" font-size="12" fill="#57534e">việc về kiểm soát</text>
+  </g>
+
+  <!-- thanh nền: lập trình và tự động hóa -->
+  <rect x="58" y="332" width="684" height="64" rx="14" fill="#15803d"/>
+  <text x="400" y="360" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Lập trình và tự động hóa</text>
+  <text x="400" y="382" text-anchor="middle" font-size="13" fill="#ffffff">hỗ trợ cả ba hướng</text>
+</svg>

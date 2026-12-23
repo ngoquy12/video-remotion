@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Prefix /23 để lại 32 - 23 = 9 bit host. Tổng số địa chỉ là 2^9 = 512, trừ địa chỉ mạng gốc và broadcast còn 510 host."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Prefix càng nhỏ thì phần host càng nhiều bit, mạng càng lớn. /16 có 16 bit host (65534 host), lớn hơn /22, /24 và /25."
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "canh01": {
+    "duration": 12.99,
+    "sentences": [
+      {
+        "text": "Chào mừng các bạn đến với bài Giới hạn ngữ cảnh.",
+        "start": 0.0,
+        "end": 2.24
+      },
+      {
+        "text": "Các bạn đã thống nhất với AI cách giao diện phải trông.",
+        "start": 2.49,
+        "end": 5.21
+      },
+      {
+        "text": "Hôm sau giao việc mới, nó có còn nhớ không?",
+        "start": 5.46,
+        "end": 7.94
+      },
+      {
+        "text": "Bài này xem agent đang thấy gì, vì sao nó quên, và việc của các bạn khi làm dự án.",
+        "start": 8.19,
+        "end": 12.99
+      }
+    ]
+  },
+  "canh02": {
+    "duration": 14.51,
+    "sentences": [
+      {
+        "text": "Trước hết là web đặt phòng họp của nhóm chị Linh.",
+        "start": 0.0,
+        "end": 2.4
+      },
+      {
+        "text": "Web đã có màn đặt phòng, giờ cần thêm màn Lịch của tôi.",
+        "start": 2.65,
+        "end": 5.53
+      },
+      {
+        "text": "Chiều thứ Sáu, Nam gõ cho agent năm quyết định thiết kế, rồi giao việc.",
+        "start": 5.78,
+        "end": 9.62
+      },
+      {
+        "text": "Kết quả ra đúng như đã bàn: thẻ, ngày dễ đọc, màu của nhóm, và hủy lịch phải xác nhận.",
+        "start": 9.87,
+        "end": 14.51
+      }
+    ]
+  },
+  "canh03": {
+    "duration": 14.53,
+    "sentences": [
+      {
+        "text": "Còn sáng thứ Hai thì sao?",
+        "start": 0.0,
+        "end": 1.36
+      },
+      {
+        "text": "Nam lấy lại bản code ban đầu, mở hội thoại mới và giao đúng việc đó.",
+        "start": 1.61,
+        "end": 5.13
+      },
+      {
+        "text": "Nam không dặn gì thêm.",
+        "start": 5.38,
+        "end": 6.66
+      },
+      {
+        "text": "Các bạn đoán xem màn hình lần này trông ra sao?",
+        "start": 6.91,
+        "end": 9.31
+      },
+      {
+        "text": "Web chạy được, build thành công.",
+        "start": 9.56,
+        "end": 11.32
+      },
+      {
+        "text": "Nhưng ngày in kiểu máy, không có thẻ, không có màu của nhóm.",
+        "start": 11.57,
+        "end": 14.53
+      }
+    ]
+  },
+  "canh04": {
+    "duration": 9.71,
+    "sentences": [
+      {
+        "text": "Còn bấm Hủy thì chuyện gì xảy ra?",
+        "start": 0.0,
+        "end": 1.84
+      },
+      {
+        "text": "Lịch mất ngay, không một câu hỏi lại.",
+        "start": 2.09,
+        "end": 4.01
+      },
+      {
+        "text": "Một lần bấm nhầm là người dùng mất lịch họp.",
+        "start": 4.26,
+        "end": 6.42
+      },
+      {
+        "text": "Agent không làm ẩu, nó chỉ không được biết quy tắc xác nhận.",
+        "start": 6.67,
+        "end": 9.71
+      }
+    ]
+  },
+  "canh05": {
+    "duration": 18.52,
+    "sentences": [
+      {
+        "text": "Vì sao hai lần khác nhau đến thế?",
+        "start": 0.0,
+        "end": 1.92
+      },
+      {
+        "text": "Agent chỉ làm việc dựa trên ngữ cảnh, tức là mọi thứ nó đang thấy trong hội thoại: câu các bạn gõ, file nó đọc, kết quả lệnh nó chạy.",
+        "start": 2.17,
+        "end": 9.21
+      },
+      {
+        "text": "Hội thoại mới bắt đầu trống.",
+        "start": 9.46,
+        "end": 10.9
+      },
+      {
+        "text": "Năm quyết định ở lại trong hội thoại thứ Sáu.",
+        "start": 11.15,
+        "end": 13.23
+      },
+      {
+        "text": "Thứ Hai, nguồn duy nhất là code đang có, mà code đang có chỉ là bản nháp chưa trang trí.",
+        "start": 13.48,
+        "end": 18.52
+      }
+    ]
+  },
+  "canh06": {
+    "duration": 12.03,
+    "sentences": [
+      {
+        "text": "Thế giữ mãi một hội thoại thì có chắc không?",
+        "start": 0.0,
+        "end": 2.16
+      },
+      {
+        "text": "Cũng không, vì ngữ cảnh có giới hạn.",
+        "start": 2.41,
+        "end": 4.33
+      },
+      {
+        "text": "Mỗi file, mỗi kết quả lệnh đều chiếm chỗ.",
+        "start": 4.58,
+        "end": 6.82
+      },
+      {
+        "text": "Khi gần đầy, Antigravity nén các lượt cũ thành bản tóm tắt, và chi tiết có thể rơi mất.",
+        "start": 7.07,
+        "end": 12.03
+      }
+    ]
+  },
+  "canh07": {
+    "duration": 13.09,
+    "sentences": [
+      {
+        "text": "Vậy khi làm dự án thật, các bạn làm gì?",
+        "start": 0.0,
+        "end": 2.08
+      },
+      {
+        "text": "Trước khi giao việc, hỏi ba câu.",
+        "start": 2.33,
+        "end": 4.25
+      },
+      {
+        "text": "Việc này cần agent biết điều gì?",
+        "start": 4.5,
+        "end": 6.26
+      },
+      {
+        "text": "Điều nào code đã thể hiện, điều nào chỉ có trong đầu mình?",
+        "start": 6.51,
+        "end": 9.31
+      },
+      {
+        "text": "Điều đó có dùng lại không?",
+        "start": 9.56,
+        "end": 11.0
+      },
+      {
+        "text": "Nếu dùng lại, ghi nó vào dự án.",
+        "start": 11.25,
+        "end": 13.09
+      }
+    ]
+  },
+  "canh08": {
+    "duration": 15.57,
+    "sentences": [
+      {
+        "text": "Vậy qua bài này, các bạn cần nhớ gì?",
+        "start": 0.0,
+        "end": 2.24
+      },
+      {
+        "text": "Có ba ý.",
+        "start": 2.49,
+        "end": 3.37
+      },
+      {
+        "text": "Một, agent chỉ biết những gì nó đang thấy.",
+        "start": 3.62,
+        "end": 6.02
+      },
+      {
+        "text": "Hai, hội thoại mới không mang theo hội thoại cũ, và hội thoại dài thì bị nén.",
+        "start": 6.27,
+        "end": 10.43
+      },
+      {
+        "text": "Ba, quyết định dùng lại phải nằm trong dự án, và bài sau mình sẽ viết file đó.",
+        "start": 10.68,
+        "end": 14.52
+      },
+      {
+        "text": "Hẹn gặp lại.",
+        "start": 14.77,
+        "end": 15.57
+      }
+    ]
+  },
+  "canh09": {
+    "duration": 14.11,
+    "sentences": [
+      {
+        "text": "Đến đây mình kiểm lại: lọc gói hai ra ba hội viên, số một, bốn và sáu.",
+        "start": 0.0,
+        "end": 3.84
+      },
+      {
+        "text": "Diff chỉ một tệp code, ba dòng thêm, một dòng bớt, cộng tệp test mới; không có route mới.",
+        "start": 4.09,
+        "end": 8.57
+      },
+      {
+        "text": "Mô tả skill đã nói không dùng khi chỉ sửa lỗi, và agent đã không dùng.",
+        "start": 8.82,
+        "end": 12.9
+      },
+      {
+        "text": "Commit thử bốn.",
+        "start": 13.15,
+        "end": 14.11
+      }
+    ]
+  },
+  "canh10": {
+    "duration": 23.0,
+    "sentences": [
+      {
+        "text": "Còn lần thử ba: lễ tân cần ghi lượt tập khi hội viên quẹt thẻ, hội viên đã hết hạn thì không ghi.",
+        "start": 0.0,
+        "end": 4.96
+      },
+      {
+        "text": "Nhánh thu ba, phiên mới.",
+        "start": 5.21,
+        "end": 6.57
+      },
+      {
+        "text": "Agent nói sẽ dùng skill them endpoint vì đây là thêm endpoint mới, nạp skill, rồi đọc bảng mã lỗi: mã hội viên hết hạn, bốn trăm lẻ chín, đã có trong bảng.",
+        "start": 6.82,
+        "end": 16.02
+      },
+      {
+        "text": "Agent tạo tệp route lượt tập và viết test.",
+        "start": 16.27,
+        "end": 18.51
+      },
+      {
+        "text": "Lời báo: trả bốn trăm lẻ chín khi hội viên hết hạn, hai trăm lẻ một khi ghi được.",
+        "start": 18.76,
+        "end": 23.0
+      }
+    ]
+  },
+  "canh11": {
+    "duration": 17.65,
+    "sentences": [
+      {
+        "text": "Vừa rồi là lời báo, giờ mình tự kiểm: không lỗi quy ước, mười hai test qua.",
+        "start": 0.0,
+        "end": 3.76
+      },
+      {
+        "text": "Gọi thử với hội viên số năm đã hết hạn: bốn trăm lẻ chín, mã hội viên hết hạn.",
+        "start": 4.01,
+        "end": 8.41
+      },
+      {
+        "text": "Đúng cặp với dòng trong bảng mã lỗi.",
+        "start": 8.66,
+        "end": 10.34
+      },
+      {
+        "text": "Hội viên số ba còn hạn: hai trăm lẻ một, ghi được lượt.",
+        "start": 10.59,
+        "end": 13.63
+      },
+      {
+        "text": "Commit thử ba.",
+        "start": 13.88,
+        "end": 14.92
+      },
+      {
+        "text": "Lần quay này, agent không lệch ngay từ lần đầu.",
+        "start": 15.17,
+        "end": 17.65
+      }
+    ]
+  },
+  "canh12": {
+    "duration": 20.78,
+    "sentences": [
+      {
+        "text": "Nhưng nếu agent lệch thì sao?",
+        "start": 0.0,
+        "end": 1.6
+      },
+      {
+        "text": "Mỗi lần chạy, agent làm một khác.",
+        "start": 1.85,
+        "end": 3.85
+      },
+      {
+        "text": "Để các bạn thấy một lần lệch trông thế nào, mình dùng bản minh họa có sẵn trong starter, trên nhánh thu ba lần một.",
+        "start": 4.1,
+        "end": 9.78
+      },
+      {
+        "text": "Gọi thử hội viên số năm: bốn trăm, trong khi bảng ghi bốn trăm lẻ chín.",
+        "start": 10.03,
+        "end": 13.63
+      },
+      {
+        "text": "Mã lỗi đúng, nhưng mã HTTP sai cặp.",
+        "start": 13.88,
+        "end": 16.2
+      },
+      {
+        "text": "Grep ra dòng mười tám trả bốn trăm.",
+        "start": 16.45,
+        "end": 18.37
+      },
+      {
+        "text": "Commit bản minh họa để giữ lại bằng chứng.",
+        "start": 18.62,
+        "end": 20.78
+      }
+    ]
+  },
+  "canh13": {
+    "duration": 28.16,
+    "sentences": [
+      {
+        "text": "Từ đó, mình sửa skill.",
+        "start": 0.0,
+        "end": 1.2
+      },
+      {
+        "text": "Lần lệch cho thấy skill còn hở: bước chọn mã lỗi chưa buộc lấy đúng cặp mã HTTP.",
+        "start": 1.45,
+        "end": 6.25
+      },
+      {
+        "text": "Về main.",
+        "start": 6.5,
+        "end": 7.22
+      },
+      {
+        "text": "Thêm vào mục không được làm: không đổi mã HTTP đi kèm một mã đã có.",
+        "start": 7.47,
+        "end": 11.55
+      },
+      {
+        "text": "Bước viết code: lỗi trả đúng cặp mã đã chốt.",
+        "start": 11.8,
+        "end": 14.2
+      },
+      {
+        "text": "Bước chọn mã lỗi: lấy đúng cặp trong bảng, kèm lệnh kiểm phải thấy mã HTTP cùng dòng.",
+        "start": 14.45,
+        "end": 18.93
+      },
+      {
+        "text": "Commit sửa skill: một tệp, năm dòng thêm, ba dòng bớt.",
+        "start": 19.18,
+        "end": 22.46
+      },
+      {
+        "text": "Trong diff còn một dòng mới ở bảng kiểm: gọi thử từng trường hợp lỗi.",
+        "start": 22.71,
+        "end": 25.99
+      },
+      {
+        "text": "Script tự kiểm vẫn chín trên chín.",
+        "start": 26.24,
+        "end": 28.16
+      }
+    ]
+  },
+  "canh14": {
+    "duration": 19.32,
+    "sentences": [
+      {
+        "text": "Cuối cùng là script tự kiểm cho cả repo.",
+        "start": 0.0,
+        "end": 2.24
+      },
+      {
+        "text": "Ra thư mục ngoài, chạy script: mười tám trên ba mươi hai mục.",
+        "start": 2.49,
+        "end": 5.53
+      },
+      {
+        "text": "Các mục chưa đạt là phần video không làm: nhánh thu hai, nhật ký ba lần thử, và phiếu phản biện mã AI.",
+        "start": 5.78,
+        "end": 11.62
+      },
+      {
+        "text": "Đó là việc của các bạn.",
+        "start": 11.87,
+        "end": 13.07
+      },
+      {
+        "text": "Phần thông tin thêm cho thấy nhánh thu một và thu ba đều không lỗi quy ước, gọi thử ra hai trăm và hai trăm lẻ một.",
+        "start": 13.32,
+        "end": 19.32
+      }
+    ]
+  },
+  "canh15": {
+    "duration": 21.34,
+    "sentences": [
+      {
+        "text": "Tóm lại, mô tả skill quyết định agent có mở skill hay không.",
+        "start": 0.0,
+        "end": 3.12
+      },
+      {
+        "text": "Mô tả phải nói rõ khi nào dùng và khi nào không dùng.",
+        "start": 3.37,
+        "end": 6.09
+      },
+      {
+        "text": "Thử skill bằng nhiều lời giao khác nhau, có cả lời giao không nên dùng skill.",
+        "start": 6.34,
+        "end": 9.86
+      },
+      {
+        "text": "Lần nào cũng tự kiểm bằng lệnh: kiểm quy ước, gọi thử, đọc diff.",
+        "start": 10.11,
+        "end": 13.15
+      },
+      {
+        "text": "Thấy lệch thì sửa skill, không chỉ sửa code, rồi commit kèm lý do.",
+        "start": 13.4,
+        "end": 16.76
+      },
+      {
+        "text": "Bây giờ, các bạn mở hướng dẫn lab và làm từ chặng một.",
+        "start": 17.01,
+        "end": 19.65
+      },
+      {
+        "text": "Cảm ơn các bạn đã theo dõi.",
+        "start": 19.9,
+        "end": 21.34
+      }
+    ]
+  }
+}

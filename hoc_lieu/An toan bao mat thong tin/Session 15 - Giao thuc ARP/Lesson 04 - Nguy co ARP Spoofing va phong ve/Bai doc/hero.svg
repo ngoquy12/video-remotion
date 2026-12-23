@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Laptop đối tác ở phòng họp nhận là gateway, bảng ARP của PC-01 cho ba IP cùng trỏ về MAC của laptop" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="410" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- Bên trái: đường đi của frame -->
+  <text x="217" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">LAN Hà Nội sau buổi họp</text>
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M119 148 L190 190" stroke="#be111c"/>
+    <path d="M315 148 L244 190" stroke="#c9c2bd" stroke-dasharray="8 7"/>
+    <path d="M190 238 L119 290" stroke="#be111c"/>
+    <path d="M174 314 L250 314" stroke="#be111c"/>
+  </g>
+  <g text-anchor="middle" font-weight="700" font-size="14">
+    <rect x="64" y="100" width="110" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="119" y="129" fill="#171719">PC-01</text>
+    <rect x="260" y="100" width="110" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="315" y="122" fill="#171719">R-01</text>
+    <text x="315" y="140" font-size="11" font-weight="400" fill="#57534e">MAC ...:F1</text>
+    <rect x="157" y="190" width="120" height="48" rx="8" fill="#171719"/>
+    <text x="217" y="219" fill="#ffffff">SW-01</text>
+    <rect x="64" y="290" width="110" height="48" rx="8" fill="#171719"/>
+    <text x="119" y="312" fill="#ffffff">SW-02</text>
+    <text x="119" y="329" font-size="11" font-weight="400" fill="#f7f4f3">phòng họp</text>
+    <rect x="250" y="290" width="120" height="48" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+    <text x="310" y="312" fill="#171719">LAPTOP-DT</text>
+    <text x="310" y="329" font-size="11" font-weight="400" fill="#57534e">MAC ...:77</text>
+  </g>
+  <text x="217" y="372" text-anchor="middle" font-size="13" font-weight="700" fill="#be111c">Frame ra ngoài của PC-01 tới LAPTOP-DT</text>
+  <text x="217" y="392" text-anchor="middle" font-size="12" fill="#57534e">thay vì tới R-01 (đường nét đứt)</text>
+
+  <!-- Bên phải: bảng ARP -->
+  <text x="583" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">Bảng ARP của PC-01</text>
+  <g font-size="13" font-weight="700" fill="#57534e">
+    <text x="434" y="112">Địa chỉ IP</text>
+    <text x="574" y="112">Địa chỉ MAC</text>
+  </g>
+  <rect x="426" y="126" width="314" height="34" rx="6" fill="#fde8e8"/>
+  <rect x="426" y="166" width="314" height="34" rx="6" fill="#f7f4f3"/>
+  <rect x="426" y="206" width="314" height="34" rx="6" fill="#f7f4f3"/>
+  <g font-size="14" font-family="ui-monospace, Consolas, monospace" fill="#171719">
+    <text x="434" y="148">10.20.0.1</text>
+    <text x="574" y="148" fill="#be111c" font-weight="700">cc-00-00-00-00-77</text>
+    <text x="434" y="188">10.20.0.22</text>
+    <text x="574" y="188" fill="#be111c">cc-00-00-00-00-77</text>
+    <text x="434" y="228">10.20.0.150</text>
+    <text x="574" y="228" fill="#be111c">cc-00-00-00-00-77</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#be111c">
+    <text x="434" y="284">Dấu hiệu 1: một MAC ứng với ba IP</text>
+    <text x="434" y="312">Dấu hiệu 2: MAC của gateway đã đổi</text>
+  </g>
+  <text x="434" y="334" font-size="12" fill="#57534e">Danh sách thiết bị ghi R-01 là aa-00-00-00-00-f1</text>
+  <text x="434" y="380" font-size="13" font-weight="700" fill="#15803d">Phòng vệ: ARP tĩnh, giám sát, DAI</text>
+</svg>

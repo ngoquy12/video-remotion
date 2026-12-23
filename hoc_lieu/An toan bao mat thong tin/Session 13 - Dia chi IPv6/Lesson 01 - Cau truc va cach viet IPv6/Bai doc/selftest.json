@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "IPv6 dài 128 bit, chia thành 8 nhóm 16 bit. Mỗi chữ số hệ 16 ứng với 4 bit nên mỗi nhóm viết bằng 4 chữ số, tổng 32 chữ số."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Sau quy tắc 1 được 2001:db8:0:0:1:0:0:1, có hai dãy nhóm 0 dài bằng nhau (nhóm 3-4 và nhóm 6-7). Cách viết chuẩn rút gọn dãy đứng trước: 2001:db8::1:0:0:1. Phương án dùng :: hai lần không hợp lệ."
+  }
+}

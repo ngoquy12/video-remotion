@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Bộ giao thức TCP/IP gộp tầng 1 Physical và tầng 2 Data Link của OSI thành tầng Network Access, lo việc đưa dữ liệu qua một đường truyền cụ thể. Internet ứng với tầng 3, Transport ứng với tầng 4, Application ứng với tầng 5 đến 7."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Tầng 1 tín hiệu hóa bit theo môi trường truyền dẫn: Wi-Fi là môi trường vô tuyến nên bit được phát thành sóng điện từ. Tín hiệu điện dùng cho cáp đồng, ánh sáng dùng cho cáp quang; frame là đơn vị của tầng 2, không phải dạng tín hiệu."
+  }
+}

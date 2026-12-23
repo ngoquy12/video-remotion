@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Mã 301 cho biết tài nguyên đã chuyển hẳn sang địa chỉ trong header Location. Trình duyệt tự gửi request mới tới địa chỉ HTTPS đó; 301 không phải lỗi không tìm thấy (404) hay lỗi server (500)."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Mật khẩu nằm trong thân request POST. Qua HTTP nó đi ở dạng rõ, máy nào bắt được gói tin cũng đọc được, và không có chứng chỉ để trình duyệt xác thực server. HTTPS mã hóa nội dung và kiểm tra chứng chỉ."
+  }
+}

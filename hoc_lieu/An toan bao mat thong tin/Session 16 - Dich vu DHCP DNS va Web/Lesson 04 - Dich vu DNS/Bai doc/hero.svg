@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="PC-01 hỏi máy chủ DNS nội bộ SRV-01; tên nội bộ được trả lời ngay, tên bên ngoài được hỏi lần lượt từ máy chủ gốc" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- đường nối -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M176 225 L284 225" stroke="#171719"/>
+    <path d="M444 200 L556 112" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M444 225 L556 225" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M444 250 L556 338" stroke="#be111c" stroke-dasharray="8 7"/>
+  </g>
+
+  <!-- PC-01 -->
+  <rect x="56" y="195" width="120" height="60" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="116" y="223" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">PC-01</text>
+  <text x="116" y="243" text-anchor="middle" font-size="12" fill="#57534e">máy khách</text>
+  <text x="230" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="#171719">hỏi tên</text>
+  <text x="230" y="248" text-anchor="middle" font-size="12" fill="#57534e">UDP 53</text>
+
+  <!-- SRV-01 -->
+  <rect x="284" y="170" width="160" height="110" rx="12" fill="#171719"/>
+  <text x="364" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">SRV-01</text>
+  <text x="364" y="224" text-anchor="middle" font-size="12" fill="#f7f4f3">DNS nội bộ</text>
+  <text x="364" y="242" text-anchor="middle" font-size="12" fill="#f7f4f3">10.20.2.200</text>
+  <text x="364" y="264" text-anchor="middle" font-size="12" fill="#f7f4f3">có bộ nhớ đệm</text>
+
+  <!-- tên nội bộ -->
+  <rect x="244" y="312" width="240" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="364" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">tour.saobien.example</text>
+  <text x="364" y="360" text-anchor="middle" font-size="12" fill="#171719">SRV-01 tự trả lời 10.20.2.200</text>
+  <path d="M364 280 L364 312" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- ba cấp bên ngoài -->
+  <g text-anchor="middle">
+    <rect x="556" y="82" width="196" height="60" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="654" y="108" font-size="14" font-weight="700" fill="#171719">Máy chủ gốc</text>
+    <text x="654" y="128" font-size="12" fill="#57534e">cấp dấu chấm cuối</text>
+    <rect x="556" y="195" width="196" height="60" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="654" y="221" font-size="14" font-weight="700" fill="#171719">Máy chủ TLD</text>
+    <text x="654" y="241" font-size="12" fill="#57534e">cấp example</text>
+    <rect x="556" y="308" width="196" height="60" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="654" y="334" font-size="14" font-weight="700" fill="#171719">Máy chủ có thẩm quyền</text>
+    <text x="654" y="354" font-size="12" fill="#57534e">saobien.example</text>
+  </g>
+
+  <!-- số thứ tự câu hỏi -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <circle cx="500" cy="140" r="13" fill="#be111c"/>
+    <text x="500" y="145" fill="#ffffff">1</text>
+    <circle cx="500" cy="208" r="13" fill="#be111c"/>
+    <text x="500" y="213" fill="#ffffff">2</text>
+    <circle cx="500" cy="310" r="13" fill="#be111c"/>
+    <text x="500" y="315" fill="#ffffff">3</text>
+  </g>
+  <text x="654" y="398" text-anchor="middle" font-size="12" fill="#be111c">Chỉ hỏi khi bộ nhớ đệm chưa có</text>
+  <text x="654" y="62" text-anchor="middle" font-size="12" fill="#57534e">Tên bên ngoài: www.saobien.example</text>
+</svg>

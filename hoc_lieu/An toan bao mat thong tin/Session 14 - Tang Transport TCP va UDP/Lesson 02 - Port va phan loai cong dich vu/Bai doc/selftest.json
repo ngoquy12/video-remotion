@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "DNS dùng port 53, chủ yếu trên UDP. Port 443 là HTTPS, 67 là DHCP phía máy chủ, 22 là SSH."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Khi trả lời, port nguồn và port đích đổi chỗ: Nginx gửi từ port 443 tới port 51001 mà PC-01 đã chọn."
+  }
+}

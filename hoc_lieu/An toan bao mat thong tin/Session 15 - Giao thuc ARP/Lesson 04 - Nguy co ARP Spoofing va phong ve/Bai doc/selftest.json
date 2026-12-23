@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "D",
+    "explanation": "Mỗi máy trong LAN thường chỉ có một IP. Hai IP, trong đó có IP gateway, cùng trỏ về một MAC lạ cho thấy một máy đang nhận là chủ IP của máy khác để lưu lượng đi qua nó."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Mục tĩnh không bị bản tin ARP ghi đè, nên dòng 10.20.0.1 của PC-01 giữ đúng MAC của R-01. Nó chỉ bảo vệ máy được cài và không mã hóa gì; loại bản tin sai trên switch là việc của DAI."
+  }
+}

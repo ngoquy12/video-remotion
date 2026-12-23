@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Địa chỉ 192.168.10.21 của PC-01 gồm 4 octet, mỗi octet 8 bit, thuộc dải riêng 192.168.0.0/16" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="300" y="48" width="200" height="44" rx="10" fill="#171719"/>
+  <text x="400" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">PC-01</text>
+  <text x="400" y="126" text-anchor="middle" font-size="26" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">192.168.10.21</text>
+  <rect x="48" y="150" width="162" height="150" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="129" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">Octet 1</text>
+  <text x="129" y="222" text-anchor="middle" font-size="30" font-weight="700" fill="#171719">192</text>
+  <path d="M72 240 L186 240" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="129" y="276" text-anchor="middle" font-size="19" font-weight="700" fill="#be111c" font-family="JetBrains Mono, Consolas, monospace">11000000</text>
+  <rect x="228" y="150" width="162" height="150" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="309" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">Octet 2</text>
+  <text x="309" y="222" text-anchor="middle" font-size="30" font-weight="700" fill="#171719">168</text>
+  <path d="M252 240 L366 240" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="309" y="276" text-anchor="middle" font-size="19" font-weight="700" fill="#be111c" font-family="JetBrains Mono, Consolas, monospace">10101000</text>
+  <rect x="408" y="150" width="162" height="150" rx="12" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="489" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">Octet 3</text>
+  <text x="489" y="222" text-anchor="middle" font-size="30" font-weight="700" fill="#171719">10</text>
+  <path d="M432 240 L546 240" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="489" y="276" text-anchor="middle" font-size="19" font-weight="700" fill="#be111c" font-family="JetBrains Mono, Consolas, monospace">00001010</text>
+  <rect x="588" y="150" width="162" height="150" rx="12" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="669" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">Octet 4</text>
+  <text x="669" y="222" text-anchor="middle" font-size="30" font-weight="700" fill="#171719">21</text>
+  <path d="M612 240 L726 240" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="669" y="276" text-anchor="middle" font-size="19" font-weight="700" fill="#be111c" font-family="JetBrains Mono, Consolas, monospace">00010101</text>
+  <path d="M48 322 L390 322" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+  <text x="219" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">16 bit đầu: 192.168, dải riêng /16</text>
+  <rect x="48" y="368" width="704" height="40" rx="10" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="400" y="394" text-anchor="middle" font-size="15" fill="#171719">32 bit chia thành 4 octet, mỗi octet 8 bit, giá trị từ 0 đến 255</text>
+</svg>

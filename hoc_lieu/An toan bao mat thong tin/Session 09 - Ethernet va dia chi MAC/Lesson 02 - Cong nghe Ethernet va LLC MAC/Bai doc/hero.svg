@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Tầng Data Link gồm LLC chung và MAC riêng theo công nghệ; PC-03 thêm USB Wi-Fi là thêm một NIC" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="426" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="486" y="44" width="270" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- ===== Bên trái: các tầng ===== -->
+  <g font-size="13" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="58" y="64" width="92" height="50" rx="8" fill="#f7f4f3"/>
+    <text x="104" y="94">Tầng 3</text>
+    <rect x="58" y="124" width="92" height="112" rx="8" fill="#fde8e8"/>
+    <text x="104" y="176">Tầng 2</text>
+    <text x="104" y="194" font-size="12" font-weight="500" fill="#57534e">Data Link</text>
+    <rect x="58" y="246" width="92" height="50" rx="8" fill="#f7f4f3"/>
+    <text x="104" y="276">Tầng 1</text>
+  </g>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="160" y="64" width="298" height="50" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="309" y="94" font-weight="700" fill="#171719">Network: packet IPv4</text>
+
+    <rect x="160" y="124" width="298" height="48" rx="8" fill="#be111c"/>
+    <text x="309" y="146" font-weight="700" fill="#ffffff">LLC: tầng con trên, giáp tầng 3</text>
+    <text x="309" y="163" font-size="12" fill="#ffffff">chung cho mọi công nghệ</text>
+
+    <rect x="160" y="178" width="96" height="58" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="208" y="203" font-weight="700" fill="#171719">MAC</text>
+    <text x="208" y="222" font-size="12" fill="#57534e">Ethernet</text>
+    <rect x="261" y="178" width="96" height="58" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="309" y="203" font-weight="700" fill="#171719">MAC</text>
+    <text x="309" y="222" font-size="12" fill="#57534e">Wi-Fi</text>
+    <rect x="362" y="178" width="96" height="58" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="410" y="203" font-weight="700" fill="#171719">MAC</text>
+    <text x="410" y="222" font-size="12" fill="#57534e">Bluetooth</text>
+
+    <rect x="160" y="246" width="96" height="50" rx="8" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <text x="208" y="276" fill="#171719">Cáp</text>
+    <rect x="261" y="246" width="96" height="50" rx="8" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <text x="309" y="276" fill="#171719">Sóng</text>
+    <rect x="362" y="246" width="96" height="50" rx="8" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <text x="410" y="276" font-size="12" fill="#171719">Sóng tầm ngắn</text>
+  </g>
+  <text x="257" y="336" text-anchor="middle" font-size="13" fill="#57534e">LLC giống nhau; tầng con MAC</text>
+  <text x="257" y="356" text-anchor="middle" font-size="13" fill="#57534e">và tầng 1 đổi theo môi trường</text>
+  <text x="257" y="384" text-anchor="middle" font-size="12" font-weight="600" fill="#be111c">Ethernet: chuẩn IEEE 802.3</text>
+
+  <!-- ===== Bên phải: PC-03 với hai NIC ===== -->
+  <g stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M590 118 L558 168" stroke="#171719"/>
+    <path d="M652 118 L684 168" stroke="#15803d"/>
+    <path d="M558 230 L558 292" stroke="#171719"/>
+    <path d="M684 230 L684 292" stroke="#15803d" stroke-dasharray="7 6"/>
+  </g>
+  <rect x="566" y="66" width="110" height="52" rx="10" fill="#171719"/>
+  <text x="621" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">PC-03</text>
+  <text x="621" y="108" text-anchor="middle" font-size="11" fill="#f7f4f3">máy bàn</text>
+
+  <g text-anchor="middle">
+    <rect x="502" y="168" width="112" height="62" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="558" y="193" font-size="13" font-weight="700" fill="#171719">Card Ethernet</text>
+    <text x="558" y="213" font-size="12" fill="#57534e">MAC ...:03</text>
+    <rect x="628" y="168" width="112" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="684" y="189" font-size="13" font-weight="700" fill="#171719">USB Wi-Fi</text>
+    <text x="684" y="206" font-size="12" fill="#57534e">MAC ...:33</text>
+    <text x="684" y="222" font-size="11" font-weight="600" fill="#15803d">NIC mới thêm</text>
+  </g>
+
+  <g text-anchor="middle" font-size="13" font-weight="700">
+    <rect x="508" y="292" width="100" height="42" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="558" y="318" fill="#171719">SW-01</text>
+    <rect x="634" y="292" width="100" height="42" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="684" y="318" fill="#171719">AP-01</text>
+  </g>
+  <text x="621" y="368" text-anchor="middle" font-size="13" fill="#57534e">Thêm một NIC là thêm</text>
+  <text x="621" y="388" text-anchor="middle" font-size="13" fill="#57534e">một địa chỉ MAC</text>
+</svg>

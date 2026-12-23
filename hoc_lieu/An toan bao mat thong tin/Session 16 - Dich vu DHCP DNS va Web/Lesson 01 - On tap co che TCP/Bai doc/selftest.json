@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "1518 = 18 (header và trailer Ethernet) + 20 (header IPv4) + 20 (header TCP) + 1460. Phần dữ liệu TCP tối đa là MSS 1460 byte; 1500 byte là MTU, đã gồm hai header IPv4 và TCP."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Window 2920 nghĩa là SRV-01 chỉ được có tối đa 2920 byte đã gửi mà chưa được xác nhận, tức 2 segment đầy (2 × 1460). Phải chờ ACK mới gửi tiếp."
+  }
+}

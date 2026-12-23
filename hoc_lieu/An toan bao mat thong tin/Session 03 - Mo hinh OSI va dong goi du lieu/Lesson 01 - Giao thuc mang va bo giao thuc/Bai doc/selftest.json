@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "PC-03 đã kết nối được và Nginx đã trả lời, nghĩa là Ethernet, IP và TCP đều làm xong việc. Lời báo không có trang thuộc nội dung yêu cầu và trả lời, tức việc của HTTP."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Kênh dài hay ngắn không quyết định hai bên có hiểu nhau không. PC-DN-01 và SRV-01 hiểu nhau vì cùng theo bộ giao thức HTTP, TCP, IP, Ethernet."
+  }
+}

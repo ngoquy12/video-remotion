@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Khi gói tin đi ra, R-01 thay địa chỉ nguồn riêng 192.168.10.21 bằng địa chỉ công cộng 203.0.113.25 ở giao diện phía ISP. Website chỉ thấy địa chỉ này; địa chỉ 192.168.10.x không dùng được trên Internet."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Angry IP Scanner dùng để khảo sát các địa chỉ đang hoạt động, và chỉ dùng trong phạm vi được phép: mạng văn phòng, có chị Hạnh đồng ý. Packet Tracer chỉ mô phỏng topology, không đọc mạng thật; bảng chuyển đổi của R-01 chỉ ghi các phiên đang đi ra ngoài, không phải danh sách máy đang hoạt động."
+  }
+}

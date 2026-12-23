@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Máy lạ LAPTOP-LA ở cổng 15 trả lời giả, bản tin của PC-01 định gửi R-01 đi nhầm sang LAPTOP-LA" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <!-- vùng LAN -->
+  <rect x="44" y="44" width="540" height="362" rx="14" fill="#ffffff" stroke="#c9c2bd" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="64" y="72" font-size="14" font-weight="700" fill="#57534e">LAN Hà Nội</text>
+  <!-- Internet -->
+  <rect x="620" y="44" width="136" height="80" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="688" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#57534e">Internet</text>
+
+  <!-- đường nối -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M200 130 L280 200" stroke="#be111c"/>
+    <path d="M400 215 L480 144" stroke="#c9c2bd" stroke-dasharray="8 7"/>
+    <path d="M540 120 L640 100" stroke="#c9c2bd"/>
+    <path d="M400 255 L470 320" stroke="#be111c"/>
+    <path d="M280 255 L200 320" stroke="#c9c2bd"/>
+  </g>
+
+  <!-- SW-01 -->
+  <rect x="280" y="200" width="120" height="60" rx="10" fill="#171719"/>
+  <text x="340" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SW-01</text>
+  <text x="340" y="246" text-anchor="middle" font-size="12" fill="#f7f4f3">có bảng MAC</text>
+
+  <g font-size="14" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="96" y="96" width="120" height="48" rx="8" fill="#fde8e8" stroke="#171719" stroke-width="3"/>
+    <text x="156" y="125">PC-01</text>
+    <rect x="440" y="96" width="120" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="500" y="125">R-01</text>
+    <rect x="96" y="318" width="120" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="156" y="347">SRV-01</text>
+    <rect x="430" y="318" width="140" height="48" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+    <text x="500" y="347" fill="#be111c">LAPTOP-LA</text>
+  </g>
+  <g font-size="12" font-weight="600" text-anchor="middle">
+    <text x="156" y="88" fill="#57534e">cổng 1</text>
+    <text x="500" y="88" fill="#57534e">cổng 24, 192.168.10.1</text>
+    <text x="156" y="386" fill="#57534e">cổng 10</text>
+    <text x="500" y="386" fill="#be111c">cổng 15, MAC CC:...:99</text>
+  </g>
+  <text x="470" y="208" font-size="12" font-weight="600" fill="#57534e">đáng lẽ tới R-01</text>
+  <text x="452" y="288" font-size="12" font-weight="600" fill="#be111c">bản tin đi nhầm</text>
+
+  <!-- bảng ARP của PC-01 -->
+  <rect x="604" y="160" width="160" height="196" rx="12" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="684" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">Bảng ARP của PC-01</text>
+  <text x="620" y="218" font-size="12" font-weight="600" fill="#57534e">192.168.10.1</text>
+  <text x="620" y="238" font-size="12" fill="#15803d">Trước: AA:...:F1</text>
+  <text x="620" y="258" font-size="12" font-weight="700" fill="#be111c">Sau: CC:...:99</text>
+  <line x1="620" y1="274" x2="748" y2="274" stroke="#e7e0dd" stroke-width="2"/>
+  <text x="620" y="298" font-size="12" fill="#57534e">LAPTOP-LA trả lời</text>
+  <text x="620" y="316" font-size="12" fill="#57534e">giả là có MAC của</text>
+  <text x="620" y="334" font-size="12" fill="#57534e">192.168.10.1</text>
+</svg>

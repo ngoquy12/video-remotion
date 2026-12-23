@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Thiết bị tầng 3 cho gói từ VLAN 99 KHACH ra Internet và chặn gói vào VLAN 20 KE-TOAN" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- Đường đi -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M190 225 L330 225" stroke="#171719"/>
+    <path d="M470 225 L560 225" stroke="#c9c2bd"/>
+    <path d="M470 205 L560 120" stroke="#15803d"/>
+    <path d="M470 245 L560 330" stroke="#be111c" stroke-dasharray="9 7"/>
+  </g>
+
+  <!-- VLAN 99 KHACH -->
+  <rect x="50" y="180" width="140" height="90" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="120" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">KHACH-01</text>
+  <text x="120" y="232" text-anchor="middle" font-size="12" fill="#57534e">VLAN 99 KHACH</text>
+  <text x="120" y="252" text-anchor="middle" font-size="12" fill="#57534e">10.20.2.250</text>
+
+  <!-- Thiết bị tầng 3 -->
+  <rect x="330" y="170" width="140" height="110" rx="12" fill="#171719"/>
+  <text x="400" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">R-01, tầng 3</text>
+  <text x="400" y="222" text-anchor="middle" font-size="12" fill="#f7f4f3">gateway các VLAN</text>
+  <text x="400" y="246" text-anchor="middle" font-size="12" fill="#f7f4f3">Luật 1: chặn nội bộ</text>
+  <text x="400" y="264" text-anchor="middle" font-size="12" fill="#f7f4f3">Luật 2: cho Internet</text>
+
+  <!-- Internet -->
+  <rect x="560" y="70" width="190" height="80" rx="10" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+  <text x="655" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">Internet</text>
+  <text x="655" y="124" text-anchor="middle" font-size="12" fill="#15803d">Cho qua theo luật 2</text>
+
+  <!-- VLAN 40 -->
+  <rect x="560" y="190" width="190" height="70" rx="10" fill="#ffffff" stroke="#c9c2bd" stroke-width="3"/>
+  <text x="655" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#57534e">VLAN 40 MAY-CHU</text>
+  <text x="655" y="242" text-anchor="middle" font-size="12" fill="#57534e">SRV-01</text>
+
+  <!-- VLAN 20 -->
+  <rect x="560" y="300" width="190" height="80" rx="10" fill="#fde8e8" stroke="#171719" stroke-width="3"/>
+  <text x="655" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#171719">VLAN 20 KE-TOAN</text>
+  <text x="655" y="354" text-anchor="middle" font-size="12" fill="#be111c">Chặn theo luật 1</text>
+
+  <!-- Dấu chặn -->
+  <g stroke="#be111c" stroke-width="5" stroke-linecap="round">
+    <path d="M503 277 L527 301"/>
+    <path d="M527 277 L503 301"/>
+  </g>
+
+  <text x="260" y="212" text-anchor="middle" font-size="12" fill="#57534e">gửi cho 10.20.2.241</text>
+  <text x="120" y="320" text-anchor="middle" font-size="13" fill="#57534e">Wi-Fi khách ở sảnh</text>
+</svg>

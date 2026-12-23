@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "10.20.2.200 thuộc mạng 10.20.2.0, khác mạng 10.20.0.0/23 của PC-01, nên PC-01 hỏi và dùng MAC của default gateway R-01. IP đích vẫn là 10.20.2.200."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Muốn gửi unicast phải ghi được MAC đích, mà MAC đó chính là điều PC-01 đang đi hỏi. Broadcast tới mọi máy trong LAN, chỉ máy có IP được hỏi trả lời."
+  }
+}

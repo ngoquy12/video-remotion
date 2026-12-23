@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "D",
+    "explanation": "Thiết bị tầng 3 xét luật từ trên xuống. Địa chỉ 10.20.2.200 nằm trong 10.20.0.0/22 nên khớp luật 1 và gói bị chặn; luật 2 không được xét."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Khả năng chịu lỗi là khi một đoạn mạng hỏng, lưu lượng vẫn đi được bằng đường dự phòng, ở đây là đường Internet của nhà mạng thứ hai."
+  }
+}

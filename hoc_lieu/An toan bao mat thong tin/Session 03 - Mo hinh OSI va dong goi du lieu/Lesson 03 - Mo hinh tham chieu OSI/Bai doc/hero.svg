@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bảy tầng OSI và việc từng nhóm tầng làm khi PC-01 mở trang đặt tour" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- ===== Bên trái: chồng 7 tầng ===== -->
+  <g font-size="14" fill="#171719">
+    <rect x="48" y="46" width="290" height="46" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+    <text x="64" y="74" font-weight="700">7</text><text x="92" y="74">Application (ứng dụng)</text>
+    <rect x="48" y="98" width="290" height="46" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+    <text x="64" y="126" font-weight="700">6</text><text x="92" y="126">Presentation (trình bày)</text>
+    <rect x="48" y="150" width="290" height="46" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+    <text x="64" y="178" font-weight="700">5</text><text x="92" y="178">Session (phiên)</text>
+
+    <rect x="48" y="202" width="290" height="46" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="64" y="230" font-weight="700">4</text><text x="92" y="230">Transport (vận chuyển)</text>
+    <rect x="48" y="254" width="290" height="46" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="64" y="282" font-weight="700">3</text><text x="92" y="282">Network (mạng)</text>
+
+    <rect x="48" y="306" width="290" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="64" y="334" font-weight="700">2</text><text x="92" y="334">Data Link (liên kết dữ liệu)</text>
+    <rect x="48" y="358" width="290" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="64" y="386" font-weight="700">1</text><text x="92" y="386">Physical (vật lý)</text>
+  </g>
+
+  <!-- ===== Ngoặc nối nhóm tầng với thẻ bên phải ===== -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M350 52 L362 52 L362 190 L350 190" stroke="#be111c"/>
+    <path d="M362 121 L392 121" stroke="#be111c"/>
+    <path d="M350 208 L362 208 L362 294 L350 294" stroke="#171719"/>
+    <path d="M362 251 L392 251" stroke="#171719"/>
+    <path d="M350 312 L362 312 L362 398 L350 398" stroke="#15803d"/>
+    <path d="M362 355 L392 355" stroke="#15803d"/>
+  </g>
+
+  <!-- ===== Bên phải: việc của từng nhóm khi PC-01 mở trang đặt tour ===== -->
+  <rect x="396" y="46" width="356" height="150" rx="12" fill="#ffffff" stroke="#be111c" stroke-width="2"/>
+  <text x="416" y="76" font-size="15" font-weight="700" fill="#be111c">Tầng 7, 6, 5: dữ liệu của ứng dụng</text>
+  <g font-size="14" fill="#171719">
+    <text x="416" y="108">HTTP xin trang danh sách tour</text>
+    <text x="416" y="138">TLS mã hóa nội dung trang</text>
+    <text x="416" y="168">Mở và giữ phiên với SRV-01</text>
+  </g>
+
+  <rect x="396" y="208" width="356" height="86" rx="12" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+  <text x="416" y="236" font-size="15" font-weight="700" fill="#171719">Tầng 4, 3: cổng và địa chỉ IP</text>
+  <g font-size="14" fill="#171719">
+    <text x="416" y="260">TCP, cổng 51001 tới cổng 443</text>
+    <text x="416" y="282">IP 192.168.10.21 tới 192.168.10.10</text>
+  </g>
+
+  <rect x="396" y="312" width="356" height="86" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="416" y="340" font-size="15" font-weight="700" fill="#15803d">Tầng 2, 1: địa chỉ MAC và tín hiệu</text>
+  <g font-size="14" fill="#171719">
+    <text x="416" y="364">MAC AA:...:01 tới AA:...:10</text>
+    <text x="416" y="386">Tín hiệu điện trên cáp tới SW-01</text>
+  </g>
+</svg>

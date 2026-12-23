@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "UDP không xác nhận và không gửi lại datagram bị mất. Khung hình đó thiếu hoặc vỡ ô, còn cuộc gọi vẫn chạy tiếp với các datagram sau."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Trường Length tính cả 8 byte header UDP, nên phần dữ liệu dài 120 - 8 = 112 byte."
+  }
+}

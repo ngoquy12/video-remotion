@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Luật 1 chỉ cho phép TCP cổng 443; gói UDP không khớp giao thức nên R-01 xét tiếp luật 2. Luật 2 chặn mọi gói khác từ 192.168.20.x tới SRV-01, nên gói bị chặn."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Gửi ồ ạt SYN mà không hoàn tất bước ACK để máy chủ giữ chỗ cho quá nhiều kết nối dở dang là TCP SYN flooding, gây từ chối dịch vụ."
+  }
+}

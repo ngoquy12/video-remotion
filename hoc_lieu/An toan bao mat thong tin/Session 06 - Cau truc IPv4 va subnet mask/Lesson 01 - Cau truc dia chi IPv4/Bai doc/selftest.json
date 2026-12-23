@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Prefix /24 dành 24 bit đầu cho phần mạng, nên phần host còn 32 - 24 = 8 bit, đúng bằng octet cuối."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Prefix /27 để lại h = 32 - 27 = 5 bit host, tạo 2^5 = 32 tổ hợp. Trừ địa chỉ mạng và địa chỉ broadcast còn 30 host."
+  }
+}

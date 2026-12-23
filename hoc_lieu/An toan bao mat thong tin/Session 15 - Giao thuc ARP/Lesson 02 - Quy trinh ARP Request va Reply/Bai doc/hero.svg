@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="ARP request broadcast từ PC-01 tới mọi máy, ARP reply unicast từ PC-02 về PC-01" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <!-- lines from switch -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M190 225 L340 225" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M460 210 L600 110" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M460 225 L600 225" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M460 240 L600 340" stroke="#be111c" stroke-dasharray="8 7"/>
+  </g>
+  <!-- reply path -->
+  <path d="M600 128 Q 400 60 150 190" stroke="#15803d" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- switch -->
+  <rect x="340" y="195" width="120" height="60" rx="10" fill="#171719"/>
+  <text x="400" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SW-01</text>
+  <!-- PC-01 -->
+  <rect x="56" y="190" width="134" height="70" rx="10" fill="#fde8e8" stroke="#171719" stroke-width="3"/>
+  <text x="123" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="#171719">PC-01</text>
+  <text x="123" y="242" text-anchor="middle" font-size="12" fill="#57534e">10.20.0.21</text>
+  <!-- right nodes -->
+  <g text-anchor="middle">
+    <rect x="600" y="80" width="144" height="62" rx="10" fill="#dcfce7" stroke="#171719" stroke-width="3"/>
+    <text x="672" y="106" font-size="15" font-weight="700" fill="#171719">PC-02</text>
+    <text x="672" y="126" font-size="12" fill="#57534e">10.20.0.22, trả lời</text>
+    <rect x="600" y="194" width="144" height="62" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="672" y="220" font-size="15" font-weight="700" fill="#171719">PC-03</text>
+    <text x="672" y="240" font-size="12" fill="#57534e">không phải IP của mình</text>
+    <rect x="600" y="310" width="144" height="62" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="672" y="336" font-size="15" font-weight="700" fill="#171719">R-01</text>
+    <text x="672" y="356" font-size="12" fill="#57534e">không phải IP của mình</text>
+  </g>
+  <!-- labels -->
+  <rect x="210" y="56" width="250" height="44" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="335" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">ARP reply: unicast</text>
+  <text x="335" y="92" text-anchor="middle" font-size="11" fill="#171719">tới AA:00:00:00:00:01, MAC ...:02</text>
+  <rect x="56" y="300" width="300" height="94" rx="10" fill="#ffffff" stroke="#be111c" stroke-width="2"/>
+  <text x="72" y="322" font-size="12" font-weight="700" fill="#be111c">ARP request: broadcast</text>
+  <text x="72" y="342" font-size="11" fill="#171719">MAC đích FF:FF:FF:FF:FF:FF</text>
+  <text x="72" y="360" font-size="11" fill="#171719">Type 0x0806</text>
+  <text x="72" y="378" font-size="11" fill="#171719">Ai có 10.20.0.22?</text>
+</svg>

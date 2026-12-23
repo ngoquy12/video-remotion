@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="PC-01 gửi RS, R-01 trả RA mang prefix 2001:db8:10::/64, PC-01 ghép prefix với interface ID tạo từ MAC thành địa chỉ GUA" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#be111c"/></marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- PC-01 và R-01 -->
+  <rect x="56" y="56" width="150" height="110" rx="12" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="131" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#171719">PC-01</text>
+  <text x="131" y="122" text-anchor="middle" font-size="12" fill="#57534e">MAC</text>
+  <text x="131" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">AA:00:00:00:00:01</text>
+
+  <rect x="594" y="56" width="150" height="110" rx="12" fill="#171719"/>
+  <text x="669" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">R-01</text>
+  <text x="669" y="128" text-anchor="middle" font-size="12" fill="#f7f4f3">router của LAN</text>
+
+  <!-- RS và RA -->
+  <path d="M214 86 L584 86" stroke="#be111c" stroke-width="4" fill="none" marker-end="url(#ah-red)"/>
+  <text x="400" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#be111c">1. RS gửi tới ff02::2 (mọi router)</text>
+  <path d="M586 140 L216 140" stroke="#15803d" stroke-width="4" fill="none" marker-end="url(#ah-green)"/>
+  <text x="400" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">2. RA mang prefix 2001:db8:10::/64</text>
+
+  <!-- 128 bit -->
+  <text x="56" y="214" font-size="15" font-weight="700" fill="#171719">3. PC-01 ghép 128 bit</text>
+  <rect x="56" y="230" width="344" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="228" y="258" text-anchor="middle" font-size="13" font-weight="600" fill="#15803d">Prefix: 64 bit đầu, lấy từ RA</text>
+  <text x="228" y="279" text-anchor="middle" font-size="16" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">2001:db8:10:0</text>
+  <rect x="400" y="230" width="344" height="60" rx="10" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+  <text x="572" y="258" text-anchor="middle" font-size="13" font-weight="600" fill="#be111c">Interface ID: 64 bit sau, PC tự tạo</text>
+  <text x="572" y="279" text-anchor="middle" font-size="16" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">a800:ff:fe00:1</text>
+
+  <!-- EUI-64 -->
+  <text x="572" y="318" text-anchor="middle" font-size="12" fill="#57534e">EUI-64: chèn ff:fe vào giữa MAC, đảo bit 7 (AA thành A8)</text>
+
+  <rect x="150" y="346" width="500" height="54" rx="12" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="400" y="368" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">GUA của PC-01</text>
+  <text x="400" y="390" text-anchor="middle" font-size="18" font-weight="700" fill="#171719" font-family="JetBrains Mono, Consolas, monospace">2001:db8:10:0:a800:ff:fe00:1</text>
+</svg>

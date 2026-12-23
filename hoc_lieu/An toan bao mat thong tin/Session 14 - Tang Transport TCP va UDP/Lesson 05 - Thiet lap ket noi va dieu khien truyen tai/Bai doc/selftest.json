@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Segment SYN không mang dữ liệu nhưng chiếm một số thứ tự, nên SRV-01 trả ACK = 7000 + 1 = 7001, tức số thứ tự tiếp theo nó chờ từ PC-03."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Sau bước 1 máy chủ giữ một mục chờ cho mỗi kết nối dở dang. Khi rất nhiều SYN không bao giờ hoàn tất bước 3, hàng chờ đầy và SYN mới của khách thật bị bỏ, gây từ chối dịch vụ."
+  }
+}

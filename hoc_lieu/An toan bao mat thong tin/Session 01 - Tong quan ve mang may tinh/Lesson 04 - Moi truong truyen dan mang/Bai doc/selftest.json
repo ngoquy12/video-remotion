@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Cáp quang truyền xung ánh sáng qua sợi quang, nguồn sáng thường là LED hoặc laser. Tín hiệu điện là của cáp đồng, sóng điện từ qua anten là của môi trường vô tuyến."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Wi-Fi truyền tín hiệu bằng sóng điện từ nên thuộc môi trường vô tuyến. Cáp xoắn đôi Ethernet là cáp đồng, còn đoạn tới phòng họp là cáp quang."
+  }
+}

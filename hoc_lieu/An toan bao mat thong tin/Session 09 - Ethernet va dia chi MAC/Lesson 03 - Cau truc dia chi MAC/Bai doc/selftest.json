@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Địa chỉ MAC dài 48 bit. Mỗi chữ số hệ 16 ứng với 4 bit nên cần 48 / 4 = 12 chữ số, viết thành 6 cặp, mỗi cặp là một byte."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Full mesh nối mọi điểm với mọi điểm. Với n = 5, số đường là 5 · 4 / 2 = 10, vì mỗi văn phòng nối tới 4 văn phòng khác và mỗi đường được đếm hai lần."
+  }
+}

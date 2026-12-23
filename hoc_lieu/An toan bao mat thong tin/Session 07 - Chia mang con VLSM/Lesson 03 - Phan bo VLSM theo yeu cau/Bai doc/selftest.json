@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "HN-NV chiếm 10.20.0.0 – 10.20.1.255, nên địa chỉ trống kế tiếp là 10.20.2.0. Chia 10.20.2.0/23 rồi 10.20.2.0/24, nửa đầu 10.20.2.0/25 cấp cho DN-NV. Hai phương án 10.20.0.128/25 và 10.20.1.0/25 nằm trong HN-NV."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Cổng router nhận địa chỉ khả dụng đầu tiên: địa chỉ mạng 10.20.2.128 cộng 1 là 10.20.2.129, kèm mask của /26 là 255.255.255.192. 10.20.2.1 thuộc DN-NV, 10.20.2.128 là địa chỉ mạng, còn 255.255.255.128 là mask của /25."
+  }
+}

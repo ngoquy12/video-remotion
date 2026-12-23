@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Hai mạng LAN của Sao Biển, liên kết WAN và đường ra Internet qua ISP" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- đường nối -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M300 130 L470 130" stroke="#8b8580"/>
+    <path d="M300 345 L400 345 L400 205 L470 205" stroke="#8b8580"/>
+    <path d="M175 215 L175 270" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M610 168 L650 168" stroke="#8b8580"/>
+  </g>
+
+  <!-- LAN văn phòng chính -->
+  <g>
+    <rect x="50" y="55" width="250" height="160" rx="14" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="175" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">LAN văn phòng chính</text>
+    <rect x="68" y="100" width="64" height="40" rx="6" fill="#ece7e4"/>
+    <text x="100" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">PC-01</text>
+    <rect x="143" y="100" width="64" height="40" rx="6" fill="#171719"/>
+    <text x="175" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">SW-01</text>
+    <rect x="218" y="100" width="64" height="40" rx="6" fill="#be111c"/>
+    <text x="250" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">R-01</text>
+    <rect x="143" y="158" width="64" height="40" rx="6" fill="#ece7e4"/>
+    <text x="175" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">SRV-01</text>
+    <g stroke="#8b8580" stroke-width="2"><path d="M132 120 L143 120"/><path d="M207 120 L218 120"/><path d="M175 140 L175 158"/></g>
+  </g>
+
+  <!-- liên kết WAN -->
+  <text x="190" y="248" font-size="14" font-weight="700" fill="#be111c">Liên kết WAN</text>
+
+  <!-- LAN chi nhánh -->
+  <g>
+    <rect x="50" y="270" width="250" height="130" rx="14" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="175" y="297" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">LAN chi nhánh Đà Nẵng</text>
+    <rect x="80" y="318" width="80" height="40" rx="6" fill="#ece7e4"/>
+    <text x="120" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">Máy tính</text>
+    <rect x="190" y="318" width="80" height="40" rx="6" fill="#be111c"/>
+    <text x="230" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Router</text>
+    <path d="M160 338 L190 338" stroke="#8b8580" stroke-width="2"/>
+    <text x="175" y="384" text-anchor="middle" font-size="13" fill="#57534e">Một thành phố khác</text>
+  </g>
+
+  <!-- ISP -->
+  <g>
+    <rect x="470" y="100" width="140" height="136" rx="14" fill="#171719"/>
+    <text x="540" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">ISP</text>
+    <text x="540" y="184" text-anchor="middle" font-size="13" fill="#f7f4f3">Nhà cung cấp</text>
+    <text x="540" y="202" text-anchor="middle" font-size="13" fill="#f7f4f3">dịch vụ Internet</text>
+  </g>
+
+  <!-- Internet -->
+  <g>
+    <rect x="650" y="62" width="110" height="212" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+    <text x="705" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Internet</text>
+    <rect x="664" y="104" width="82" height="34" rx="6" fill="#ece7e4"/>
+    <text x="705" y="126" text-anchor="middle" font-size="12" font-weight="600" fill="#171719">Nhà mạng A</text>
+    <rect x="664" y="150" width="82" height="34" rx="6" fill="#ece7e4"/>
+    <text x="705" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="#171719">Nhà mạng B</text>
+    <rect x="664" y="196" width="82" height="34" rx="6" fill="#ece7e4"/>
+    <text x="705" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#171719">Hosting</text>
+    <text x="705" y="256" text-anchor="middle" font-size="12" fill="#57534e">Nhiều mạng</text>
+    <g stroke="#15803d" stroke-width="2"><path d="M705 138 L705 150"/><path d="M705 184 L705 196"/></g>
+  </g>
+  <text x="615" y="330" text-anchor="middle" font-size="14" fill="#57534e">Không tổ chức nào sở hữu</text>
+  <text x="615" y="350" text-anchor="middle" font-size="14" fill="#57534e">toàn bộ Internet</text>
+</svg>

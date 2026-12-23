@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "D",
+    "explanation": "50 host cần 62 (k = 6, /26, 64 địa chỉ); 20 host cần 30 (k = 5, /27, 32 địa chỉ). Tổng 64 + 64 + 32 = 160, không vượt 256 của khối /24. Kiểm tra khối phải cộng số địa chỉ, không cộng số host."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "300 host cần /23 (512 địa chỉ), 40 host cần /26 (64), 2 host cần /30 (4). Bước 2 cấp theo số địa chỉ giảm dần, tức prefix tăng dần: /23, /26, /30."
+  }
+}

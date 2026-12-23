@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Mạng văn phòng Sao Biển: máy tính, switch và máy chủ" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- đường cáp -->
+  <g stroke="#8b8580" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M150 150 L150 225 L330 225"/>
+    <path d="M150 330 L150 250 L330 250"/>
+    <path d="M470 237 L610 237"/>
+  </g>
+  <!-- request / response -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M205 118 C320 70 480 70 590 150" stroke="#be111c" stroke-dasharray="8 7"/>
+    <path d="M590 320 C480 400 320 400 215 352" stroke="#15803d" stroke-dasharray="8 7"/>
+  </g>
+  <polygon points="590,150 574,146 582,134" fill="#be111c"/>
+  <polygon points="215,352 231,352 225,366" fill="#15803d"/>
+  <text x="400" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">Request: cho tôi trang danh sách tour</text>
+  <text x="400" y="412" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Response: trang có 8 tour</text>
+
+  <!-- PC-01 -->
+  <g>
+    <rect x="95" y="92" width="110" height="72" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <rect x="107" y="104" width="86" height="40" rx="3" fill="#fde8e8"/>
+    <rect x="135" y="164" width="30" height="10" fill="#171719"/>
+    <rect x="118" y="174" width="64" height="6" rx="3" fill="#171719"/>
+    <text x="150" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="#171719">Trình duyệt</text>
+    <text x="150" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">PC-01</text>
+    <text x="150" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="#be111c">Client</text>
+  </g>
+  <!-- PC-02 -->
+  <g>
+    <rect x="95" y="290" width="110" height="72" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <rect x="107" y="302" width="86" height="40" rx="3" fill="#ece7e4"/>
+    <rect x="135" y="362" width="30" height="10" fill="#171719"/>
+    <rect x="118" y="372" width="64" height="6" rx="3" fill="#171719"/>
+    <text x="150" y="398" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">PC-02</text>
+  </g>
+
+  <!-- SW-01 -->
+  <g>
+    <rect x="330" y="205" width="140" height="64" rx="10" fill="#171719"/>
+    <g fill="#f7f4f3">
+      <rect x="346" y="240" width="14" height="12" rx="2"/><rect x="368" y="240" width="14" height="12" rx="2"/>
+      <rect x="390" y="240" width="14" height="12" rx="2"/><rect x="412" y="240" width="14" height="12" rx="2"/>
+      <rect x="434" y="240" width="14" height="12" rx="2"/>
+    </g>
+    <text x="400" y="229" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">SW-01</text>
+    <text x="400" y="292" text-anchor="middle" font-size="13" fill="#57534e">Thiết bị trung gian</text>
+  </g>
+
+  <!-- SRV-01 -->
+  <g>
+    <rect x="610" y="150" width="110" height="170" rx="10" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <rect x="624" y="166" width="82" height="26" rx="4" fill="#ece7e4"/>
+    <rect x="624" y="200" width="82" height="26" rx="4" fill="#ece7e4"/>
+    <rect x="624" y="234" width="82" height="38" rx="4" fill="#be111c"/>
+    <circle cx="636" cy="179" r="4" fill="#15803d"/><circle cx="636" cy="213" r="4" fill="#15803d"/>
+    <text x="665" y="258" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Nginx</text>
+    <text x="665" y="302" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">SRV-01</text>
+    <text x="665" y="142" text-anchor="middle" font-size="13" font-weight="600" fill="#be111c">Server</text>
+  </g>
+</svg>

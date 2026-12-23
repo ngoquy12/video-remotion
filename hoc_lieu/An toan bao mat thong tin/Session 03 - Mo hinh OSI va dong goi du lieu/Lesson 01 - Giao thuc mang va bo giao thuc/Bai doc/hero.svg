@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bốn giao thức HTTP, TCP, IP, Ethernet xếp chồng trên PC-01 và SRV-01" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- Tiêu đề hai cột -->
+  <text x="190" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#be111c">PC-01, trình duyệt (gửi)</text>
+  <text x="610" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">SRV-01, Nginx (nhận)</text>
+  <text x="400" y="66" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">Tầng</text>
+
+  <!-- Đường dữ liệu: xuống bên trái, qua SW-01, lên bên phải -->
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 92 L58 372 L350 372" stroke="#be111c"/>
+    <path d="M450 372 L742 372 L742 100" stroke="#15803d"/>
+  </g>
+  <polygon points="50,330 66,330 58,346" fill="#be111c"/>
+  <polygon points="734,104 750,104 742,88" fill="#15803d"/>
+
+  <!-- Cột trái: PC-01 -->
+  <g font-size="15" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="80" y="86" width="220" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="190" y="116">HTTP</text>
+    <rect x="80" y="146" width="220" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="190" y="176">TCP, cổng 51001</text>
+    <rect x="80" y="206" width="220" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="190" y="236">IP 192.168.10.21</text>
+    <rect x="80" y="266" width="220" height="48" rx="8" fill="#fde8e8" stroke="#171719" stroke-width="2"/>
+    <text x="190" y="296">Ethernet</text>
+  </g>
+
+  <!-- Cột giữa: tên tầng -->
+  <g font-size="13" font-weight="600" fill="#57534e" text-anchor="middle">
+    <text x="400" y="114">Ứng dụng</text>
+    <text x="400" y="174">Vận chuyển</text>
+    <text x="400" y="234">Liên mạng</text>
+    <text x="400" y="294">Truy cập mạng</text>
+  </g>
+
+  <!-- Cột phải: SRV-01 -->
+  <g font-size="15" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="500" y="86" width="220" height="48" rx="8" fill="#dcfce7" stroke="#171719" stroke-width="2"/>
+    <text x="610" y="116">HTTP</text>
+    <rect x="500" y="146" width="220" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="610" y="176">TCP, cổng 443</text>
+    <rect x="500" y="206" width="220" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="610" y="236">IP 192.168.10.10</text>
+    <rect x="500" y="266" width="220" height="48" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="610" y="296">Ethernet</text>
+  </g>
+
+  <!-- Switch ở giữa -->
+  <rect x="350" y="348" width="100" height="48" rx="10" fill="#171719"/>
+  <text x="400" y="378" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SW-01</text>
+  <text x="204" y="362" text-anchor="middle" font-size="12" fill="#57534e">cáp mạng</text>
+  <text x="596" y="362" text-anchor="middle" font-size="12" fill="#57534e">cáp mạng</text>
+  <text x="400" y="414" text-anchor="middle" font-size="13" fill="#57534e">Bên gửi đi từ tầng trên xuống, bên nhận đi từ tầng dưới lên</text>
+</svg>

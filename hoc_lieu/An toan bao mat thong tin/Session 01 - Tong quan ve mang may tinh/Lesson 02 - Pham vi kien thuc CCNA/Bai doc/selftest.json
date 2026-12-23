@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Bảng sáu nhóm chủ đề ghi nhóm Chuyển mạch gồm VLAN, trunk, inter-VLAN routing, EtherChannel và STP. EtherChannel thuộc nhóm Chuyển mạch."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "VTP không có trong bảng sáu nhóm chủ đề. Đây là chủ đề có thể được dạy mở rộng, không đồng nhất với phạm vi bài thi CCNA hiện hành; muốn biết chắc thì đối chiếu Exam Topics của Cisco."
+  }
+}

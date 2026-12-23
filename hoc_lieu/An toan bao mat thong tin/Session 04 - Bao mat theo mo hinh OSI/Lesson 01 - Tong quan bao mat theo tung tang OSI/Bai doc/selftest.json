@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "D",
+    "explanation": "Kết nối bằng SSL cũ là điểm yếu ở tầng 6, nơi TLS thường được xếp. Biện pháp đúng tầng là chỉ bật TLS 1.2 và TLS 1.3; khóa tủ rack, mật khẩu UEFI hay phân quyền là biện pháp cho tầng vật lý, thiết bị đầu cuối và con người."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Mật khẩu BIOS/UEFI chặn người không có mật khẩu đổi thiết lập khởi động. Mật khẩu đăng nhập Windows chỉ bảo vệ việc vào hệ điều hành; mật khẩu Wi-Fi và mật khẩu trang đặt tour không liên quan tới thiết lập khởi động của máy."
+  }
+}

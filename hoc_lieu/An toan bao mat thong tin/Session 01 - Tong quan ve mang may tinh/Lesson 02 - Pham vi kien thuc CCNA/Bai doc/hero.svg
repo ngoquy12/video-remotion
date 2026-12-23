@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Sáu nhóm chủ đề học tiếp theo định hướng CCNA và phần nội dung dạy mở rộng" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- khung định hướng CCNA -->
+  <rect x="48" y="48" width="494" height="354" rx="14" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+  <text x="68" y="80" font-size="16" font-weight="700" fill="#171719">Định hướng CCNA 200-301</text>
+  <text x="68" y="100" font-size="13" fill="#57534e">sáu nhóm chủ đề học tiếp</text>
+
+  <!-- hàng 1 -->
+  <g>
+    <rect x="68" y="118" width="142" height="124" rx="10" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <rect x="68" y="118" width="142" height="34" rx="10" fill="#171719"/>
+    <text x="139" y="141" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Nền tảng</text>
+    <text x="139" y="176" text-anchor="middle" font-size="12" fill="#171719">OSI/TCP-IP</text>
+    <text x="139" y="196" text-anchor="middle" font-size="12" fill="#171719">IPv4/IPv6</text>
+    <text x="139" y="216" text-anchor="middle" font-size="12" fill="#171719">subnetting</text>
+  </g>
+  <g>
+    <rect x="224" y="118" width="142" height="124" rx="10" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <rect x="224" y="118" width="142" height="34" rx="10" fill="#171719"/>
+    <text x="295" y="141" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Chuyển mạch</text>
+    <text x="295" y="176" text-anchor="middle" font-size="12" fill="#171719">VLAN, trunk</text>
+    <text x="295" y="196" text-anchor="middle" font-size="12" fill="#171719">EtherChannel</text>
+    <text x="295" y="216" text-anchor="middle" font-size="12" fill="#171719">STP</text>
+  </g>
+  <g>
+    <rect x="380" y="118" width="142" height="124" rx="10" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <rect x="380" y="118" width="142" height="34" rx="10" fill="#171719"/>
+    <text x="451" y="141" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Định tuyến</text>
+    <text x="451" y="176" text-anchor="middle" font-size="12" fill="#171719">Static routing</text>
+    <text x="451" y="196" text-anchor="middle" font-size="12" fill="#171719">OSPF</text>
+    <text x="451" y="216" text-anchor="middle" font-size="12" fill="#171719">bảng định tuyến</text>
+  </g>
+  <!-- hàng 2 -->
+  <g>
+    <rect x="68" y="256" width="142" height="124" rx="10" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <rect x="68" y="256" width="142" height="34" rx="10" fill="#171719"/>
+    <text x="139" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Dịch vụ IP</text>
+    <text x="139" y="314" text-anchor="middle" font-size="12" fill="#171719">DHCP, DNS</text>
+    <text x="139" y="334" text-anchor="middle" font-size="12" fill="#171719">NAT/PAT</text>
+    <text x="139" y="354" text-anchor="middle" font-size="12" fill="#171719">NTP</text>
+  </g>
+  <g>
+    <rect x="224" y="256" width="142" height="124" rx="10" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <rect x="224" y="256" width="142" height="34" rx="10" fill="#171719"/>
+    <text x="295" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Bảo mật</text>
+    <text x="295" y="314" text-anchor="middle" font-size="12" fill="#171719">ACL</text>
+    <text x="295" y="334" text-anchor="middle" font-size="12" fill="#171719">phân đoạn mạng</text>
+    <text x="295" y="354" text-anchor="middle" font-size="12" fill="#171719">VPN, firewall</text>
+  </g>
+  <g>
+    <rect x="380" y="256" width="142" height="124" rx="10" fill="#f7f4f3" stroke="#171719" stroke-width="2"/>
+    <rect x="380" y="256" width="142" height="34" rx="10" fill="#171719"/>
+    <text x="451" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Mở rộng</text>
+    <text x="451" y="314" text-anchor="middle" font-size="12" fill="#171719">Wireless</text>
+    <text x="451" y="334" text-anchor="middle" font-size="12" fill="#171719">tự động hóa</text>
+    <text x="451" y="354" text-anchor="middle" font-size="12" fill="#171719">kiến trúc mạng</text>
+  </g>
+
+  <!-- khung nội dung dạy mở rộng -->
+  <rect x="566" y="48" width="186" height="354" rx="14" fill="#fffdfc" stroke="#be111c" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="659" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#be111c">Dạy mở rộng</text>
+  <text x="659" y="100" text-anchor="middle" font-size="12" fill="#57534e">không đồng nhất với bài thi</text>
+  <g font-size="13" font-weight="600" fill="#171719" text-anchor="middle">
+    <rect x="586" y="122" width="146" height="40" rx="8" fill="#fde8e8"/>
+    <text x="659" y="147">RIPv2</text>
+    <rect x="586" y="176" width="146" height="40" rx="8" fill="#fde8e8"/>
+    <text x="659" y="201">VTP</text>
+    <rect x="586" y="230" width="146" height="40" rx="8" fill="#fde8e8"/>
+    <text x="659" y="255">ISO/IEC 27001</text>
+    <rect x="586" y="284" width="146" height="56" rx="8" fill="#fde8e8"/>
+    <text x="659" y="308">An toàn hệ thống</text>
+    <text x="659" y="327">theo cấp độ</text>
+  </g>
+  <text x="659" y="368" text-anchor="middle" font-size="12" font-weight="600" fill="#15803d">Đối chiếu Exam Topics</text>
+  <text x="659" y="386" text-anchor="middle" font-size="12" fill="#15803d">của Cisco</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="R-01 đổi địa chỉ nguồn của PC-01 và PC-02 thành địa chỉ công cộng của văn phòng" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- vùng LAN -->
+  <rect x="44" y="60" width="330" height="330" rx="14" fill="none" stroke="#8b8580" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="60" y="84" font-size="13" font-weight="600" fill="#57534e">LAN: địa chỉ riêng</text>
+  <text x="430" y="84" font-size="13" font-weight="600" fill="#57534e">Internet: địa chỉ công cộng</text>
+
+  <!-- đường nối -->
+  <g fill="none" stroke="#8b8580" stroke-width="3" stroke-linecap="round">
+    <path d="M200 150 L250 150 L250 215 L300 215"/>
+    <path d="M200 310 L250 310 L250 245 L300 245"/>
+  </g>
+  <path d="M420 230 L612 230" fill="none" stroke="#be111c" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>
+  <polygon points="622,230 608,223 608,237" fill="#be111c"/>
+
+  <!-- PC-01 -->
+  <g>
+    <rect x="70" y="112" width="130" height="76" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="135" y="143" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">PC-01</text>
+    <text x="135" y="168" text-anchor="middle" font-size="13" fill="#171719">192.168.10.21</text>
+  </g>
+  <!-- PC-02 -->
+  <g>
+    <rect x="70" y="272" width="130" height="76" rx="8" fill="#ffffff" stroke="#171719" stroke-width="3"/>
+    <text x="135" y="303" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">PC-02</text>
+    <text x="135" y="328" text-anchor="middle" font-size="13" fill="#171719">192.168.10.22</text>
+  </g>
+
+  <!-- R-01 -->
+  <g>
+    <rect x="300" y="180" width="120" height="100" rx="12" fill="#171719"/>
+    <text x="360" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">R-01</text>
+    <text x="360" y="250" text-anchor="middle" font-size="13" fill="#f7f4f3">NAT, PAT</text>
+    <text x="318" y="304" text-anchor="middle" font-size="12" fill="#57534e">192.168.10.1</text>
+    <text x="318" y="320" text-anchor="middle" font-size="12" fill="#57534e">phía LAN</text>
+    <text x="436" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#be111c">203.0.113.25</text>
+    <text x="436" y="320" text-anchor="middle" font-size="12" fill="#be111c">phía ISP</text>
+  </g>
+
+  <!-- nhãn nguồn sau chuyển đổi -->
+  <text x="520" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#be111c">Nguồn: 203.0.113.25</text>
+  <text x="520" y="214" text-anchor="middle" font-size="12" fill="#be111c">cổng 61001 và 61002</text>
+
+  <!-- Website -->
+  <g>
+    <rect x="626" y="150" width="124" height="160" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+    <rect x="640" y="166" width="96" height="24" rx="4" fill="#ece7e4"/>
+    <rect x="640" y="198" width="96" height="24" rx="4" fill="#ece7e4"/>
+    <circle cx="652" cy="178" r="4" fill="#15803d"/><circle cx="652" cy="210" r="4" fill="#15803d"/>
+    <text x="688" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#171719">Website</text>
+    <text x="688" y="276" text-anchor="middle" font-size="13" fill="#171719">198.51.100.40</text>
+    <text x="688" y="296" text-anchor="middle" font-size="12" fill="#57534e">cổng 443</text>
+  </g>
+  <text x="688" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#15803d">Chỉ thấy một</text>
+  <text x="688" y="358" text-anchor="middle" font-size="13" font-weight="600" fill="#15803d">địa chỉ nguồn</text>
+</svg>

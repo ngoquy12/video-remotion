@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "MAC nguồn aa00.0000.0008 đã có nhưng frame đi vào cổng khác, nên switch cập nhật dòng sang Fa0/15. Một MAC chỉ nằm ở một cổng, nên không có hai dòng."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Dòng được giữ 300 giây kể từ frame cuối nếu không có frame mới: 10:00:00 cộng 300 giây là 10:05:00. Cáp vẫn cắm không giữ được dòng."
+  }
+}

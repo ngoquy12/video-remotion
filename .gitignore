@@ -1,0 +1,28 @@
+# Thư viện và môi trường cài lại được
+node_modules/
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+
+# Mô hình giọng đọc (quá nặng cho git, chép riêng khi đổi máy)
+models/
+
+# Sản phẩm dựng ra và âm thanh tổng hợp
+out/
+output/
+public/**/*.wav
+
+# Thư mục tạm, thử nghiệm, cấu hình máy
+_to_delete/
+thu_nghiem/
+work_*/
+queue/
+*.log
+now.png
+*.lnk
+.DS_Store
+.env*
+
+# Ảnh chụp màn hình tạm
+scripts/**/*.png

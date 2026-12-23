@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "SSL/TLS thường được xếp ở tầng 6 Presentation, tầng lo định dạng, mã hóa và nén dữ liệu. HTTP mới là giao thức tầng 7; tầng 4 dùng cổng, tầng 3 dùng địa chỉ IP."
+  },
+  "q2": {
+    "answer": "C",
+    "explanation": "Địa chỉ MAC là địa chỉ vật lý nằm trên card mạng, nên thay card thì MAC đổi theo. Địa chỉ IP là địa chỉ logic do cấu hình gán, Minh giữ nguyên cấu hình nên IP vẫn là 192.168.10.21."
+  }
+}

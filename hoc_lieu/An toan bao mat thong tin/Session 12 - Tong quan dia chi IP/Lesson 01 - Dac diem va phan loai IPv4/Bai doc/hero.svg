@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Năm lớp địa chỉ IPv4 xếp theo octet đầu từ 0 đến 255" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+
+  <!-- Địa chỉ mẫu: 4 octet -->
+  <g font-size="18" font-weight="700" text-anchor="middle">
+    <rect x="200" y="48" width="84" height="44" rx="8" fill="#fde8e8" stroke="#be111c" stroke-width="3"/>
+    <text x="242" y="77" fill="#be111c">10</text>
+    <text x="298" y="77" fill="#171719">.</text>
+    <rect x="312" y="48" width="84" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="354" y="77" fill="#171719">20</text>
+    <text x="410" y="77" fill="#171719">.</text>
+    <rect x="424" y="48" width="84" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="466" y="77" fill="#171719">0</text>
+    <text x="522" y="77" fill="#171719">.</text>
+    <rect x="536" y="48" width="84" height="44" rx="8" fill="#ffffff" stroke="#171719" stroke-width="2"/>
+    <text x="578" y="77" fill="#171719">21</text>
+  </g>
+  <text x="242" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="#be111c">octet đầu quyết định lớp</text>
+  <text x="520" y="112" text-anchor="middle" font-size="13" fill="#57534e">32 bit, tổng 2^32 = 4.294.967.296 địa chỉ</text>
+
+  <!-- Thanh octet đầu 0..255, tỉ lệ 2.8125 px mỗi giá trị, từ x=40 tới x=760 -->
+  <text x="40" y="150" font-size="13" font-weight="600" fill="#171719">Giá trị octet đầu</text>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="40" y="162" width="360" height="52" fill="#15803d"/>
+    <text x="220" y="194" fill="#ffffff">Lớp A</text>
+    <rect x="400" y="162" width="180" height="52" fill="#22a052"/>
+    <text x="490" y="194" fill="#ffffff">Lớp B</text>
+    <rect x="580" y="162" width="90" height="52" fill="#4cb874"/>
+    <text x="625" y="194" fill="#ffffff">C</text>
+    <rect x="670" y="162" width="45" height="52" fill="#be111c"/>
+    <text x="692.5" y="194" fill="#ffffff">D</text>
+    <rect x="715" y="162" width="45" height="52" fill="#8a0c14"/>
+    <text x="737.5" y="194" fill="#ffffff">E</text>
+  </g>
+  <g stroke="#171719" stroke-width="2">
+    <line x1="40" y1="214" x2="40" y2="222"/>
+    <line x1="400" y1="214" x2="400" y2="222"/>
+    <line x1="580" y1="214" x2="580" y2="222"/>
+    <line x1="670" y1="214" x2="670" y2="222"/>
+    <line x1="715" y1="214" x2="715" y2="222"/>
+    <line x1="760" y1="214" x2="760" y2="222"/>
+  </g>
+  <g font-size="12" fill="#171719" text-anchor="middle">
+    <text x="44" y="236">0</text>
+    <text x="400" y="236">128</text>
+    <text x="580" y="236">192</text>
+    <text x="668" y="236">224</text>
+    <text x="715" y="236">240</text>
+    <text x="756" y="236">255</text>
+  </g>
+
+  <!-- Thẻ mô tả 5 lớp -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="262" width="136" height="128" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <text x="108" y="288" font-size="15" font-weight="700" fill="#15803d">Lớp A</text>
+    <text x="108" y="312" fill="#171719">bit đầu 0</text>
+    <text x="108" y="332" fill="#171719">1 đến 126, /8</text>
+    <text x="108" y="352" fill="#57534e">127: loopback</text>
+    <text x="108" y="376" font-weight="600" fill="#15803d">gán cho máy</text>
+
+    <rect x="186" y="262" width="136" height="128" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <text x="254" y="288" font-size="15" font-weight="700" fill="#15803d">Lớp B</text>
+    <text x="254" y="312" fill="#171719">bit đầu 10</text>
+    <text x="254" y="332" fill="#171719">128 đến 191, /16</text>
+    <text x="254" y="376" font-weight="600" fill="#15803d">gán cho máy</text>
+
+    <rect x="332" y="262" width="136" height="128" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <text x="400" y="288" font-size="15" font-weight="700" fill="#15803d">Lớp C</text>
+    <text x="400" y="312" fill="#171719">bit đầu 110</text>
+    <text x="400" y="332" fill="#171719">192 đến 223, /24</text>
+    <text x="400" y="376" font-weight="600" fill="#15803d">gán cho máy</text>
+
+    <rect x="478" y="262" width="136" height="128" rx="10" fill="#ffffff" stroke="#be111c" stroke-width="2"/>
+    <text x="546" y="288" font-size="15" font-weight="700" fill="#be111c">Lớp D</text>
+    <text x="546" y="312" fill="#171719">bit đầu 1110</text>
+    <text x="546" y="332" fill="#171719">224 đến 239</text>
+    <text x="546" y="352" fill="#57534e">multicast</text>
+    <text x="546" y="376" font-weight="600" fill="#be111c">không gán cho máy</text>
+
+    <rect x="624" y="262" width="136" height="128" rx="10" fill="#ffffff" stroke="#be111c" stroke-width="2"/>
+    <text x="692" y="288" font-size="15" font-weight="700" fill="#be111c">Lớp E</text>
+    <text x="692" y="312" fill="#171719">bit đầu 1111</text>
+    <text x="692" y="332" fill="#171719">240 đến 255</text>
+    <text x="692" y="352" fill="#57534e">dự trữ</text>
+    <text x="692" y="376" font-weight="600" fill="#be111c">không gán cho máy</text>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Mỗi phần mang tối đa 1.000 byte, nên 2.500 byte chia thành hai phần 1.000 byte và một phần cuối 500 byte. Bên nhận ghép ba phần theo số thứ tự."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Multicast gửi tới một nhóm đích. PC-07 không thuộc nhóm PC-01 đến PC-04 nên không xử lý bản tin, thông tin đơn không hiện trên máy này."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Switch chia collision domain theo cổng nhưng gửi tràn broadcast ra mọi cổng trừ cổng vào, nên cả 24 cổng chung một broadcast domain."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Router làm việc ở tầng 3 và mặc định không chuyển tiếp broadcast từ cổng này sang cổng khác. Mỗi cổng router nối một mạng là một broadcast domain riêng, nên broadcast của PC-01 dừng ở cổng router."
+  }
+}

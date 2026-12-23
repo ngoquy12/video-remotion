@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "B",
+    "explanation": "Tầng 3 thêm header chứa IP nguồn và IP đích vào segment, đơn vị dữ liệu mới gọi là packet. Frame là kết quả ở tầng 2, bit ở tầng 1, data ở các tầng 7, 6, 5."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Qua mỗi router, frame cũ bị bỏ và router đóng frame mới cho đoạn kế tiếp. Trên LAN Đà Nẵng, R-02 gửi frame nên MAC nguồn là BB:00:00:00:00:F2 của R-02; MAC đích là BB:00:00:00:00:21 của PC-DN-01."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "D",
+    "explanation": "R-01 không có cổng nào thuộc 10.20.2.128/26 nên đây là mạng từ xa. Router không tự học mạng từ xa; Minh phải gõ tuyến tĩnh tới mạng này qua next hop 10.20.2.226 của R-02."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Mỗi dấu ! là một gói thử nhận được gói trả lời trong thời gian chờ. Năm dấu ! và 5/5 nghĩa là cả năm gói đều có trả lời; dấu . mới là hết thời gian chờ."
+  }
+}

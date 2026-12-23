@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Octet đầu 190 nằm trong 128 đến 191; ở hệ 2 là 10111110, hai bit đầu 10 nên thuộc lớp B. Số octet không quyết định lớp, và lớp D bắt đầu từ 224."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "Lớp C có prefix mặc định /24 nên còn 8 bit host, 2^8 = 256 địa chỉ; trừ địa chỉ mạng và địa chỉ broadcast còn 254 host."
+  }
+}

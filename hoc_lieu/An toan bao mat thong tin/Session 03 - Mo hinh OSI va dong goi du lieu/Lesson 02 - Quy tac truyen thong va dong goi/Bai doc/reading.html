@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quy tắc truyền thông và đóng gói - Rikkei Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { colors: { rikkei: { red: "#be111c", darkred: "#90000a" }, slate: { 50: "#fbf8f7", 100: "#f7f4f3", 200: "#e7dfde", 300: "#d6cccb", 400: "#a49b9c", 500: "#706b70", 600: "#4d484c", 700: "#3a363a", 800: "#262428", 900: "#171719" }, sky: { 50: "#fdf3f2", 100: "#fbe9e8", 200: "#f3c9c6", 300: "#e9a29d", 400: "#d9625b", 500: "#be111c", 600: "#a50f18", 700: "#8a0e16", 800: "#700b12", 900: "#5a0a0f" } }, fontFamily: { sans: ["Inter", "system-ui", "sans-serif"], montserrat: ["Space Grotesk", "Inter", "sans-serif"], display: ["Space Grotesk", "Inter", "sans-serif"], mono: ["JetBrains Mono", "monospace"] } } } };</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+.rikkei-diagram { max-width: 100%; height: auto; display: block; }
+.rikkei-diagram text { font-family: "Inter", system-ui, sans-serif; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; vertical-align: top; }
+th { background-color: #f1f5f9; font-weight: 600; color: #0f172a; }
+h1, h2, h3, h4 { color: #0f172a; }
+p, li, td { color: #334155; }
+.toc-link, .mobile-toc-link { color: #475569; }
+.toc-link:hover, .mobile-toc-link:hover { color: #0f172a; }
+.toc-link.active { color: #be111c; border-left-color: #be111c; }
+pre code.hljs { padding: 1rem 1.25rem; font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; }
+pre { white-space: pre; overflow-x: auto; }
+code[contenteditable] { font-family: "JetBrains Mono", monospace; font-size: 0.875rem; line-height: 1.6; background: #f8fafc; color: #0f172a; }
+.tracker-line { color: #334155; font-weight: 500; padding: 2px 6px; border-radius: 4px; border-left: 3px solid transparent; white-space: pre; }
+.tracker-line.active-step { background: rgba(190, 17, 28, .10); border-left-color: #be111c; color: #0f172a; font-weight: 700; }
+.sim-cell { padding: 6px 4px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; background: #fff; color: #334155; }
+.sim-cell.current { border-color: #be111c; background: #fff1f2; color: #0f172a; font-weight: 700; }
+.sim-cell.visited { background: #f1f5f9; color: #64748b; }
+.sim-cell.found { border-color: #10b981; background: #d1fae5; color: #065f46; font-weight: 700; }
+.selftest-question { justify-content: flex-start !important; gap: 8px !important; text-align: left !important; }
+.selftest-answer, .selftest-answer * { text-align: left !important; }
+.ks-card { transition: border-color .15s, box-shadow .15s; }
+.ks-card:focus-visible { outline: 2px solid #be111c; outline-offset: 2px; }
+dialog.ks-modal { width: min(880px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: none; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, .35); overflow: hidden; background: #fff; color: #1e293b; }
+dialog.ks-modal[open] { display: flex; flex-direction: column; }
+dialog.ks-modal::backdrop { background: rgba(15, 23, 42, .55); }
+.ks-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+.ks-modal-body { padding: 1.25rem 1.5rem 1.5rem; overflow-y: auto; flex: 1; }
+.ks-modal-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem 1.5rem; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+body.modal-open { overflow: hidden; }
+@media (max-width: 640px) { .ks-modal-head, .ks-modal-body, .ks-modal-foot { padding-left: 1rem; padding-right: 1rem; } }
+</style>
+<style id="ks26-design">
+/* ===== KS26 DESIGN · lớp giao diện chung cho bài đọc (cùng hệ thiết kế với slide bài giảng) =====
+   Phông: Space Grotesk (tiêu đề) · Inter (chữ) · JetBrains Mono (mã, nhãn)
+   Màu: nền #fffdfc · panel #f7f4f3 · đường kẻ #e7dfde · chữ phụ #706b70 · mực #171719 · đỏ #be111c */
+:root {
+  --ks-bg: #fffdfc; --ks-panel: #f7f4f3; --ks-panel-2: #fbe9e8; --ks-line: #e7dfde;
+  --ks-sub: #706b70; --ks-text: #202024; --ks-ink: #171719; --ks-red: #be111c; --ks-green: #19704a;
+  --ks-shadow: 0 18px 50px rgba(35, 21, 20, .08);
+}
+body { background: var(--ks-bg) !important; color: var(--ks-text); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+p, li, td { color: #4d484c; }
+h1, h2, h3, h4 { color: var(--ks-ink); font-family: 'Space Grotesk', Inter, sans-serif !important; }
+h1 { letter-spacing: -0.035em; line-height: 1.08 !important; }
+h2 { letter-spacing: -0.025em; display: flex; align-items: center; gap: 14px; }
+h2::before { content: ''; flex: 0 0 28px; height: 2px; background: var(--ks-red); }
+h3 { letter-spacing: -0.015em; }
+::selection { background: var(--ks-panel-2); }
+
+/* Thanh đầu trang */
+header.fixed { background: rgba(255, 253, 252, .9) !important; backdrop-filter: blur(10px); border-color: var(--ks-line) !important; }
+header.fixed::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 140px; height: 2px; background: var(--ks-red); }
+
+/* Khung bài đọc và mục lục */
+main .bg-white, article.bg-white, .rounded-2xl.bg-white { background: #fff; }
+.toc-link { font-size: 13px; }
+.toc-link.active { color: var(--ks-red) !important; border-left-color: var(--ks-red) !important; font-weight: 600; }
+
+/* Bảng: kiểu bảng gọn của slide */
+table { border-collapse: collapse; }
+th, td { border: 0 !important; border-bottom: 1px solid var(--ks-line) !important; }
+th { background: transparent !important; color: var(--ks-sub) !important; font: 600 11px/1.3 'JetBrains Mono', monospace !important; letter-spacing: .08em; text-transform: uppercase; }
+thead tr { border-bottom: 1px solid var(--ks-line); }
+tbody tr:hover td { background: #fdf8f7; }
+
+/* Mã trong dòng */
+code:not(.hljs):not([contenteditable]) { background: var(--ks-panel-2) !important; color: var(--ks-red) !important; border-radius: 6px; }
+
+/* Khung mã tĩnh: cửa sổ tối như slide */
+div:has(> pre > code.hljs) { background: var(--ks-ink) !important; border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+div:has(> pre > code.hljs) > div:first-child { background: #232227 !important; border-color: #2f2d33 !important; color: #b9b3b6 !important; font-family: 'JetBrains Mono', monospace; }
+div:has(> pre > code.hljs) > div:first-child span { color: #d8d3d5 !important; }
+div:has(> pre > code.hljs) > div:first-child button { background: #2f2d33 !important; border-color: #3b3940 !important; color: #d8d3d5 !important; }
+pre code.hljs { display: block !important; overflow-x: auto; background: var(--ks-ink) !important; color: #f1edee !important; font-family: 'JetBrains Mono', monospace; }
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta { color: #ff8c8c !important; }
+.hljs-string, .hljs-number { color: #a9d6b9 !important; }
+.hljs-comment { color: #8d8d95 !important; font-style: normal !important; }
+.hljs-title, .hljs-title.function_, .hljs-params { color: #f6e3c8 !important; }
+
+/* Khung chạy mã (sandbox): vùng soạn mã tối, kết quả sáng */
+div.relative:has(code[contenteditable]) { background: var(--ks-ink) !important; color: #f1edee !important; border-color: #2f2d33 !important; }
+div:has(> div.relative > pre > code[contenteditable]) { border-color: var(--ks-ink) !important; border-radius: 15px !important; box-shadow: 0 24px 55px rgba(23, 23, 25, .15) !important; }
+code[contenteditable] { background: var(--ks-ink) !important; color: #f1edee !important; caret-color: #ff8c8c; }
+div.relative:has(code[contenteditable]) > div.absolute { background: #2f2d33 !important; border-color: #3b3940 !important; box-shadow: none !important; }
+div.relative:has(code[contenteditable]) > div.absolute button { color: #d8d3d5 !important; }
+div.relative:has(code[contenteditable]) > div.absolute button:hover { background: #3b3940 !important; color: #ff8c8c !important; }
+[id^="container-sb-"] { background: var(--ks-panel) !important; border-color: var(--ks-line) !important; }
+[id^="output-sb-"], [id^="expected-sb-"] { border-color: var(--ks-line) !important; }
+
+/* Thẻ, hộp thoại, nút */
+.ks-card { border-color: var(--ks-line) !important; border-radius: 16px !important; background: #fff; }
+.ks-card:hover { border-color: rgba(190, 17, 28, .45) !important; box-shadow: 0 22px 54px rgba(73, 19, 18, .12), 0 0 0 3px rgba(190, 17, 28, .08) !important; transform: translateY(-2px); }
+.ks-card { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s, border-color .25s !important; }
+dialog.ks-modal { border-radius: 18px !important; background: var(--ks-bg) !important; color: var(--ks-text) !important; box-shadow: 0 30px 80px rgba(35, 21, 20, .28) !important; }
+dialog.ks-modal::backdrop { background: rgba(23, 23, 25, .55) !important; backdrop-filter: blur(2px); }
+.ks-modal-head { border-color: var(--ks-line) !important; border-top: 3px solid var(--ks-red); }
+.ks-modal-foot { border-color: var(--ks-line) !important; background: var(--ks-panel) !important; }
+button.bg-rikkei-red, a.bg-rikkei-red { border-radius: 999px !important; }
+
+/* Hình minh họa SVG */
+.rikkei-diagram text { font-family: Inter, system-ui, sans-serif; }
+figure, .rikkei-figure { border-radius: 18px; }
+
+/* Thẻ tự kiểm tra và hộp thông tin */
+.selftest-question { border-radius: 12px !important; }
+[class*="border-sky-"] { border-color: #f3c9c6 !important; }
+
+/* Nhãn đầu bài (eyebrow) như slide */
+.ks-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--ks-red); font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.ks-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--ks-red); }
+</style>
+</head>
+<body class="bg-slate-50 text-base text-slate-800 font-sans leading-relaxed min-h-screen">
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 z-40">
+<div class="max-w-[1680px] mx-auto h-full px-6 flex items-center gap-4"><img src="https://rikkei.edu.vn/wp-content/uploads/2025/09/Logo.png" alt="Rikkei Education" class="h-9 object-contain" /><span class="text-sm font-semibold text-slate-500 border-l border-slate-300 pl-4 truncate">Quy tắc truyền thông và đóng gói</span></div>
+<div class="w-full h-1 bg-slate-100"><div id="scroll-progress" class="h-full w-0 bg-rikkei-red"></div></div>
+</header>
+<main class="max-w-[1680px] mx-auto px-4 sm:px-6 pt-24 pb-16 flex gap-8">
+<aside class="w-80 shrink-0 hidden lg:block sticky top-24 h-[calc(100vh-120px)] overflow-y-auto pr-2">
+<p class="font-montserrat font-bold text-sm text-slate-700 flex items-center gap-2 mb-4"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p>
+<nav class="flex flex-col border-l border-slate-200 space-y-1 text-sm"><a href="#section-1" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">1. Bài toán: thông báo đơn tour mới bị lỗi chữ và gửi nhầm người</a><a href="#section-2" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">2. Khái niệm và cơ chế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-2-1" class="block py-1 text-slate-500 hover:text-rikkei-red">2.1. Mã hóa thông điệp, định dạng và đóng gói</a><a href="#sec-2-2" class="block py-1 text-slate-500 hover:text-rikkei-red">2.2. Kích thước và thời gian</a><a href="#sec-2-3" class="block py-1 text-slate-500 hover:text-rikkei-red">2.3. Tùy chọn chuyển phát: unicast, broadcast, multicast</a><a href="#sec-2-4" class="block py-1 text-slate-500 hover:text-rikkei-red">2.4. Mô phỏng ba cách chuyển phát</a></div><a href="#section-3" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">3. Ví dụ thực tế</a><div class="pl-6 space-y-1 text-xs"><a href="#sec-3-1" class="block py-1 text-slate-500 hover:text-rikkei-red">3.1. Vì sao &quot;Tour mới&quot; hiện thành &quot;Tour má»›i&quot;</a><a href="#sec-3-2" class="block py-1 text-slate-500 hover:text-rikkei-red">3.2. Chia tệp lịch trình tour</a><a href="#sec-3-3" class="block py-1 text-slate-500 hover:text-rikkei-red">3.3. Chọn kiểu chuyển phát</a></div><a href="#section-4" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" class="toc-link pl-4 py-1.5 border-l-2 border-transparent font-semibold">5. Tự kiểm tra</a></nav>
+</aside>
+<button type="button" id="mobile-toc-toggle" onclick="toggleMobileToc()" class="lg:hidden fixed bottom-6 right-6 z-50 bg-rikkei-red text-white p-3.5 rounded-full shadow-xl flex items-center justify-center" title="Mở mục lục bài đọc"><i class="ph-bold ph-list text-xl"></i></button>
+<div id="mobile-toc-drawer" class="lg:hidden fixed inset-0 z-50 bg-slate-900/40 hidden"><div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white p-6 shadow-2xl overflow-y-auto">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200"><p class="font-montserrat font-bold text-base text-slate-900 flex items-center gap-2"><i class="ph-bold ph-list-bullets text-rikkei-red"></i> Mục lục bài đọc</p><button type="button" onclick="toggleMobileToc()" class="p-1 rounded text-slate-500" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div>
+<nav class="flex flex-col space-y-2 text-sm"><a href="#section-1" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">1. Bài toán: thông báo đơn tour mới bị lỗi chữ và gửi nhầm người</a><a href="#section-2" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">2. Khái niệm và cơ chế</a><a href="#section-3" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">3. Ví dụ thực tế</a><a href="#section-4" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">4. Lỗi thường gặp và bảng quyết định</a><a href="#section-5" onclick="toggleMobileToc()" class="mobile-toc-link p-2 rounded-lg font-semibold hover:bg-slate-100">5. Tự kiểm tra</a></nav></div></div>
+<article class="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-sm">
+<div class="border-b border-slate-200 pb-6 mb-8"><div class="ks-eyebrow">Session 03 · Lesson 02 · Bài đọc</div><h1 class="font-montserrat font-bold text-3xl text-slate-900 leading-tight">Quy tắc truyền thông và đóng gói</h1></div>
+<section id="section-1" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">1. Bài toán: thông báo đơn tour mới bị lỗi chữ và gửi nhầm người</h2><div class="space-y-4"><figure class="my-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Thông báo từ SRV-01 hiện sai chữ trên PC-01 và tới cả các máy ngoài nhóm kinh doanh" style="width:100%;height:auto;border-radius:16px;border:1px solid #e7e0dd;background:#fffdfc" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="800" height="450" fill="#fffdfc"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#f7f4f3"/>
+  <rect x="44" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+  <rect x="410" y="44" width="346" height="362" rx="14" fill="#ffffff" stroke="#e7e0dd" stroke-width="2"/>
+
+  <!-- Bên trái: mã hóa thông điệp khác nhau -->
+  <text x="217" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#be111c">Hai bên khác quy ước mã hóa</text>
+  <rect x="147" y="98" width="140" height="52" rx="10" fill="#171719"/>
+  <text x="217" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SRV-01</text>
+  <text x="217" y="140" text-anchor="middle" font-size="12" fill="#f7f4f3">gửi theo UTF-8</text>
+  <path d="M217 150 L217 186" stroke="#171719" stroke-width="4" stroke-linecap="round"/>
+  <rect x="84" y="190" width="266" height="40" rx="8" fill="#f7f4f3" stroke="#c9c2bd" stroke-width="2"/>
+  <text x="217" y="216" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#171719">54 6F 75 72 20 6D E1 BB 9B 69</text>
+  <path d="M217 230 L217 266" stroke="#171719" stroke-width="4" stroke-linecap="round"/>
+  <rect x="104" y="270" width="226" height="64" rx="10" fill="#fde8e8" stroke="#171719" stroke-width="3"/>
+  <text x="217" y="294" text-anchor="middle" font-size="12" fill="#57534e">PC-01 đọc theo Windows-1252</text>
+  <text x="217" y="320" text-anchor="middle" font-size="17" font-weight="700" fill="#be111c">Tour má»›i</text>
+  <text x="217" y="376" text-anchor="middle" font-size="13" fill="#57534e">Cần hiện: Tour mới</text>
+
+  <!-- Bên phải: gửi nhầm cả văn phòng -->
+  <text x="583" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#be111c">Gửi tới mọi máy thay vì nhóm</text>
+  <rect x="513" y="98" width="140" height="52" rx="10" fill="#171719"/>
+  <text x="583" y="129" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SRV-01</text>
+  <path d="M583 150 L583 176" stroke="#171719" stroke-width="4" stroke-linecap="round"/>
+  <path d="M452 176 L714 176" stroke="#171719" stroke-width="4" stroke-linecap="round"/>
+  <g font-size="12" font-weight="700" fill="#171719" text-anchor="middle">
+    <rect x="434" y="192" width="68" height="36" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="468" y="215">PC-01</text>
+    <rect x="514" y="192" width="68" height="36" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="548" y="215">PC-02</text>
+    <rect x="594" y="192" width="68" height="36" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="628" y="215">PC-03</text>
+    <rect x="674" y="192" width="68" height="36" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="708" y="215">PC-04</text>
+    <rect x="434" y="246" width="68" height="36" rx="7" fill="#fde8e8" stroke="#be111c" stroke-width="2"/><text x="468" y="269">PC-05</text>
+    <rect x="514" y="246" width="68" height="36" rx="7" fill="#fde8e8" stroke="#be111c" stroke-width="2"/><text x="548" y="269">PC-06</text>
+    <rect x="594" y="246" width="68" height="36" rx="7" fill="#fde8e8" stroke="#be111c" stroke-width="2"/><text x="628" y="269">PC-07</text>
+    <rect x="674" y="246" width="68" height="36" rx="7" fill="#fde8e8" stroke="#be111c" stroke-width="2"/><text x="708" y="269">PC-08</text>
+    <rect x="434" y="300" width="68" height="36" rx="7" fill="#fde8e8" stroke="#be111c" stroke-width="2"/><text x="468" y="323">PC-09</text>
+    <rect x="514" y="300" width="68" height="36" rx="7" fill="#fde8e8" stroke="#be111c" stroke-width="2"/><text x="548" y="323">PC-10</text>
+    <rect x="594" y="300" width="68" height="36" rx="7" fill="#fde8e8" stroke="#be111c" stroke-width="2"/><text x="628" y="323">PC-11</text>
+    <rect x="674" y="300" width="68" height="36" rx="7" fill="#fde8e8" stroke="#be111c" stroke-width="2"/><text x="708" y="323">PC-12</text>
+  </g>
+  <rect x="440" y="358" width="14" height="14" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="460" y="370" font-size="12" fill="#57534e">Nhóm kinh doanh</text>
+  <rect x="580" y="358" width="14" height="14" rx="3" fill="#fde8e8" stroke="#be111c" stroke-width="2"/>
+  <text x="600" y="370" font-size="12" fill="#57534e">Không cần nhận</text>
+</svg>
+<figcaption class="text-center text-sm text-slate-500 italic mt-3">Hình 1.1: Thông báo từ SRV-01 hiện sai chữ và tới cả những máy không cần nhận</figcaption></figure>
+<p class="text-slate-600 leading-relaxed">Minh cài phần mềm thông báo trên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> để báo đơn tour mới cho nhóm kinh doanh <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> đến <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-04</code>. Ngày đầu, chị Lan nhận dòng "Tour má»›i" thay cho "Tour mới", còn <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-05</code> đến <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-12</code> cũng nhận thông báo.</p>
+<p class="text-slate-600 leading-relaxed">Hai rủi ro: nhân viên kinh doanh đọc không ra nên bỏ lỡ đơn, và thông tin đơn của khách tới tay người không cần biết.</p>
+<p class="text-slate-600 leading-relaxed">Chị Hạnh nhắc: hai bên phải cùng theo các quy tắc truyền thông về mã hóa, định dạng, kích thước, thời gian và cách chuyển phát.</p></div></section>
+<section id="section-2" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">2. Khái niệm và cơ chế</h2><div class="space-y-4"><h3 id="sec-2-1" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.1. Mã hóa thông điệp, định dạng và đóng gói</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Quy tắc</th><th class="px-4 py-3 text-left">Hai bên thống nhất điều gì</th><th class="px-4 py-3 text-left">Ví dụ</th></tr></thead><tbody><tr><td class="px-4 py-3">Mã hóa thông điệp</td><td class="px-4 py-3">Dạng biểu diễn</td><td class="px-4 py-3">Theo UTF-8, "ớ" là <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">E1 BB 9B</code></td></tr><tr><td class="px-4 py-3">Định dạng và đóng gói</td><td class="px-4 py-3">Cấu trúc bản tin</td><td class="px-4 py-3">Phần ghi nguồn, đích đứng trước dữ liệu</td></tr></tbody></table></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Mã hóa thông điệp</strong> (encoding) là đổi thông tin sang dạng thiết bị và đường truyền dùng được: chữ thành byte, bit thành tín hiệu điện hay sóng Wi-Fi. Bên nhận đổi ngược lại (decoding). Encoding không nhằm che giấu: ai biết quy ước đều đọc được.</li><li><strong class="font-semibold text-slate-900">Mã hóa bảo mật</strong> (encryption) biến dữ liệu để chỉ bên có khóa đọc được, ví dụ TLS. Cùng gọi là "mã hóa" nhưng là hai việc khác nhau.</li><li><strong class="font-semibold text-slate-900">Định dạng và đóng gói</strong> (formatting and encapsulation): giao thức quy định cấu trúc bắt buộc của bản tin, như phong bì ghi người gửi, người nhận đúng chỗ. Bản tin sai cấu trúc bị hủy (drop).</li></ul>
+<h3 id="sec-2-2" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.2. Kích thước và thời gian</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Quy tắc</th><th class="px-4 py-3 text-left">Hai bên thống nhất điều gì</th></tr></thead><tbody><tr><td class="px-4 py-3">Kích thước</td><td class="px-4 py-3">Bản tin nhỏ nhất, lớn nhất</td></tr><tr><td class="px-4 py-3">Thời gian phản hồi</td><td class="px-4 py-3">Chờ trả lời bao lâu</td></tr><tr><td class="px-4 py-3">Hello time, dead time</td><td class="px-4 py-3">Bao lâu báo còn hoạt động; im lặng bao lâu thì coi là ngừng</td></tr></tbody></table></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Kích thước</strong> (message size): bản tin ngoài mức tối thiểu, tối đa bị hủy. Dữ liệu lớn phải chia thành nhiều phần đánh số, như muốn nhét ổ bánh mì vào chai nước thì xé nhỏ từng miếng.</li><li><strong class="font-semibold text-slate-900">Thời gian phản hồi</strong> (response timeout): quá hạn chưa có trả lời thì bên gửi gửi lại hoặc báo lỗi.</li><li><strong class="font-semibold text-slate-900">Hello time</strong> là chu kỳ gửi bản tin hello báo còn hoạt động. <strong class="font-semibold text-slate-900">Dead time</strong>: quá khoảng này không nhận hello nào thì coi bên kia đã ngừng. Mỗi giao thức có giá trị riêng.</li></ul>
+<h3 id="sec-2-3" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.3. Tùy chọn chuyển phát: unicast, broadcast, multicast</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Kiểu</th><th class="px-4 py-3 text-left">Đích</th><th class="px-4 py-3 text-left">Ở Sao Biển</th></tr></thead><tbody><tr><td class="px-4 py-3">Unicast</td><td class="px-4 py-3">Một đích cụ thể</td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> gửi xác nhận đơn cho <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code></td></tr><tr><td class="px-4 py-3">Broadcast</td><td class="px-4 py-3">Mọi thiết bị trong cùng mạng LAN</td><td class="px-4 py-3">Báo bảo trì trang đặt tour cho cả văn phòng</td></tr><tr><td class="px-4 py-3">Multicast</td><td class="px-4 py-3">Một nhóm đích</td><td class="px-4 py-3">Báo đơn mới cho nhóm <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> đến <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-04</code></td></tr></tbody></table></div>
+<ul class="list-disc pl-6 space-y-2 text-slate-600"><li><strong class="font-semibold text-slate-900">Unicast</strong> (đơn hướng): khi <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> trả lời, nó thành nguồn, <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> thành đích.</li><li><strong class="font-semibold text-slate-900">Broadcast</strong> (quảng bá) chỉ đi trong một mạng LAN; <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">R-01</code> không chuyển ra ngoài nên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-DN-01</code> ở Đà Nẵng không nhận.</li><li><strong class="font-semibold text-slate-900">Multicast</strong> (đa hướng) gửi tới một nhóm đích; thiết bị không thuộc nhóm không xử lý bản tin.</li></ul>
+<h3 id="sec-2-4" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">2.4. Mô phỏng ba cách chuyển phát</h3>
+<p class="text-slate-600 leading-relaxed">Chọn unicast, broadcast hoặc multicast rồi bấm Tiếp theo để xem máy nào ở Sao Biển nhận và xử lý thông báo từ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code>.</p>
+<style>
+.sim-cell.fail { border-color: #e11d48; background: #ffe4e6; color: #9f1239; font-weight: 700; }
+.sim-node-label { display: block; font-size: 11px; font-weight: 500; color: #64748b; margin-top: 2px; }
+</style>
+<div class="w-full my-8 rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm" id="viz-flow">
+  <div class="flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 bg-slate-50 text-sm">
+    <label for="sim-op" class="font-semibold text-slate-700">Tình huống</label>
+    <select id="sim-op" onchange="simReset()" class="px-2 py-1 rounded-md border border-slate-300 bg-white"></select>
+    <button type="button" id="sim-btn-auto" onclick="simToggleAuto()" class="px-3 py-1.5 rounded-md bg-rikkei-red text-white font-semibold flex items-center gap-1"><i class="ph-bold ph-play"></i> Tự động chạy</button>
+    <button type="button" onclick="simStep(-1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-back"></i> Lùi lại</button>
+    <button type="button" onclick="simStep(1)" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-skip-forward"></i> Tiếp theo</button>
+    <button type="button" onclick="simReset()" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center gap-1"><i class="ph-bold ph-arrow-counter-clockwise"></i> Thử lại</button>
+    <label for="sim-speed" class="text-slate-700">Tốc độ</label>
+    <select id="sim-speed" onchange="simSetSpeed()" class="px-2 py-1 rounded-md border border-slate-300 bg-white">
+      <option value="2500">2.5s</option><option value="1500" selected>1.5s</option><option value="800">0.8s</option>
+    </select>
+    <span id="sim-badge" class="ml-auto text-xs font-semibold text-slate-600">Bước 0</span>
+  </div>
+  <div class="p-4 space-y-4">
+    <div><p id="sim-nodes-title" class="text-xs font-bold text-slate-600 mb-2"></p><div id="sim-nodes" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm"></div></div>
+    <div><p id="sim-table-title" class="text-xs font-bold text-slate-600 mb-2"></p>
+      <div class="overflow-x-auto"><table class="w-full text-sm"><tbody id="sim-rows"></tbody></table></div></div>
+  </div>
+  <div class="p-3 border-t border-slate-200 bg-slate-50 text-sm text-slate-800" id="sim-console">Chọn tình huống rồi bấm Tiếp theo.</div>
+</div>
+</div></section>
+<section id="section-3" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">3. Ví dụ thực tế</h2><div class="space-y-4"><p class="text-slate-600 leading-relaxed">Ba ví dụ áp dụng lần lượt: mã hóa thông điệp (2.1), kích thước (2.2), kiểu chuyển phát (2.3).</p><p class="text-sm text-slate-500 flex items-center gap-1.5"><i class="ph-bold ph-cursor-click"></i> Bấm vào từng ví dụ để xem chi tiết.</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4"><button type="button" id="sec-3-1" onclick="openModal('modal-sec-3-1')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 1</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Vì sao &quot;Tour mới&quot; hiện thành &quot;Tour má»›i&quot;</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.1: hai bên đọc cùng dãy byte theo hai quy ước khác nhau.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-2" onclick="openModal('modal-sec-3-2')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 2</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Chia tệp lịch trình tour</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.2: tệp 3.500 byte, tối đa 1.000 byte mỗi phần, chia thành 4 phần.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button><button type="button" id="sec-3-3" onclick="openModal('modal-sec-3-3')" class="ks-card text-left h-full flex flex-col p-5 rounded-xl border border-slate-200 bg-white hover:border-rikkei-red hover:shadow-md scroll-mt-24"><span class="block text-xs font-semibold text-rikkei-red mb-1">Ví dụ 3</span><span class="block font-montserrat font-bold text-base text-slate-900 mb-2">Chọn kiểu chuyển phát</span><span class="block text-sm text-slate-600 leading-relaxed flex-1">Áp dụng mục 2.3: ba thông báo, ba nhóm người nhận, ba kiểu chuyển phát.</span><span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-rikkei-red">Xem ví dụ <i class="ph-bold ph-arrow-right"></i></span></button></div><dialog id="modal-sec-3-1" class="ks-modal" aria-labelledby="modal-sec-3-1-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 1</p><h3 id="modal-sec-3-1-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Vì sao &quot;Tour mới&quot; hiện thành &quot;Tour má»›i&quot;</h3></div><button type="button" onclick="closeModal('modal-sec-3-1')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> gửi "Tour mới" theo UTF-8. Giải thích vì sao <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> hiện sai và cách sửa.</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Ký tự</th><th class="px-4 py-3 text-left">Byte theo UTF-8</th></tr></thead><tbody><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">Tour m</code> (6 ký tự, có dấu cách)</td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">54 6F 75 72 20 6D</code></td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">ớ</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">E1 BB 9B</code></td></tr><tr><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">i</code></td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">69</code></td></tr></tbody></table></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> đọc 10 byte theo</th><th class="px-4 py-3 text-left">Hiển thị</th></tr></thead><tbody><tr><td class="px-4 py-3">UTF-8</td><td class="px-4 py-3">Tour mới</td></tr><tr><td class="px-4 py-3">Windows-1252</td><td class="px-4 py-3">Tour má»›i</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">Windows-1252 đọc mỗi byte thành một ký tự nên 3 byte của "ớ" thành "á»›". Sửa: hai bên thống nhất UTF-8.</p></div><div class="ks-modal-foot"><span></span><button type="button" onclick="switchModal('modal-sec-3-1', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Chia tệp lịch trình tour <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-2" class="ks-modal" aria-labelledby="modal-sec-3-2-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 2</p><h3 id="modal-sec-3-2-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Chia tệp lịch trình tour</h3></div><button type="button" onclick="closeModal('modal-sec-3-2')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> gửi tệp lịch trình tour 3.500 byte cho <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code>, giả định mỗi bản tin mang tối đa 1.000 byte dữ liệu (số chọn để dễ tính). Chia tệp thế nào?</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Phần</th><th class="px-4 py-3 text-left">Byte của tệp</th><th class="px-4 py-3 text-left">Số byte</th></tr></thead><tbody><tr><td class="px-4 py-3">1</td><td class="px-4 py-3">1 đến 1.000</td><td class="px-4 py-3">1.000</td></tr><tr><td class="px-4 py-3">2</td><td class="px-4 py-3">1.001 đến 2.000</td><td class="px-4 py-3">1.000</td></tr><tr><td class="px-4 py-3">3</td><td class="px-4 py-3">2.001 đến 3.000</td><td class="px-4 py-3">1.000</td></tr><tr><td class="px-4 py-3">4</td><td class="px-4 py-3">3.001 đến 3.500</td><td class="px-4 py-3">500</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> ghép bốn phần theo số thứ tự.</p></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-1')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Vì sao &quot;Tour mới&quot; hiện thành &quot;Tour má»›i&quot;</button><button type="button" onclick="switchModal('modal-sec-3-2', 'modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold inline-flex items-center gap-1.5">Chọn kiểu chuyển phát <i class="ph-bold ph-arrow-right"></i></button></div></dialog><dialog id="modal-sec-3-3" class="ks-modal" aria-labelledby="modal-sec-3-3-title"><div class="ks-modal-head"><div><p class="text-xs font-semibold text-rikkei-red m-0">Ví dụ 3</p><h3 id="modal-sec-3-3-title" class="font-montserrat font-bold text-xl text-slate-900 m-0">Chọn kiểu chuyển phát</h3></div><button type="button" onclick="closeModal('modal-sec-3-3')" class="p-2 rounded-lg text-slate-500 hover:text-rikkei-red hover:bg-slate-100" title="Đóng"><i class="ph-bold ph-x text-lg"></i></button></div><div class="ks-modal-body space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-1 flex items-center gap-2"><i class="ph-bold ph-target"></i> Yêu cầu bài toán</p><p class="text-sm leading-relaxed m-0">Chọn kiểu chuyển phát cho ba thông báo do <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> gửi trong văn phòng <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">192.168.10.x</code>.</p></div>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Thông báo</th><th class="px-4 py-3 text-left">Ai cần nhận</th><th class="px-4 py-3 text-left">Kiểu</th></tr></thead><tbody><tr><td class="px-4 py-3">Xác nhận đơn của chị Lan</td><td class="px-4 py-3">Chỉ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code></td><td class="px-4 py-3">Unicast</td></tr><tr><td class="px-4 py-3">Bảo trì trang đặt tour lúc 18 giờ</td><td class="px-4 py-3">Mọi máy trong văn phòng</td><td class="px-4 py-3">Broadcast</td></tr><tr><td class="px-4 py-3">Có đơn tour mới</td><td class="px-4 py-3">Nhóm kinh doanh <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> đến <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-04</code></td><td class="px-4 py-3">Multicast</td></tr></tbody></table></div></div><div class="ks-modal-foot"><button type="button" onclick="switchModal('modal-sec-3-3', 'modal-sec-3-2')" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:text-rikkei-red inline-flex items-center gap-1.5"><i class="ph-bold ph-arrow-left"></i> Chia tệp lịch trình tour</button><button type="button" onclick="closeModal('modal-sec-3-3')" class="px-3 py-2 rounded-lg bg-rikkei-red text-white text-sm font-semibold">Đóng và đọc tiếp</button></div></dialog></div></section>
+<section id="section-4" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">4. Lỗi thường gặp và bảng quyết định</h2><div class="space-y-4"><h3 id="sub-0" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Lỗi thường gặp: coi mã hóa thông điệp là đã bảo mật</h3>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Tình huống:</strong> Minh nói thông báo "đã mã hóa UTF-8" nên gửi kèm số điện thoại khách cũng an toàn.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Chạy thử:</strong> một máy lạ trong mạng chép được dãy byte của "Tour mới".</p>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Bước</th><th class="px-4 py-3 text-left">Dữ liệu</th></tr></thead><tbody><tr><td class="px-4 py-3">Bản gốc trên <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code></td><td class="px-4 py-3">Tour mới</td></tr><tr><td class="px-4 py-3">Sau encoding UTF-8</td><td class="px-4 py-3"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">54 6F 75 72 20 6D E1 BB 9B 69</code></td></tr><tr><td class="px-4 py-3">Máy lạ đọc theo UTF-8</td><td class="px-4 py-3">Tour mới, đọc được toàn bộ</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Vì sao:</strong> theo mục 2.1, encoding chỉ đổi cách biểu diễn theo một quy ước công khai, không có khóa. Ai biết UTF-8 đều đổi ngược lại được.</p>
+<p class="text-slate-600 leading-relaxed"><strong class="font-semibold text-slate-900">Cách sửa:</strong> dữ liệu cần bí mật phải dùng encryption, ví dụ gửi qua kết nối có TLS. Encoding vẫn cần, chỉ để hai bên hiểu chữ.</p>
+<h3 id="sub-6" class="font-montserrat font-bold text-xl text-slate-900 mt-8 mb-3">Bảng quyết định</h3>
+<div class="overflow-x-auto my-6"><table class="w-full text-sm"><thead><tr><th class="px-4 py-3 text-left">Hiện tượng hoặc nhu cầu</th><th class="px-4 py-3 text-left">Quy tắc cần xem</th></tr></thead><tbody><tr><td class="px-4 py-3">Chữ hiện thành ký tự lạ</td><td class="px-4 py-3">Mã hóa thông điệp: hai bên cùng UTF-8 chưa?</td></tr><tr><td class="px-4 py-3">Dữ liệu cần giữ bí mật</td><td class="px-4 py-3">Encryption, không phải encoding</td></tr><tr><td class="px-4 py-3">Dữ liệu lớn hơn mức tối đa</td><td class="px-4 py-3">Kích thước: chia nhỏ, đánh số</td></tr><tr><td class="px-4 py-3">Chỉ một nhóm máy cần nhận</td><td class="px-4 py-3">Multicast, không dùng broadcast</td></tr></tbody></table></div></div></section>
+<section id="section-5" class="mb-10 scroll-mt-24"><h2 class="font-montserrat font-bold text-2xl text-slate-900 mb-4">5. Tự kiểm tra</h2><div class="space-y-4"><div class="p-4 rounded-xl border border-sky-200 bg-sky-50/60 text-slate-800 my-4"><p class="font-bold text-sky-900 mb-2 flex items-center gap-2"><i class="ph-bold ph-sparkle"></i> Học cùng AI (mức AI-1)</p><ul class="list-disc pl-6 space-y-2 text-slate-600"><li>Câu lệnh mẫu: "Hỏi tôi 5 câu phân biệt unicast, broadcast, multicast và encoding với encryption. Chỉ nhận xét sau khi tôi trả lời, không đưa đáp án."</li><li>Kiểm chứng: nếu AI nói UTF-8 giữ được bí mật, đối chiếu bảng ở Mục 4: dãy <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">54 6F 75 72 20 6D E1 BB 9B 69</code> đọc ra "Tour mới".</li></ul></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 1. Ảnh tour 2.500 byte, mỗi bản tin mang tối đa 1.000 byte. Ảnh được chia thế nào?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="A" class="accent-rikkei-red" /><span>A. 1 phần 2.500 byte</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="B" class="accent-rikkei-red" /><span>B. 2 phần, mỗi phần 1.250 byte</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="C" class="accent-rikkei-red" /><span>C. 3 phần: 1.000, 1.000 và 500 byte</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q1" value="D" class="accent-rikkei-red" /><span>D. 25 phần, mỗi phần 100 byte</span></label></div><div id="feedback-q1" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: C</strong>. Mỗi phần mang tối đa 1.000 byte, nên 2.500 byte chia thành hai phần 1.000 byte và một phần cuối 500 byte. Bên nhận ghép ba phần theo số thứ tự.</div></div>
+<div class="selftest-question border border-slate-200 rounded-xl p-5 mb-4 bg-slate-50"><p class="font-semibold text-slate-900 mb-3">Câu 2. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> gửi multicast tới nhóm <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code> đến <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-04</code>. <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-07</code> làm gì với bản tin?</p><div class="space-y-2"><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="A" class="accent-rikkei-red" /><span>A. Không xử lý, vì không thuộc nhóm đích</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="B" class="accent-rikkei-red" /><span>B. Hiện thông báo như các máy trong nhóm</span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="C" class="accent-rikkei-red" /><span>C. Chuyển tiếp bản tin cho <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-DN-01</code></span></label><label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white cursor-pointer"><input type="radio" name="q2" value="D" class="accent-rikkei-red" /><span>D. Trả lời <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">SRV-01</code> thay cho <code class="px-1.5 py-0.5 rounded bg-slate-100 text-rikkei-red font-mono text-sm">PC-01</code></span></label></div><div id="feedback-q2" class="selftest-answer hidden mt-3 p-3 rounded-lg border text-sm"><strong>Đáp án: A</strong>. Multicast gửi tới một nhóm đích. PC-07 không thuộc nhóm PC-01 đến PC-04 nên không xử lý bản tin, thông tin đơn không hiện trên máy này.</div></div>
+<p class="font-semibold text-slate-900 mb-2">Tài liệu tham khảo</p><ul class="space-y-2 list-none pl-0 mb-4"><li><a href="https://www.netacad.com/courses/networking-basics" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Cisco Networking Academy, Networking Basics</a></li><li><a href="https://learningnetwork.cisco.com/s/ccna-exam-topics" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> Cisco CCNA 200-301 Exam Topics</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3629" target="_blank" rel="noopener noreferrer" class="text-rikkei-red hover:underline inline-flex items-center gap-2 font-medium"><i class="ph-bold ph-link text-sm"></i> RFC 3629, UTF-8, a transformation format of ISO 10646</a></li></ul>
+<p class="text-slate-600 leading-relaxed">Tự học thêm: dùng Notepad lưu dòng "Tour mới" theo UTF-8 rồi xem kích thước tệp có đúng 10 byte không.</p>
+<button type="button" id="btn-check-answers" onclick="checkSelfTest()" class="w-full py-3 bg-rikkei-red text-white font-bold text-sm rounded-xl">Kiểm tra đáp án</button><div id="selftest-result" class="hidden mt-4 p-4 rounded-xl border border-slate-200 text-sm font-semibold text-center"></div></div></section>
+
+</article>
+</main>
+
+<script>
+function toggleMobileToc() {
+  var drawer = document.getElementById("mobile-toc-drawer");
+  if (drawer) drawer.classList.toggle("hidden");
+}
+
+window.addEventListener("scroll", function () {
+  var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var bar = document.getElementById("scroll-progress");
+  if (bar && h > 0) bar.style.width = (document.documentElement.scrollTop / h) * 100 + "%";
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var links = document.querySelectorAll(".toc-link");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.getAttribute("id");
+      links.forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+      });
+    });
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  document.querySelectorAll("article section[id]").forEach(function (s) { observer.observe(s); });
+  document.querySelectorAll("code[data-original]").forEach(function (el) { el._originalText = el.textContent; });
+  if (window.hljs) {
+    document.querySelectorAll("pre code").forEach(function (block) { hljs.highlightElement(block); });
+  }
+  if (typeof simReset === "function") simReset();
+});
+
+/* Sandbox Python chạy bằng Pyodide */
+var pyodideInstance = null;
+async function getPyodide() {
+  if (!pyodideInstance && window.loadPyodide) pyodideInstance = await window.loadPyodide();
+  return pyodideInstance;
+}
+
+async function runPythonCode(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (!editor || !output) return;
+  if (container) container.classList.remove("hidden");
+  var code = editor.innerText || editor.textContent;
+  var preludeIds = (editor.getAttribute("data-prelude") || "").split(",").filter(Boolean);
+  var prelude = preludeIds.map(function (id) {
+    var el = document.getElementById("py-prelude-" + id);
+    return el ? el.textContent : "";
+  }).join("\n");
+  output.innerText = "Đang khởi tạo trình thông dịch Python trong trình duyệt...";
+  try {
+    var pyodide = await getPyodide();
+    if (!pyodide) { output.innerText = "Không tải được trình thông dịch Python. Kiểm tra kết nối mạng."; return; }
+    var buffer = "";
+    pyodide.setStdout({ batched: function (s) { buffer += s + "\n"; } });
+    pyodide.setStderr({ batched: function (s) { buffer += "Lỗi: " + s + "\n"; } });
+    try {
+      await pyodide.runPythonAsync("import sys\nfor _k in [k for k in list(sys.modules['__main__'].__dict__) if not k.startswith('__') and k not in ('sys',)]:\n    del sys.modules['__main__'].__dict__[_k]");
+    } catch (e) {}
+    if (prelude) await pyodide.runPythonAsync(prelude);
+    await pyodide.runPythonAsync(code);
+    output.innerText = buffer.trim() || "Chạy xong, không có dòng in ra.";
+    showMatch(editorId, buffer.trim());
+  } catch (err) {
+    output.innerText = "Lỗi khi chạy:\n" + err;
+  }
+}
+
+function clearSandbox(editorId, outputId, containerId) {
+  var editor = document.getElementById(editorId);
+  var output = document.getElementById(outputId);
+  var container = document.getElementById(containerId);
+  if (editor) {
+    var orig = editor._originalText || editor.getAttribute("data-original");
+    if (orig) {
+      editor.textContent = orig;
+      editor.removeAttribute("data-highlighted");
+      if (window.hljs) hljs.highlightElement(editor);
+    }
+  }
+  if (output) output.innerText = "";
+  if (container) container.classList.add("hidden");
+}
+
+function copySandboxCode(editorId, btn) {
+  var editor = document.getElementById(editorId);
+  if (!editor || !navigator.clipboard) return;
+  navigator.clipboard.writeText(editor.innerText || editor.textContent).then(function () {
+    var old = btn.innerHTML;
+    btn.innerHTML = '<i class="ph-bold ph-check text-emerald-600 text-xs"></i> Đã chép';
+    setTimeout(function () { btn.innerHTML = old; }, 1500);
+  }).catch(function () {});
+}
+
+/* Tự kiểm tra */
+var SELFTEST_KEYS = {"q1": "C", "q2": "A"};
+function checkSelfTest() {
+  var correct = 0;
+  var total = Object.keys(SELFTEST_KEYS).length;
+  Object.keys(SELFTEST_KEYS).forEach(function (q) {
+    var chosen = document.querySelector('input[name="' + q + '"]:checked');
+    var fb = document.getElementById("feedback-" + q);
+    var ok = chosen && chosen.value === SELFTEST_KEYS[q];
+    if (ok) correct++;
+    fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+    fb.classList.add(ok ? "bg-emerald-50" : "bg-rose-50", ok ? "border-emerald-200" : "border-rose-200");
+  });
+  var res = document.getElementById("selftest-result");
+  res.classList.remove("hidden");
+  res.textContent = "Bạn trả lời đúng " + correct + "/" + total + " câu.";
+}
+
+/* So khớp kết quả chạy với kết quả mong đợi */
+function normOut(t) { return (t || "").replace(/\r/g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").trim(); }
+function showMatch(editorId, actual) {
+  var n = editorId.replace("code-", "");
+  var exp = document.getElementById("expected-" + n);
+  var badge = document.getElementById("match-" + n);
+  if (!exp || !badge) return;
+  var ok = normOut(exp.textContent) === normOut(actual);
+  badge.classList.remove("hidden", "text-emerald-700", "text-amber-700");
+  badge.classList.add(ok ? "text-emerald-700" : "text-amber-700");
+  badge.textContent = ok ? "Khớp với kết quả mong đợi." : "Chưa khớp với kết quả mong đợi. Nếu bạn đã sửa mã, bấm nút khôi phục để chạy lại mã gốc.";
+}
+
+/* Thẻ tóm tắt mở hộp thoại chi tiết */
+function openModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  document.body.classList.add("modal-open");
+  var body = d.querySelector(".ks-modal-body");
+  if (body) body.scrollTop = 0;
+}
+function closeModal(id) {
+  var d = document.getElementById(id);
+  if (!d) return;
+  if (typeof d.close === "function") d.close(); else d.removeAttribute("open");
+  document.body.classList.remove("modal-open");
+}
+function switchModal(fromId, toId) { closeModal(fromId); openModal(toId); }
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("dialog.ks-modal").forEach(function (d) {
+    d.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
+    d.addEventListener("click", function (e) { if (e.target === d) closeModal(d.id); });
+  });
+});
+
+/* ===== Dữ liệu mô phỏng của lesson (phần duy nhất thay đổi giữa các lesson) =====
+   nodes: các ô hiển thị theo hàng ngang; label là dòng chính, sub là dòng phụ.
+   frames: mỗi bước gồm
+     cur  - chỉ số ô đang xử lý (-1 nếu không có)
+     done - các ô đã qua
+     fail - các ô gặp sự cố (tô đỏ)
+     ok   - các ô hoàn thành (tô xanh)
+     rows - các dòng [tên, giá trị] của bảng trạng thái
+     msg  - câu giải thích của bước */
+var SIM_TITLES = { nodes: "Máy chủ gửi SRV-01 và các máy trong văn phòng 192.168.10.x", table: "Trạng thái sau bước này" };
+var SIM_NODES = [
+  { label: "SRV-01", sub: "nguồn, 192.168.10.10" },
+  { label: "PC-01", sub: "nhóm kinh doanh" },
+  { label: "PC-02", sub: "nhóm kinh doanh" },
+  { label: "PC-03", sub: "nhóm kinh doanh" },
+  { label: "PC-04", sub: "nhóm kinh doanh" },
+  { label: "PC-05 đến PC-12", sub: "8 máy ngoài nhóm" }
+];
+var SIM_DATA = {
+  unicast: {
+    name: "Unicast: xác nhận đơn cho PC-01",
+    frames: [
+      { cur: 0, done: [], rows: [["Thông báo", "xác nhận đơn tour của chị Lan"], ["Kiểu chuyển phát", "unicast"], ["Đích", "PC-01, 192.168.10.21"]], msg: "SRV-01 chuẩn bị gửi xác nhận đơn. Chỉ chị Lan cần biết nên đích là một máy cụ thể: PC-01." },
+      { cur: 0, done: [], ok: [1], rows: [["Máy nhận và xử lý", "PC-01"], ["PC-02 đến PC-04", "không nhận"], ["PC-05 đến PC-12", "không nhận"]], msg: "Bản tin unicast chỉ tới PC-01. Các máy còn lại, kể cả trong nhóm kinh doanh, không nhận thông báo này." },
+      { cur: 1, done: [], ok: [0], rows: [["Bản tin trả lời", "PC-01 báo đã nhận"], ["Nguồn", "PC-01"], ["Đích", "SRV-01"], ["Kiểu chuyển phát", "unicast, chiều ngược lại"]], msg: "PC-01 trả lời SRV-01. Lúc này PC-01 là nguồn, SRV-01 là đích: vẫn là unicast, chỉ đổi chiều." }
+    ]
+  },
+  broadcast: {
+    name: "Broadcast: báo bảo trì cho cả văn phòng",
+    frames: [
+      { cur: 0, done: [], rows: [["Thông báo", "bảo trì trang đặt tour lúc 18 giờ"], ["Kiểu chuyển phát", "broadcast"], ["Đích", "mọi thiết bị trong mạng LAN 192.168.10.x"]], msg: "Ai trong văn phòng cũng cần biết lịch bảo trì nên SRV-01 gửi broadcast." },
+      { cur: -1, done: [0], ok: [1, 2, 3, 4, 5], rows: [["Máy nhận và xử lý", "PC-01 đến PC-12, đủ 12 máy"], ["Số bản tin SRV-01 gửi", "1"]], msg: "Một bản tin broadcast tới mọi máy trong mạng LAN. Cả 12 máy đều nhận và hiện thông báo." },
+      { cur: -1, done: [0], ok: [1, 2, 3, 4, 5], rows: [["R-01", "không chuyển broadcast ra mạng khác"], ["PC-DN-01 ở Đà Nẵng", "không nhận"], ["Phạm vi broadcast", "chỉ mạng LAN 192.168.10.x"]], msg: "Broadcast dừng ở ranh giới mạng LAN: R-01 không chuyển sang mạng 192.168.20.x nên PC-DN-01 không nhận." }
+    ]
+  },
+  multicast: {
+    name: "Multicast: báo đơn mới cho nhóm kinh doanh",
+    frames: [
+      { cur: 0, done: [], rows: [["Thông báo", "có đơn tour mới"], ["Kiểu chuyển phát", "multicast"], ["Nhóm đích", "PC-01, PC-02, PC-03, PC-04"]], msg: "Chỉ nhóm kinh doanh cần biết đơn mới, nên SRV-01 gửi multicast tới nhóm PC-01 đến PC-04." },
+      { cur: -1, done: [0], ok: [1, 2, 3, 4], rows: [["Máy xử lý", "PC-01, PC-02, PC-03, PC-04"], ["Số bản tin SRV-01 gửi", "1, cho cả nhóm"]], msg: "Bốn máy thuộc nhóm đích xử lý bản tin và hiện thông báo đơn mới." },
+      { cur: -1, done: [0, 5], ok: [1, 2, 3, 4], rows: [["PC-05 đến PC-12", "không thuộc nhóm, không xử lý bản tin"], ["Thông tin đơn của khách", "không hiện trên máy ngoài nhóm"]], msg: "Tám máy ngoài nhóm không xử lý bản tin. Đây là cách sửa lỗi gửi nhầm cả văn phòng của Minh." }
+    ]
+  }
+};
+
+/* ===== Bộ máy mô phỏng dùng chung (không sửa khi làm lesson khác) ===== */
+var simFrames = [];
+var simIndex = 0;
+var simTimer = null;
+
+function simEsc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function simRender() {
+  var fr = simFrames[simIndex];
+  var done = fr.done || [], fail = fr.fail || [], ok = fr.ok || [];
+  var h = "";
+  for (var i = 0; i < SIM_NODES.length; i++) {
+    var cls = "sim-cell";
+    if (fail.indexOf(i) >= 0) cls += " fail";
+    else if (ok.indexOf(i) >= 0) cls += " found";
+    else if (i === fr.cur) cls += " current";
+    else if (done.indexOf(i) >= 0) cls += " visited";
+    h += '<div class="' + cls + '">' + simEsc(SIM_NODES[i].label) + '<span class="sim-node-label">' + simEsc(SIM_NODES[i].sub || "") + "</span></div>";
+  }
+  document.getElementById("sim-nodes").innerHTML = h;
+  var r = "";
+  for (var k = 0; k < fr.rows.length; k++) {
+    r += '<tr><td class="px-3 py-2 font-semibold text-slate-700 w-2/5">' + simEsc(fr.rows[k][0]) + '</td><td class="px-3 py-2 text-slate-800">' + simEsc(fr.rows[k][1]) + "</td></tr>";
+  }
+  document.getElementById("sim-rows").innerHTML = r;
+  document.getElementById("sim-console").textContent = fr.msg;
+  document.getElementById("sim-badge").textContent = "Bước " + simIndex + "/" + (simFrames.length - 1);
+}
+
+function simStep(delta) {
+  var next = simIndex + delta;
+  if (next < 0 || next >= simFrames.length) { simStop(); return; }
+  simIndex = next;
+  simRender();
+  if (simIndex === simFrames.length - 1) simStop();
+}
+
+function simStop() {
+  if (simTimer) { clearInterval(simTimer); simTimer = null; }
+  var btn = document.getElementById("sim-btn-auto");
+  if (btn) btn.innerHTML = '<i class="ph-bold ph-play"></i> Tự động chạy';
+}
+
+function simToggleAuto() {
+  if (simTimer) { simStop(); return; }
+  if (simIndex >= simFrames.length - 1) { simIndex = 0; simRender(); }
+  var ms = parseInt(document.getElementById("sim-speed").value, 10);
+  simTimer = setInterval(function () { simStep(1); }, ms);
+  document.getElementById("sim-btn-auto").innerHTML = '<i class="ph-bold ph-pause"></i> Tạm dừng';
+}
+
+function simSetSpeed() { if (simTimer) { simStop(); simToggleAuto(); } }
+
+var simReady = false;
+
+function simInit() {
+  if (simReady) return;
+  var sel = document.getElementById("sim-op");
+  var o = "";
+  for (var key in SIM_DATA) o += '<option value="' + key + '">' + simEsc(SIM_DATA[key].name) + "</option>";
+  sel.innerHTML = o;
+  document.getElementById("sim-nodes-title").textContent = SIM_TITLES.nodes;
+  document.getElementById("sim-table-title").textContent = SIM_TITLES.table;
+  simReady = true;
+}
+
+/* Trang gọi simReset() khi tải xong (ks26_page.js). */
+function simReset() {
+  simInit();
+  simStop();
+  simFrames = SIM_DATA[document.getElementById("sim-op").value].frames;
+  simIndex = 0;
+  simRender();
+}
+</script>
+</body>
+</html>

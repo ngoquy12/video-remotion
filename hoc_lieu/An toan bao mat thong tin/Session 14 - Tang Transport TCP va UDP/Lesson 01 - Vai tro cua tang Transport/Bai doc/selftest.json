@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Tầng 4 nhận data, thêm header tầng 4 thành segment rồi giao xuống tầng 3. Tầng 3 mới thêm header IP để thành packet."
+  },
+  "q2": {
+    "answer": "A",
+    "explanation": "TCP/IP có bốn tầng: Network Access, Internet, Transport, Application tính từ dưới lên. Transport là tầng thứ 3 và ứng với tầng 4 của OSI."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Máy mới chưa có IP của chính nó và chưa biết máy chủ DNS ở đâu, nên phải dùng DHCP trước. Có IP và địa chỉ máy chủ DNS rồi mới hỏi DNS, có IP đích rồi mới mở trang bằng HTTPS."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "Thư mục dùng chung đi bằng SMB trên TCP 445. Trang đặt tour (TCP 443) đã chạy nên DHCP và DNS đều ổn; chỉ còn luật TCP 445 tới SRV-01 cần kiểm."
+  }
+}

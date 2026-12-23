@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Đánh vị trí từ 0 bên phải: 1 0010₂ có bit 1 ở vị trí 4 và vị trí 1, nên giá trị là 2⁴ + 2¹ = 16 + 2 = 18. 10010 là cách đọc nhầm dãy bit như số hệ 10."
+  },
+  "q2": {
+    "answer": "D",
+    "explanation": "Trọng số của vị trí n trong hệ 2 là 2ⁿ, nên vị trí 5 có trọng số 2⁵ = 32. Số 10 là trọng số của hệ 10 ở vị trí 1, còn 16 là trọng số của vị trí 4."
+  }
+}

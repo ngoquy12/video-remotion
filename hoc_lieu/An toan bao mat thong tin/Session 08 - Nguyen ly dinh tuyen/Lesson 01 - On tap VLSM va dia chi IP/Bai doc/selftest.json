@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "answer": "C",
+    "explanation": "Cổng router nhận địa chỉ khả dụng đầu tiên của mạng: 192.168.52.0 + 1 = 192.168.52.1. Mạng /24 có mask 255.255.255.0; 192.168.52.0 là địa chỉ mạng, không gán cho cổng được."
+  },
+  "q2": {
+    "answer": "B",
+    "explanation": "70 host vượt 62 của /26 nên cần 126 host, tức 7 bit host, prefix /25. Sau L3 192.168.52.0/24, địa chỉ trống kế tiếp là 192.168.53.0, là bội của 128 nên L4 nhận 192.168.53.0/25."
+  }
+}
