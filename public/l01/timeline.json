@@ -15,32 +15,32 @@
     ]
   },
   "canh02": {
-    "duration": 23.56,
+    "duration": 23.16,
     "sentences": [
       {
         "text": "Để đi hết môn học này, chúng ta sẽ qua bốn chặng.",
         "start": 0.0,
-        "end": 2.72
+        "end": 2.64
       },
       {
         "text": "Đầu tiên, các em học cách đo xem một thuật toán chạy nhanh hay chậm, và làm quen với đệ quy.",
-        "start": 2.97,
-        "end": 7.61
+        "start": 2.89,
+        "end": 7.29
       },
       {
         "text": "Tiếp theo, chúng ta tự tay xây những cấu trúc dữ liệu quen thuộc như danh sách liên kết, ngăn xếp, hàng đợi.",
-        "start": 7.86,
-        "end": 13.38
+        "start": 7.54,
+        "end": 12.98
       },
       {
         "text": "Chặng thứ ba là tra cứu, sắp xếp và tìm kiếm, những việc mà phần mềm nào cũng làm hằng ngày.",
-        "start": 13.63,
-        "end": 18.43
+        "start": 13.23,
+        "end": 17.95
       },
       {
         "text": "Và chặng cuối là tối ưu lời giải, kiểm thử, và đọc mã do AI viết để xem nó đúng hay sai.",
-        "start": 18.68,
-        "end": 23.56
+        "start": 18.2,
+        "end": 23.16
       }
     ]
   },
