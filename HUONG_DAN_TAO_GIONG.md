@@ -5,7 +5,7 @@ Cài một lần (trong thư mục dự án):
     cd ~/Desktop/KS26_video_remotion
     python3 -m venv .venv
     source .venv/bin/activate
-    pip install vieneu
+    python -m pip install -r requirements.txt
 
 Cần Python 3.10 trở lên (`python3 --version`). Nếu thấp hơn: `brew install python@3.12` rồi dùng `python3.12 -m venv .venv`.
 Lần chạy đầu, VieNeu tự tải mô hình (vài trăm MB).

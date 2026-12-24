@@ -1,0 +1,19 @@
+# Thư viện Python cho các script trong scripts/ và hoc_lieu/. Cần Python 3.10 trở lên.
+# Cài: python -m pip install -r requirements.txt
+
+# Tạo giọng đọc (scripts/tao_giong.py, make_video.py)
+vieneu==3.9.0
+# tokenizers 1.0 bỏ hàm encode mà vieneu 3.9.0 đang gọi, tạo giọng sẽ báo lỗi.
+tokenizers>=0.20,<1
+numpy
+huggingface_hub
+
+# Xuất câu hỏi popup và quiz ra Excel (scripts/tao_popup.py)
+openpyxl
+
+# Ghép ảnh soát, xử lý ảnh chụp (scripts/montage.py, scripts/desktop)
+Pillow
+opencv-python
+
+# Quay màn hình tự động (scripts/desktop, scripts/figma), kiểm tra trang bài đọc
+playwright
