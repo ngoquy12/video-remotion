@@ -1,0 +1,982 @@
+{
+  "canh01": {
+    "duration": 23.43,
+    "sentences": [
+      {
+        "text": "Chào mừng các em đã quay trở lại với hệ thống E-learning của Rikkei Education.",
+        "start": 0.0,
+        "end": 3.84
+      },
+      {
+        "text": "Trong video này, chúng ta học về hàm trong Python, công cụ giúp viết một lần và dùng lại nhiều lần.",
+        "start": 4.09,
+        "end": 8.97
+      },
+      {
+        "text": "Các em sẽ đi qua bốn phần.",
+        "start": 9.22,
+        "end": 10.9
+      },
+      {
+        "text": "Phần một là viết và gọi hàm.",
+        "start": 11.15,
+        "end": 12.83
+      },
+      {
+        "text": "Phần hai là đưa dữ liệu vào và nhận kết quả ra.",
+        "start": 13.08,
+        "end": 15.88
+      },
+      {
+        "text": "Phần ba là những lỗi thường gặp.",
+        "start": 16.13,
+        "end": 17.73
+      },
+      {
+        "text": "Phần bốn, chúng ta ghép các hàm thành một chương trình nhỏ.",
+        "start": 17.98,
+        "end": 20.62
+      },
+      {
+        "text": "Các em nên mở sẵn trình soạn thảo để gõ theo.",
+        "start": 20.87,
+        "end": 23.43
+      }
+    ]
+  },
+  "canh02": {
+    "duration": 27.03,
+    "sentences": [
+      {
+        "text": "Trước hết, vì sao chúng ta cần hàm?",
+        "start": 0.0,
+        "end": 2.0
+      },
+      {
+        "text": "Chị Mai có một quán cà phê, hóa đơn từ một trăm nghìn đồng trở lên được giảm mười phần trăm.",
+        "start": 2.25,
+        "end": 6.57
+      },
+      {
+        "text": "Buổi sáng có ba bàn, và chương trình chép đoạn tính tiền này ba lần, mỗi bàn một lần.",
+        "start": 6.82,
+        "end": 11.3
+      },
+      {
+        "text": "Hôm sau, chị Mai đổi mức giảm thành mười lăm phần trăm.",
+        "start": 11.55,
+        "end": 14.35
+      },
+      {
+        "text": "Người viết mã phải tìm và sửa đủ cả ba chỗ.",
+        "start": 14.6,
+        "end": 17.08
+      },
+      {
+        "text": "Chỉ cần quên một chỗ là có một bàn bị tính sai tiền.",
+        "start": 17.33,
+        "end": 20.13
+      },
+      {
+        "text": "Đáng ngại hơn, chương trình vẫn chạy và không báo lỗi gì.",
+        "start": 20.38,
+        "end": 23.34
+      },
+      {
+        "text": "Nếu đoạn tính tiền chỉ nằm ở một nơi, chúng ta chỉ cần sửa một lần.",
+        "start": 23.59,
+        "end": 27.03
+      }
+    ]
+  },
+  "canh03": {
+    "duration": 24.22,
+    "sentences": [
+      {
+        "text": "Vậy hàm là gì?",
+        "start": 0.0,
+        "end": 1.12
+      },
+      {
+        "text": "Hàm là một khối lệnh được đặt tên, làm một việc cụ thể, và chỉ chạy khi được gọi.",
+        "start": 1.37,
+        "end": 5.53
+      },
+      {
+        "text": "Các em có thể hình dung hàm như một chiếc máy pha cà phê.",
+        "start": 5.78,
+        "end": 8.34
+      },
+      {
+        "text": "Ta bỏ hạt và nước vào, máy làm các bước bên trong, rồi đưa ra một ly cà phê.",
+        "start": 8.59,
+        "end": 12.59
+      },
+      {
+        "text": "Người dùng chỉ cần biết bỏ gì vào và nhận được gì, không cần nhớ bên trong máy làm thế nào.",
+        "start": 12.84,
+        "end": 17.56
+      },
+      {
+        "text": "Thật ra các em đã dùng hàm từ những bài đầu tiên.",
+        "start": 17.81,
+        "end": 20.13
+      },
+      {
+        "text": "Lệnh in ra màn hình và lệnh đếm độ dài đều là hàm có sẵn của Python.",
+        "start": 20.38,
+        "end": 24.22
+      }
+    ]
+  },
+  "canh04": {
+    "duration": 26.15,
+    "sentences": [
+      {
+        "text": "Bây giờ chúng ta viết hàm đầu tiên.",
+        "start": 0.0,
+        "end": 1.68
+      },
+      {
+        "text": "Dòng đầu bắt đầu bằng từ khóa def, báo cho Python biết ta sắp định nghĩa một hàm.",
+        "start": 1.93,
+        "end": 6.09
+      },
+      {
+        "text": "Sau đó là tên hàm, ở đây là greet customer, nghĩa là chào khách.",
+        "start": 6.34,
+        "end": 10.02
+      },
+      {
+        "text": "Tên hàm viết chữ thường và nối bằng dấu gạch dưới.",
+        "start": 10.27,
+        "end": 12.83
+      },
+      {
+        "text": "Kế đến là cặp ngoặc tròn, và cuối dòng là dấu hai chấm.",
+        "start": 13.08,
+        "end": 15.88
+      },
+      {
+        "text": "Các lệnh thuộc về hàm nằm ở những dòng dưới, thụt vào bốn dấu cách.",
+        "start": 16.13,
+        "end": 19.65
+      },
+      {
+        "text": "Phần thụt vào này gọi là thân hàm.",
+        "start": 19.9,
+        "end": 21.82
+      },
+      {
+        "text": "Nếu thiếu dấu hai chấm hoặc quên thụt lề, Python sẽ báo lỗi cú pháp ngay.",
+        "start": 22.07,
+        "end": 26.15
+      }
+    ]
+  },
+  "canh05": {
+    "duration": 26.0,
+    "sentences": [
+      {
+        "text": "Có hàm rồi, làm sao để nó chạy?",
+        "start": 0.0,
+        "end": 1.84
+      },
+      {
+        "text": "Ta viết tên hàm kèm cặp ngoặc tròn, đó gọi là lời gọi hàm.",
+        "start": 2.09,
+        "end": 5.13
+      },
+      {
+        "text": "Các em theo dõi thứ tự chạy.",
+        "start": 5.38,
+        "end": 6.9
+      },
+      {
+        "text": "Python đọc phần định nghĩa và ghi nhớ hàm, nhưng chưa in gì cả.",
+        "start": 7.15,
+        "end": 10.11
+      },
+      {
+        "text": "Nó in chữ Mở cửa trước.",
+        "start": 10.36,
+        "end": 11.56
+      },
+      {
+        "text": "Đến lời gọi thứ nhất, Python nhảy vào trong hàm, in lời chào, rồi quay về đúng chỗ vừa gọi.",
+        "start": 11.81,
+        "end": 16.69
+      },
+      {
+        "text": "Lời gọi thứ hai cũng diễn ra như vậy.",
+        "start": 16.94,
+        "end": 18.7
+      },
+      {
+        "text": "Sau cùng, nó mới in chữ Đóng cửa.",
+        "start": 18.95,
+        "end": 20.87
+      },
+      {
+        "text": "Có một điểm dễ nhầm: nếu quên cặp ngoặc tròn, hàm sẽ không chạy, mà Python cũng không báo lỗi.",
+        "start": 21.12,
+        "end": 26.0
+      }
+    ]
+  },
+  "canh06": {
+    "duration": 25.75,
+    "sentences": [
+      {
+        "text": "Nhưng một lời chào chung cho mọi người thì chưa linh hoạt.",
+        "start": 0.0,
+        "end": 2.48
+      },
+      {
+        "text": "Ta muốn chào đúng tên từng khách.",
+        "start": 2.73,
+        "end": 4.41
+      },
+      {
+        "text": "Vì vậy, ta thêm name, nghĩa là tên, vào trong cặp ngoặc tròn ở dòng định nghĩa, nó được gọi là tham số.",
+        "start": 4.66,
+        "end": 10.02
+      },
+      {
+        "text": "Tham số giống như một ô trống đang chờ được điền.",
+        "start": 10.27,
+        "end": 12.67
+      },
+      {
+        "text": "Khi gọi hàm, ta đưa vào một giá trị thật, ví dụ Lan, giá trị đó gọi là đối số.",
+        "start": 12.92,
+        "end": 17.08
+      },
+      {
+        "text": "Lần gọi đầu, ô trống nhận giá trị Lan.",
+        "start": 17.33,
+        "end": 19.57
+      },
+      {
+        "text": "Lần gọi sau, nó nhận giá trị Minh.",
+        "start": 19.82,
+        "end": 21.82
+      },
+      {
+        "text": "Cách nhớ rất ngắn: tham số nằm ở chỗ định nghĩa, đối số nằm ở chỗ gọi.",
+        "start": 22.07,
+        "end": 25.75
+      }
+    ]
+  },
+  "canh07": {
+    "duration": 34.88,
+    "sentences": [
+      {
+        "text": "Tiếp theo là cách để hàm trả kết quả.",
+        "start": 0.0,
+        "end": 1.84
+      },
+      {
+        "text": "Ta viết hàm calculate cost, tức là tính tiền, với hai tham số: price là giá, quantity là số lượng.",
+        "start": 2.09,
+        "end": 7.69
+      },
+      {
+        "text": "Bên trong, hàm nhân hai số với nhau rồi lưu vào total, tức là tổng tiền.",
+        "start": 7.94,
+        "end": 12.18
+      },
+      {
+        "text": "Sau đó, lệnh return gửi kết quả ra ngoài.",
+        "start": 12.43,
+        "end": 14.75
+      },
+      {
+        "text": "Ta gọi hàm với giá ba mươi nghìn và số lượng là bốn.",
+        "start": 15.0,
+        "end": 17.88
+      },
+      {
+        "text": "Hàm tính ra một trăm hai mươi nghìn, và giá trị này thay vào đúng chỗ của lời gọi.",
+        "start": 18.13,
+        "end": 22.29
+      },
+      {
+        "text": "Nhờ vậy, ta lưu được nó vào biến cost để dùng tiếp.",
+        "start": 22.54,
+        "end": 25.42
+      },
+      {
+        "text": "Các em chú ý thứ tự: đối số thứ nhất đi vào price, đối số thứ hai đi vào quantity.",
+        "start": 25.67,
+        "end": 30.15
+      },
+      {
+        "text": "Nếu gọi mà đưa thiếu một đối số, Python báo lỗi và nói rõ đang thiếu tham số nào.",
+        "start": 30.4,
+        "end": 34.88
+      }
+    ]
+  },
+  "canh08": {
+    "duration": 25.74,
+    "sentences": [
+      {
+        "text": "Thế còn lệnh in, nó khác return ở đâu?",
+        "start": 0.0,
+        "end": 2.24
+      },
+      {
+        "text": "Lệnh in chỉ đưa chữ ra màn hình cho người xem.",
+        "start": 2.49,
+        "end": 4.81
+      },
+      {
+        "text": "Lệnh return thì đưa giá trị lại cho chương trình dùng tiếp.",
+        "start": 5.06,
+        "end": 7.86
+      },
+      {
+        "text": "Hàm bên trái chỉ in mà không có return, nên thứ nhận về là None, nghĩa là không có gì.",
+        "start": 8.11,
+        "end": 12.59
+      },
+      {
+        "text": "Đem None cộng với năm nghìn tiền giao hàng, Python báo lỗi kiểu dữ liệu.",
+        "start": 12.84,
+        "end": 16.6
+      },
+      {
+        "text": "Hàm bên phải dùng return, nên cộng tiếp được, ra một trăm hai mươi lăm nghìn.",
+        "start": 16.85,
+        "end": 20.93
+      },
+      {
+        "text": "Quy tắc chung là hàm tính toán thì trả về kết quả, còn việc in để cho bên ngoài làm.",
+        "start": 21.18,
+        "end": 25.74
+      }
+    ]
+  },
+  "canh09": {
+    "duration": 27.75,
+    "sentences": [
+      {
+        "text": "Vừa rồi, mỗi hàm chỉ có nhiều nhất một lệnh return.",
+        "start": 0.0,
+        "end": 2.8
+      },
+      {
+        "text": "Thật ra một hàm có thể có nhiều hơn thế.",
+        "start": 3.05,
+        "end": 5.21
+      },
+      {
+        "text": "Đây là hàm apply discount, tức là áp dụng giảm giá.",
+        "start": 5.46,
+        "end": 8.1
+      },
+      {
+        "text": "Nếu tổng từ một trăm nghìn trở lên, hàm trả về chín mươi phần trăm của tổng.",
+        "start": 8.35,
+        "end": 12.11
+      },
+      {
+        "text": "Nếu không, hàm trả về nguyên tổng.",
+        "start": 12.36,
+        "end": 14.2
+      },
+      {
+        "text": "Gọi với một trăm hai mươi nghìn, điều kiện đúng, hàm trả về một trăm linh tám nghìn rồi dừng ngay, dòng cuối không chạy nữa.",
+        "start": 14.45,
+        "end": 20.29
+      },
+      {
+        "text": "Gọi với tám mươi nghìn, điều kiện sai, Python bỏ qua dòng thứ ba và chạy dòng cuối.",
+        "start": 20.54,
+        "end": 24.86
+      },
+      {
+        "text": "Các em ghi nhớ: gặp return là hàm kết thúc ngay.",
+        "start": 25.11,
+        "end": 27.75
+      }
+    ]
+  },
+  "canh10": {
+    "duration": 30.64,
+    "sentences": [
+      {
+        "text": "Nếu cần trả về hai kết quả thì sao?",
+        "start": 0.0,
+        "end": 1.92
+      },
+      {
+        "text": "Python cho phép viết nhiều giá trị sau return, cách nhau bằng dấu phẩy.",
+        "start": 2.17,
+        "end": 5.85
+      },
+      {
+        "text": "Ví dụ ba bạn chia nhau một hóa đơn một trăm nghìn.",
+        "start": 6.1,
+        "end": 8.42
+      },
+      {
+        "text": "Hàm split bill, tức là chia hóa đơn, tính phần của mỗi người bằng phép chia lấy phần nguyên, và phần còn dư bằng phép chia lấy dư.",
+        "start": 8.67,
+        "end": 15.31
+      },
+      {
+        "text": "Khi nhận kết quả, ta viết hai biến share và remainder ở bên trái dấu bằng.",
+        "start": 15.56,
+        "end": 19.32
+      },
+      {
+        "text": "Biến share nhận ba mươi ba nghìn ba trăm ba mươi ba đồng.",
+        "start": 19.57,
+        "end": 22.13
+      },
+      {
+        "text": "Biến remainder nhận một đồng còn dư.",
+        "start": 22.38,
+        "end": 24.46
+      },
+      {
+        "text": "Thứ tự nhận phải đúng với thứ tự trả về.",
+        "start": 24.71,
+        "end": 26.79
+      },
+      {
+        "text": "Nếu viết ngược, chương trình vẫn chạy nhưng hai con số bị đổi chỗ cho nhau.",
+        "start": 27.04,
+        "end": 30.64
+      }
+    ]
+  },
+  "canh11": {
+    "duration": 23.02,
+    "sentences": [
+      {
+        "text": "Sang phần tham số, có một cách giúp lời gọi gọn hơn.",
+        "start": 0.0,
+        "end": 2.88
+      },
+      {
+        "text": "Phần lớn khách chỉ mua một ly, nên ta đặt sẵn số lượng bằng một ngay ở dòng định nghĩa.",
+        "start": 3.13,
+        "end": 7.37
+      },
+      {
+        "text": "Đó là giá trị mặc định.",
+        "start": 7.62,
+        "end": 8.98
+      },
+      {
+        "text": "Khi gọi mà chỉ đưa giá, hàm tự hiểu số lượng là một.",
+        "start": 9.23,
+        "end": 12.19
+      },
+      {
+        "text": "Khi đưa đủ cả hai, giá trị ta đưa vào sẽ thay cho giá trị mặc định.",
+        "start": 12.44,
+        "end": 15.8
+      },
+      {
+        "text": "Có một quy định cần nhớ: tham số có giá trị mặc định phải đứng sau tham số không có.",
+        "start": 16.05,
+        "end": 20.45
+      },
+      {
+        "text": "Nếu viết ngược lại, Python báo lỗi cú pháp.",
+        "start": 20.7,
+        "end": 23.02
+      }
+    ]
+  },
+  "canh12": {
+    "duration": 27.51,
+    "sentences": [
+      {
+        "text": "Còn khi hàm có nhiều tham số thì sao?",
+        "start": 0.0,
+        "end": 1.92
+      },
+      {
+        "text": "Hàm make drink, tức là pha đồ uống, nhận tên món, cỡ ly mặc định là vừa, và lượng đường mặc định là một trăm phần trăm.",
+        "start": 2.17,
+        "end": 8.09
+      },
+      {
+        "text": "Khách gọi trà đào, cỡ vừa, nhưng chỉ muốn năm mươi phần trăm đường.",
+        "start": 8.34,
+        "end": 11.54
+      },
+      {
+        "text": "Nếu chỉ dựa vào vị trí, ta phải ghi lại cả cỡ ly.",
+        "start": 11.79,
+        "end": 14.35
+      },
+      {
+        "text": "Thay vào đó, ta ghi thẳng tên tham số: sugar, tức là đường, bằng năm mươi.",
+        "start": 14.6,
+        "end": 18.04
+      },
+      {
+        "text": "Cách này gọi là đối số theo tên.",
+        "start": 18.29,
+        "end": 20.05
+      },
+      {
+        "text": "Người đọc nhìn vào lời gọi là hiểu ngay con số năm mươi có nghĩa gì.",
+        "start": 20.3,
+        "end": 23.42
+      },
+      {
+        "text": "Các em lưu ý, đối số theo vị trí viết trước, đối số theo tên viết sau.",
+        "start": 23.67,
+        "end": 27.51
+      }
+    ]
+  },
+  "canh13": {
+    "duration": 21.9,
+    "sentences": [
+      {
+        "text": "Nếu chưa biết trước khách gọi mấy món thì sao?",
+        "start": 0.0,
+        "end": 2.16
+      },
+      {
+        "text": "Ta đặt một dấu sao trước tên tham số.",
+        "start": 2.41,
+        "end": 4.49
+      },
+      {
+        "text": "Khi đó, hàm nhận bao nhiêu đối số cũng được, và gom tất cả vào một bộ giá trị.",
+        "start": 4.74,
+        "end": 8.82
+      },
+      {
+        "text": "Trong hàm, ta dùng vòng lặp đi qua từng giá rồi cộng dồn.",
+        "start": 9.07,
+        "end": 12.03
+      },
+      {
+        "text": "Gọi với hai món, tổng là bảy mươi lăm nghìn.",
+        "start": 12.28,
+        "end": 14.68
+      },
+      {
+        "text": "Gọi với ba món, tổng là một trăm nghìn, mà không phải sửa lại hàm.",
+        "start": 14.93,
+        "end": 18.05
+      },
+      {
+        "text": "Nếu các em mới học, chỉ cần nhận ra dấu sao và hiểu ý nghĩa của nó là đủ.",
+        "start": 18.3,
+        "end": 21.9
+      }
+    ]
+  },
+  "canh14": {
+    "duration": 27.52,
+    "sentences": [
+      {
+        "text": "Từ đó nảy ra một câu hỏi về biến.",
+        "start": 0.0,
+        "end": 1.84
+      },
+      {
+        "text": "Biến total được tạo bên trong hàm, vậy ra ngoài có dùng được không?",
+        "start": 2.09,
+        "end": 5.69
+      },
+      {
+        "text": "Câu trả lời là không.",
+        "start": 5.94,
+        "end": 7.06
+      },
+      {
+        "text": "Mỗi lần được gọi, hàm có một vùng riêng để chứa biến của nó.",
+        "start": 7.31,
+        "end": 10.43
+      },
+      {
+        "text": "Khi hàm chạy xong, vùng riêng đó mất đi, và biến total cũng mất theo.",
+        "start": 10.68,
+        "end": 14.36
+      },
+      {
+        "text": "Nếu in biến total ở bên ngoài, Python báo rằng tên này chưa được định nghĩa.",
+        "start": 14.61,
+        "end": 18.29
+      },
+      {
+        "text": "Những biến như vậy gọi là biến cục bộ.",
+        "start": 18.54,
+        "end": 20.3
+      },
+      {
+        "text": "Muốn đưa giá trị ra ngoài, ta dùng return rồi lưu vào một biến khác.",
+        "start": 20.55,
+        "end": 23.99
+      },
+      {
+        "text": "Nhờ có vùng riêng, hai hàm dùng trùng tên biến cũng không ảnh hưởng nhau.",
+        "start": 24.24,
+        "end": 27.52
+      }
+    ]
+  },
+  "canh15": {
+    "duration": 29.11,
+    "sentences": [
+      {
+        "text": "Thử sửa một biến bên ngoài từ trong hàm.",
+        "start": 0.0,
+        "end": 2.16
+      },
+      {
+        "text": "Chị Mai có biến revenue, tức là doanh thu, ở ngoài, bắt đầu bằng không.",
+        "start": 2.41,
+        "end": 6.49
+      },
+      {
+        "text": "Hàm record sale, tức là ghi nhận bán hàng, cộng thêm tiền vào revenue.",
+        "start": 6.74,
+        "end": 10.82
+      },
+      {
+        "text": "Nhìn thì hợp lý, nhưng chạy là báo lỗi.",
+        "start": 11.07,
+        "end": 13.23
+      },
+      {
+        "text": "Lý do là trong hàm có phép gán cho revenue, nên Python coi đó là biến cục bộ.",
+        "start": 13.48,
+        "end": 17.96
+      },
+      {
+        "text": "Biến cục bộ này chưa có giá trị mà đã đem ra cộng, nên lỗi xảy ra.",
+        "start": 18.21,
+        "end": 21.73
+      },
+      {
+        "text": "Cách sửa rõ ràng nhất là đưa revenue vào làm tham số, rồi trả về giá trị mới.",
+        "start": 21.98,
+        "end": 26.22
+      },
+      {
+        "text": "Khi đó, hàm nhận gì và trả gì đều thấy ngay ở lời gọi.",
+        "start": 26.47,
+        "end": 29.11
+      }
+    ]
+  },
+  "canh16": {
+    "duration": 27.02,
+    "sentences": [
+      {
+        "text": "Đến đây, chúng ta gặp một lỗi rất khó nhận ra.",
+        "start": 0.0,
+        "end": 2.64
+      },
+      {
+        "text": "Hàm add item, tức là thêm món, có tham số cart là giỏ hàng, mặc định là một danh sách rỗng.",
+        "start": 2.89,
+        "end": 8.01
+      },
+      {
+        "text": "Khách thứ nhất gọi trà đào, giỏ có một món, đúng như mong đợi.",
+        "start": 8.26,
+        "end": 11.54
+      },
+      {
+        "text": "Khách thứ hai gọi cà phê, nhưng giỏ lại có cả trà đào của khách trước.",
+        "start": 11.79,
+        "end": 15.07
+      },
+      {
+        "text": "Nguyên nhân là danh sách mặc định chỉ được tạo một lần, lúc Python đọc dòng định nghĩa.",
+        "start": 15.32,
+        "end": 19.56
+      },
+      {
+        "text": "Mọi lời gọi sau đều dùng chung danh sách đó.",
+        "start": 19.81,
+        "end": 22.53
+      },
+      {
+        "text": "Cách sửa là đặt mặc định là None, rồi tạo danh sách mới ở bên trong hàm khi cần.",
+        "start": 22.78,
+        "end": 27.02
+      }
+    ]
+  },
+  "canh17": {
+    "duration": 33.19,
+    "sentences": [
+      {
+        "text": "Quay lại quán của chị Mai, ta ghép các hàm lại.",
+        "start": 0.0,
+        "end": 2.32
+      },
+      {
+        "text": "Bài toán in hóa đơn được tách thành ba việc nhỏ.",
+        "start": 2.57,
+        "end": 4.89
+      },
+      {
+        "text": "Hàm calculate total, tức là tính tổng, đi qua từng món, nhân giá với số lượng rồi cộng dồn.",
+        "start": 5.14,
+        "end": 10.26
+      },
+      {
+        "text": "Hàm apply discount nhận tổng và trả về số tiền sau khi giảm.",
+        "start": 10.51,
+        "end": 13.71
+      },
+      {
+        "text": "Hàm print bill, tức là in hóa đơn, gọi hai hàm kia, rồi in tên bàn cùng số tiền phải trả.",
+        "start": 13.96,
+        "end": 19.0
+      },
+      {
+        "text": "Mỗi hàm chỉ làm một việc, nên đọc tên hàm là đoán được nội dung.",
+        "start": 19.25,
+        "end": 22.69
+      },
+      {
+        "text": "Và khi chị Mai đổi mức giảm, ta chỉ sửa đúng một dòng trong hàm apply discount.",
+        "start": 22.94,
+        "end": 27.1
+      },
+      {
+        "text": "Chia nhỏ như vậy cũng giúp hai người cùng làm: mỗi người viết một hàm, miễn là thống nhất trước đầu vào và đầu ra.",
+        "start": 27.35,
+        "end": 33.19
+      }
+    ]
+  },
+  "canh18": {
+    "duration": 27.35,
+    "sentences": [
+      {
+        "text": "Giờ ta chạy thử với bàn số một.",
+        "start": 0.0,
+        "end": 1.6
+      },
+      {
+        "text": "Bàn này gọi hai ly giá ba mươi nghìn và một ly giá bốn mươi lăm nghìn.",
+        "start": 1.85,
+        "end": 5.21
+      },
+      {
+        "text": "Hàm print bill gọi hàm calculate total trước, vì lời gọi này nằm ở trong cùng.",
+        "start": 5.46,
+        "end": 9.62
+      },
+      {
+        "text": "Sáu mươi nghìn cộng bốn mươi lăm nghìn, hàm trả về một trăm linh năm nghìn.",
+        "start": 9.87,
+        "end": 13.31
+      },
+      {
+        "text": "Giá trị này đi thẳng vào hàm apply discount.",
+        "start": 13.56,
+        "end": 15.8
+      },
+      {
+        "text": "Vì lớn hơn một trăm nghìn, kết quả còn chín mươi tư nghìn năm trăm.",
+        "start": 16.05,
+        "end": 19.57
+      },
+      {
+        "text": "Sau cùng, màn hình hiện tên bàn kèm số tiền phải trả.",
+        "start": 19.82,
+        "end": 22.78
+      },
+      {
+        "text": "Dữ liệu đi qua từng hàm như đi qua từng trạm, và trạm nào cũng kiểm tra riêng được.",
+        "start": 23.03,
+        "end": 27.35
+      }
+    ]
+  },
+  "canh19": {
+    "duration": 29.69,
+    "sentences": [
+      {
+        "text": "Làm sao biết một hàm chạy đúng?",
+        "start": 0.0,
+        "end": 1.52
+      },
+      {
+        "text": "Ta gọi nó với những giá trị đã biết trước đáp án.",
+        "start": 1.77,
+        "end": 4.33
+      },
+      {
+        "text": "Với hàm apply discount, ta chọn ba giá trị: dưới mốc, đúng bằng mốc, và trên mốc.",
+        "start": 4.58,
+        "end": 9.14
+      },
+      {
+        "text": "Tám mươi nghìn phải giữ nguyên.",
+        "start": 9.39,
+        "end": 10.59
+      },
+      {
+        "text": "Đúng một trăm nghìn phải còn chín mươi nghìn.",
+        "start": 10.84,
+        "end": 12.76
+      },
+      {
+        "text": "Một trăm hai mươi nghìn phải còn một trăm linh tám nghìn.",
+        "start": 13.01,
+        "end": 15.81
+      },
+      {
+        "text": "Lệnh assert sẽ im lặng nếu đúng, và báo lỗi nếu sai.",
+        "start": 16.06,
+        "end": 18.86
+      },
+      {
+        "text": "Giá trị đúng bằng mốc rất hay bị bỏ sót.",
+        "start": 19.11,
+        "end": 21.43
+      },
+      {
+        "text": "Nếu ta viết nhầm thành dấu lớn hơn, chỉ có phép thử này phát hiện ra.",
+        "start": 21.68,
+        "end": 25.52
+      },
+      {
+        "text": "Mỗi khi sửa hàm, các em chạy lại cả ba phép thử, chỉ mất vài giây.",
+        "start": 25.77,
+        "end": 29.69
+      }
+    ]
+  },
+  "canh20": {
+    "duration": 24.13,
+    "sentences": [
+      {
+        "text": "Nhìn lại các ví dụ, một hàm tốt có gì chung?",
+        "start": 0.0,
+        "end": 2.56
+      },
+      {
+        "text": "Thứ nhất, tên hàm nói rõ việc nó làm, thường bắt đầu bằng một động từ.",
+        "start": 2.81,
+        "end": 6.65
+      },
+      {
+        "text": "Thứ hai, mỗi hàm chỉ làm một việc, và đủ ngắn để đọc trong một màn hình.",
+        "start": 6.9,
+        "end": 10.58
+      },
+      {
+        "text": "Thứ ba, hàm nhận dữ liệu qua tham số và trả kết quả bằng return, thay vì âm thầm sửa biến bên ngoài.",
+        "start": 10.83,
+        "end": 16.19
+      },
+      {
+        "text": "Thứ tư, ngay dưới dòng định nghĩa có một dòng mô tả, cho biết hàm nhận gì và trả về gì.",
+        "start": 16.44,
+        "end": 20.84
+      },
+      {
+        "text": "Khi nhờ AI viết mã, các em cũng dùng bốn điểm này để đánh giá.",
+        "start": 21.09,
+        "end": 24.13
+      }
+    ]
+  },
+  "canh21": {
+    "duration": 32.72,
+    "sentences": [
+      {
+        "text": "Trước khi kết thúc, mời các em tự làm một bài.",
+        "start": 0.0,
+        "end": 2.4
+      },
+      {
+        "text": "Chị Mai muốn tính tiền giao hàng.",
+        "start": 2.65,
+        "end": 4.33
+      },
+      {
+        "text": "Đơn từ hai trăm nghìn đồng trở lên thì miễn phí, đơn nhỏ hơn thì thu hai mươi nghìn.",
+        "start": 4.58,
+        "end": 8.9
+      },
+      {
+        "text": "Các em viết hàm calculate delivery fee, tức là tính phí giao hàng, nhận vào tổng tiền và trả về phí.",
+        "start": 9.15,
+        "end": 14.43
+      },
+      {
+        "text": "Sau đó, các em viết ba phép thử, nhớ có một phép thử đúng bằng mốc hai trăm nghìn.",
+        "start": 14.68,
+        "end": 19.24
+      },
+      {
+        "text": "Bây giờ, các em tạm dừng video và tự viết.",
+        "start": 19.49,
+        "end": 21.57
+      },
+      {
+        "text": "Còn đây là lời giải để đối chiếu.",
+        "start": 21.82,
+        "end": 23.58
+      },
+      {
+        "text": "Hàm chỉ gồm một điều kiện và hai lệnh return, giống hệt cấu trúc của hàm apply discount.",
+        "start": 23.83,
+        "end": 28.47
+      },
+      {
+        "text": "Nếu lời giải của các em viết khác một chút mà cả ba phép thử đều đúng thì vẫn đạt.",
+        "start": 28.72,
+        "end": 32.72
+      }
+    ]
+  },
+  "canh22": {
+    "duration": 21.73,
+    "sentences": [
+      {
+        "text": "Tóm lại, các em cần nhớ bốn ý.",
+        "start": 0.0,
+        "end": 1.92
+      },
+      {
+        "text": "Một, hàm là khối lệnh có tên, viết một lần và gọi lại nhiều lần.",
+        "start": 2.17,
+        "end": 5.61
+      },
+      {
+        "text": "Hai, dữ liệu đi vào qua tham số, kết quả đi ra bằng return.",
+        "start": 5.86,
+        "end": 9.54
+      },
+      {
+        "text": "Ba, biến tạo trong hàm chỉ dùng được trong hàm, và đừng lấy danh sách làm giá trị mặc định.",
+        "start": 9.79,
+        "end": 14.19
+      },
+      {
+        "text": "Bốn, chia bài toán thành những hàm nhỏ, rồi thử từng hàm với giá trị đúng bằng mốc.",
+        "start": 14.44,
+        "end": 18.44
+      },
+      {
+        "text": "Cảm ơn các em đã theo dõi, hẹn gặp lại trong bài học tiếp theo.",
+        "start": 18.69,
+        "end": 21.73
+      }
+    ]
+  }
+}
